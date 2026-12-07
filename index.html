@@ -2251,38 +2251,38 @@ function updateWalk(dt) {
    ========================================================================== */
 const BPM = 100, BEAT = 60 / BPM, BAR = BEAT * 4;
 const SHOTS = [
-  { t: 'Nieuwbouw bedrijfsruimte', s: 'Axia Vegetable Seeds — Hoge Noordweg 6a, Naaldwijk', d: 9.6, cut: true,
+  { t: 'Nieuwbouw bedrijfsruimte', s: 'Axia Vegetable Seeds — Hoge Noordweg 6a, Naaldwijk', d: 7.2, cut: true,
     p: [W(85, -95, 72), W(62, -76, 52), W(44, -56, 38)], q: [W(28, 55, 0), W(25, 40, 0), W(20, 15, 3)] },
   { t: 'Kopgevel aan de weg', s: 'Neonlogo en laadpalen voor elektrische auto’s', d: 4.8, cut: true,
     p: [W(-6, -14, 2.2), W(2, -11.5, 2.0), W(9, -9.6, 2.4)], q: [W(5, 0, 3.6), W(5.2, 0, 3.3), W(8, 0, 2.9)] },
-  { t: 'Laad- en losdeuren', s: 'Twee overheaddeuren naar goederenontvangst en container', d: 4.8, cut: true,
-    p: [W(21, -7, 3.0), W(17, -3.2, 2.4), W(13.8, 1.2, 1.9)], q: [W(10.3, 2.5, 2.4), W(10.3, 3.5, 2.2), W(7, 4.5, 1.6)] },
   { t: 'Entree', s: 'Strak afdak met inbouwspots, glas tot boven', d: 4.8, cut: true,
     p: [W(25, -7, 3.2), W(20, -2.5, 2.3), W(17.9, 3, 1.75), W(17.9, 7, 1.75)], q: [W(17.9, 6, 3.6), W(17.9, 8, 2.7), W(17.9, 12, 1.75), W(17.9, 14, 1.6)] },
-  { t: 'Hygiënesluis', s: 'Borstels in de vloer, het buisje draait open', d: 4.8,
-    p: [W(17.9, 7, 1.75), W(17.9, 10.5, 1.6), W(17.9, 12.4, 1.45), W(17.9, 14.6, 1.6)], q: [W(17.9, 14, 1.3), W(17.9, 13.4, 0.4), W(17.9, 16, 1.3), W(18, 20, 1.6)] },
-  { t: 'Ontvangstruimte 0.03', s: 'Ovale tafel op warm tapijt, onder een wolk van papieren lampen', d: 4.8,
-    p: [W(18.6, 15, 1.8), W(21.5, 15.2, 2.6), W(23.6, 14.6, 3.8)], q: [W(21, 8, 2.2), W(19.5, 10, 4.2), W(20, 8, 5.5)] },
+  { t: 'Hygiënesluis', s: 'Overschoenen, borstels in de vloer, het buisje draait open', d: 4.8,
+    p: [W(17.9, 7, 1.75), W(17.9, 10.5, 1.6), W(17.9, 12.4, 1.45), W(17.9, 14.2, 1.6)], q: [W(17.9, 14, 1.3), W(17.9, 13.4, 0.4), W(17.9, 16, 1.3), W(16.1, 15.9, 1.7)] },
+  { t: 'Hal 0.02', s: 'Logowand, moswand en de ovale proeftafel met hangende planten', d: 9.6,
+    p: [W(17.9, 14.2, 1.6), W(18.5, 15.2, 1.6), W(20.4, 15.0, 1.7), W(23.6, 15.4, 1.8)], q: [W(16.1, 15.9, 1.7), W(19.2, 19.0, 1.6), W(22.2, 18.4, 1.4), W(21.2, 19.1, 1.9)] },
+  { t: 'Ontvangstruimte 0.03', s: 'Ovale tafel op warm tapijt, onder een wolk van verhalen op papier', d: 9.6, cut: true,
+    p: [W(24.3, 14.0, 2.2), W(24.4, 11.0, 1.9), W(23.6, 9.0, 1.8), W(20.6, 9.4, 2.6)], q: [W(22.6, 11.0, 1.0), W(22.6, 11.5, 1.4), W(22.8, 12.0, 2.6), W(22.8, 11.8, 5.0)] },
+  { t: 'Spreekkamer 0.11', s: 'Ovale tafel, cognac leer, fluwelen gordijnen en eiken latten', d: 7.2, cut: true,
+    p: [W(25.7, 18.9, 1.75), W(26.3, 19.2, 1.6), W(27.3, 19.0, 1.7)], q: [W(28.6, 22.6, 0.9), W(29.6, 21.8, 1.3), W(30.1, 20.8, 1.45)] },
+  { t: 'Demoruimte 0.13', s: 'Golvende modules met tomatenrassen en zicht op de kas', d: 9.6, cut: true,
+    p: [W(31, 22.9, 1.95), W(33.5, 21.6, 1.6), W(36.5, 20.0, 1.45), W(39.0, 17.5, 1.6)], q: [W(34, 20.5, 0.9), W(36.5, 19.2, 0.9), W(39, 18.6, 1.0), W(39.5, 24, 1.6)] },
   { t: 'Kantine 0.05', s: 'Lange tafel, schaal met tomaten', d: 4.8, cut: true,
     p: [W(15.6, 8.6, 1.65), W(14.6, 9.6, 1.5), W(12.8, 10.1, 1.4)], q: [W(11, 12.5, 1.0), W(12, 12.6, 0.9), W(11, 13, 1.0)] },
-  { t: 'Hal 0.02', s: 'Ovale proeftafel voor de moswand, trap naar de verdieping', d: 4.8, cut: true,
-    p: [W(21.4, 15.6, 1.9), W(18.8, 16.2, 1.72), W(18.8, 18.5, 2.9), W(18.8, 21.2, 4.6), W(18.9, 22.8, 4.9)], q: [W(18.8, 20, 2.2), W(18.8, 22, 3.0), W(18.8, 24, 4.4), W(19, 24, 4.9), W(22, 22.8, 4.9)] },
-  { t: 'Presentatieruimte 1.02', s: 'Rassenpresentatie: tomaten in kistjes', d: 7.2,
-    p: [W(18.9, 22.8, 4.9), W(21.5, 22.7, 4.9), W(26.5, 22.2, 4.95), W(33, 21.4, 5.0), W(36.2, 19.6, 4.65)], q: [W(22, 22.8, 4.9), W(25, 22.6, 4.9), W(30, 19.5, 4.6), W(37.5, 17.9, 4.0), W(37.7, 17.8, 4.1)] },
-  { t: 'Demoruimte 0.13', s: 'Golvende modules met tomatenrassen en zicht op de kas', d: 4.8, cut: true,
-    p: [W(31, 22.9, 1.95), W(34, 21.0, 1.55), W(37.5, 19.6, 1.35)], q: [W(36, 19.5, 0.9), W(38, 18.3, 0.9), W(40, 19.6, 0.9)] },
-  { t: 'De tomatenkas', s: 'Tomaten aan de hoge draad — per vak een ander ras', d: 7.2, cut: true,
-    p: [W(48, 29, 1.3), W(48, 40, 1.45), W(48, 52, 1.5), W(48, 60, 1.6)], q: [W(47.6, 36, 1.2), W(48, 48, 1.4), W(48.3, 60, 1.5), W(48, 70, 1.6)] },
-  { t: 'Boven de kas', s: 'Venlokas van 55 × 96 m achter de bedrijfsruimte', d: 4.8,
-    p: [W(48, 60, 1.6), W(46, 66, 4.5), W(42, 74, 12), W(36, 84, 26)], q: [W(48, 70, 1.6), W(46, 78, 3.0), W(38, 60, 2.0), W(28, 40, 0)] },
-  { t: 'Totaalbeeld', s: 'Bedrijfsruimte en kas als één geheel', d: 9.6,
-    p: [W(36, 84, 26), W(70, 60, 45), W(82, -20, 60), W(62, -80, 70)], q: [W(28, 40, 0), W(28, 40, 0), W(26, 35, 0), W(26, 35, 0)] },
+  { t: 'Lounge 1.01', s: 'De trap op naar de gebogen cognac bank boven de hal', d: 7.2, cut: true,
+    p: [W(18.8, 16.2, 1.72), W(18.8, 18.5, 2.9), W(18.8, 21.2, 4.6), W(20.6, 22.7, 4.9), W(22.2, 22.75, 4.95)], q: [W(18.8, 20, 2.2), W(18.8, 23, 3.6), W(19.6, 24, 4.8), W(21.8, 19.6, 4.0), W(22.2, 18.6, 3.9)] },
+  { t: 'Presentatieruimte 1.02', s: 'Rassenpresentatie: tomaten in kistjes', d: 9.6,
+    p: [W(22.2, 22.75, 4.95), W(24, 22.6, 4.9), W(26.5, 22.2, 4.95), W(33, 21.4, 5.0), W(36.2, 19.6, 4.65)], q: [W(22.2, 18.6, 3.9), W(26, 22.4, 4.9), W(30, 19.5, 4.6), W(37.5, 17.9, 4.0), W(37.7, 17.8, 4.1)] },
+  { t: 'De tomatenkas', s: 'Tomaten aan de hoge draad — per vak een ander ras', d: 4.8, cut: true,
+    p: [W(48, 29, 1.6), W(48, 46, 1.7), W(47, 60, 4), W(40, 80, 22)], q: [W(47.8, 40, 1.3), W(48, 58, 1.5), W(44, 74, 3), W(30, 50, 0)] },
+  { t: 'Totaalbeeld', s: 'Bedrijfsruimte en kas als één geheel', d: 7.2,
+    p: [W(40, 80, 22), W(36, 90, 30), W(70, 60, 45), W(82, -20, 60)], q: [W(30, 50, 0), W(28, 40, 0), W(28, 40, 0), W(26, 35, 0)] },
 ];
 SHOTS.forEach(s => { s.pc = new THREE.CatmullRomCurve3(s.p, false, 'centripetal'); s.qc = new THREE.CatmullRomCurve3(s.q, false, 'centripetal'); });
 const TOUR_LEN = SHOTS.reduce((a, s) => a + s.d, 0);
 const SHOT_START = []; { let a = 0; for (const s of SHOTS) { SHOT_START.push(a); a += s.d; } }
 const CUTS = SHOT_START.filter((t, i) => i > 0 && SHOTS[i].cut);
-const HITS = [[19.2, 0.6], [55.2, 1.6], [67.2, 0.8]];
+const HITS = [[12, 0.5], [79.2, 1.2], [84, 0.6]];
 let tourT = 0, lastShot = -1, tourPaused = false;
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const easeSoft = t => t * t * (3 - 2 * t);
@@ -2323,13 +2323,13 @@ function updateTour(dt) {
   $('#fade').style.opacity = (1 - P01(tourT, 0, 1.2)).toFixed(3);
   if (CAPT.on) { const capEl = $('#caption'), k = (tourT - acc), op = Math.min(P01(k, 0.25, 0.85), 1 - P01(k, S.d - 0.35, S.d - 0.05));
     if (i !== lastShot) { lastShot = i; $('#capK').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(SHOTS.length).padStart(2, '0'); $('#capT').textContent = S.t; $('#capS').textContent = S.s; }
-    capEl.style.transition = 'none'; capEl.classList.add('on'); capEl.style.opacity = (tourT > 70.8 ? 0 : op).toFixed(3); capEl.style.transform = `translateY(${((1 - op) * 8).toFixed(1)}px)`; }
+    capEl.style.transition = 'none'; capEl.classList.add('on'); capEl.style.opacity = (tourT > TOUR_LEN - 6 ? 0 : op).toFixed(3); capEl.style.transform = `translateY(${((1 - op) * 8).toFixed(1)}px)`; }
   else if (i !== lastShot) {
     lastShot = i; const cap = $('#caption'); cap.classList.remove('on');
     setTimeout(() => { if (mode !== 'tour' || lastShot !== i) return; $('#capK').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(SHOTS.length).padStart(2, '0'); $('#capT').textContent = S.t; $('#capS').textContent = S.s; cap.classList.add('on'); }, 260);
   }
   // eindkaart
-  const ec = P01(tourT, 70.8, 72.0); $('#endcard').style.opacity = ec.toFixed(3); $('#endcard').hidden = ec <= 0;
+  const ec = P01(tourT, TOUR_LEN - 6, TOUR_LEN - 4.8); $('#endcard').style.opacity = ec.toFixed(3); $('#endcard').hidden = ec <= 0;
   if (ec > 0) $('#caption').classList.remove('on');
   $('#tourfill').style.width = (tourT / TOUR_LEN * 100) + '%';
   $('#tourTime').textContent = fmtT(tourT) + ' / ' + fmtT(TOUR_LEN);
@@ -2370,11 +2370,11 @@ const SFX = {
 // gebeurtenissenlijst [tijd, functie(when)]
 const EVENTS = (() => {
   const ev = [], bars = Math.round(TOUR_LEN / BAR);
-  const grooveOn = t => (t >= 9.6 && t < 50.4) || (t >= 55.2 && t < 67.2);
+  const grooveOn = t => (t >= 7.2 && t < 74.4) || (t >= 79.2 && t < 84.0);
   for (let b = 0; b < bars; b++) {
-    const t0 = b * BAR, ch = CHORDS[b % 4], end = t0 >= 67.2;
-    const padG = t0 < 9.6 ? 0.05 : t0 >= 50.4 && t0 < 55.2 ? 0.045 : end ? 0 : 0.07;
-    if (padG) ev.push([t0, at => { for (const m of ch) for (const dt of [-7, 7]) tone('sawtooth', mtof(m), at, BAR + 0.15, padG / 2, AUD.music, { detune: dt, a: 0.6, r: 0.8, lp: t0 >= 55.2 ? 2600 : 1400 }); }]);
+    const t0 = b * BAR, ch = CHORDS[b % 4], end = t0 >= 84.0;
+    const padG = t0 < 7.2 ? 0.05 : t0 >= 74.4 && t0 < 79.2 ? 0.045 : end ? 0 : 0.07;
+    if (padG) ev.push([t0, at => { for (const m of ch) for (const dt of [-7, 7]) tone('sawtooth', mtof(m), at, BAR + 0.15, padG / 2, AUD.music, { detune: dt, a: 0.6, r: 0.8, lp: t0 >= 79.2 ? 2600 : 1400 }); }]);
     for (let k = 0; k < 4; k++) {
       const t = t0 + k * BEAT;
       if (grooveOn(t)) {
@@ -2384,13 +2384,13 @@ const EVENTS = (() => {
         if (k === 1 || k === 3) ev.push([t + BEAT * 0.5, at => tone('sawtooth', mtof(bn + 12), at, BEAT * 0.3, 0.08, AUD.music, { lp: 600, a: 0.005, r: 0.1 })]);
         if (k === 1 || k === 3) ev.push([t, at => noise(at, 0.14, 0.12, AUD.music, { f: 1800, q: 0.8, a: 0.002 })]);
       }
-      if (t >= 50.4 && t < 55.2) for (let s = 0; s < 4; s++) { const tt = t + s * BEAT / 4; const g = 0.03 + 0.09 * (tt - 50.4) / 4.8; ev.push([tt, at => noise(at, 0.04, g, AUD.music, { type: 'highpass', f: 7000, a: 0.002 })]); }
+      if (t >= 74.4 && t < 79.2) for (let s = 0; s < 4; s++) { const tt = t + s * BEAT / 4; const g = 0.03 + 0.09 * (tt - 74.4) / 4.8; ev.push([tt, at => noise(at, 0.04, g, AUD.music, { type: 'highpass', f: 7000, a: 0.002 })]); }
     }
   }
-  ev.push([50.4, at => SFX.riser(at, 4.8)]);
-  ev.push([55.2, at => { SFX.hit(at, 1.4); SFX.sub(at); for (const m of [45, 57, 60, 64, 69, 72]) tone('sawtooth', mtof(m), at, 4.8, 0.03, AUD.music, { a: 0.01, r: 3, lp: 3200, lpTo: 900 }); }]);
-  ev.push([67.2, at => { for (const m of [48, 55, 60, 64, 67, 71, 74]) for (const dt of [-6, 6]) tone('sawtooth', mtof(m), at, 9.4, 0.022, AUD.music, { detune: dt, a: 0.4, r: 6, lp: 2400, lpTo: 600 }); SFX.hit(at, 0.6); }]);
-  ev.push([70.8, at => SFX.bell(at)]);
+  ev.push([74.4, at => SFX.riser(at, 4.8)]);
+  ev.push([79.2, at => { SFX.hit(at, 1.4); SFX.sub(at); for (const m of [45, 57, 60, 64, 69, 72]) tone('sawtooth', mtof(m), at, 4.8, 0.03, AUD.music, { a: 0.01, r: 3, lp: 3200, lpTo: 900 }); }]);
+  ev.push([84.0, at => { for (const m of [48, 55, 60, 64, 67, 71, 74]) for (const dt of [-6, 6]) tone('sawtooth', mtof(m), at, 9.4, 0.022, AUD.music, { detune: dt, a: 0.4, r: 6, lp: 2400, lpTo: 600 }); SFX.hit(at, 0.6); }]);
+  ev.push([85.2, at => SFX.bell(at)]);
   for (const c of CUTS) ev.push([c - 0.24, at => SFX.whoosh(at)]);
   ev.push([19.2, at => SFX.hit(at, 0.5)]); ev.push([15.0, at => SFX.rumble(at)]); ev.push([21.6, at => SFX.door(at)]); ev.push([26.6, at => SFX.click(at)]);
   return ev.sort((a, b) => a[0] - b[0]);
