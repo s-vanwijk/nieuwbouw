@@ -524,14 +524,43 @@ function buildTextures() {
   // dakpannen
   p = pix(256, (x, y) => { const v = 52 + ((y % 24) < 3 ? -16 : 0) + ((x % 32) < 2 ? -10 : 0) + rr(-4, 4); return [v, v + 1, v + 4]; });
   T.rooftile = tex(p.c, 1 / 2);
-  // tapijt: warm beige gemêleerd met groene en bruine stippen (look & feel)
-  { const R = mulberry(41); n = tnoise(256, 16, 3, 41);
-    p = pix(256, (x, y, i) => { const v = (n[i] - 0.5) * 18, q = R(); if (q < 0.035) return [92, 112, 70]; if (q < 0.06) return [150, 118, 82]; return [212 + v, 196 + v, 168 + v]; }); T.rug = tex(p.c, 1 / 0.9);
-    p = pix(256, (x, y, i) => { const v = (n[i] - 0.5) * 16, q = R(); if (q < 0.05) return [176, 170, 120]; return [74 + v, 98 + v, 72 + v]; }); T.rugG = tex(p.c, 1 / 0.9); }
-  // mos: groene kussentjes met diepte
-  n = tnoise(256, 10, 5, 57); { const R = mulberry(9);
-    p = pix(256, (x, y, i) => { const v = n[i], q = R() < 0.02 ? 30 : 0; return [36 + v * 70 + q, 62 + v * 96 + q, 26 + v * 40]; }); T.moss = tex(p.c, 1 / 0.8);
-    p = pix(256, (x, y, i) => { const v = n[i] * 255; return [v, v, v]; }); T.mossB = tex(p.c, 1 / 0.8, false); }
+  // tapijt (look & feel): getuft hoogpolig, warm beige met lange gemêleerde strepen in salie, mos en kaneel
+  const streaky = (seed, base, pal, cnt) => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); const R = mulberry(seed);
+    g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < cnt; i++) { const y = R() * 512, x = R() * 512, L = 30 + R() * 220, h = 1 + R() * 3.2, col = pal[Math.floor(R() * pal.length)];
+      g.globalAlpha = 0.12 + R() * 0.5; g.fillStyle = col; for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { g.beginPath(); g.ellipse(x + ox, y + oy, L / 2, h / 2, (R() - 0.5) * 0.02, 0, 6.283); g.fill(); } }
+    g.globalAlpha = 1; const id = g.getImageData(0, 0, 512, 512), d = id.data; for (let i = 0; i < d.length; i += 4) { const v = (R() - 0.5) * 26 + (((i / 4) % 512) % 3 === 0 ? -6 : 0); d[i] += v; d[i + 1] += v; d[i + 2] += v; } g.putImageData(id, 0, 0); return c; };
+  T.rug = tex(streaky(41, '#d9cbb0', ['#8d9c74', '#6f8158', '#b08a62', '#efe6d2', '#a99a7c', '#5f6e4a'], 2600), 1 / 1.4);
+  T.rugG = tex(streaky(42, '#5f7553', ['#3f5236', '#86967a', '#b7ad86', '#4c6a42', '#2f3f29'], 2400), 1 / 1.4);
+  // mos: losse kussentjes (bolletjes met eigen schaduw) in verschillende groenen, met bijpassende bump
+  { const mc = document.createElement('canvas'), bc = document.createElement('canvas'); mc.width = mc.height = bc.width = bc.height = 512; const g = mc.getContext('2d'), gb = bc.getContext('2d'); const R = mulberry(9);
+    g.fillStyle = '#1f2f17'; g.fillRect(0, 0, 512, 512); gb.fillStyle = '#000'; gb.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 3200; i++) { const x = R() * 512, y = R() * 512, r = 3 + R() * R() * 17, h = 78 + R() * 34, l = 22 + R() * 22, sat = 38 + R() * 30;
+      for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { const X = x + ox, Y = y + oy; if (X < -40 || X > 552 || Y < -40 || Y > 552) continue;
+        let gr = g.createRadialGradient(X - r * 0.3, Y - r * 0.35, r * 0.1, X, Y, r); gr.addColorStop(0, `hsl(${h},${sat}%,${l + 9}%)`); gr.addColorStop(0.7, `hsl(${h},${sat}%,${l}%)`); gr.addColorStop(1, `hsla(${h},${sat}%,${l * 0.45}%,0)`); g.fillStyle = gr; g.beginPath(); g.arc(X, Y, r, 0, 6.283); g.fill();
+        gr = gb.createRadialGradient(X, Y, 0, X, Y, r); gr.addColorStop(0, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); gb.fillStyle = gr; gb.beginPath(); gb.arc(X, Y, r, 0, 6.283); gb.fill(); } }
+    const id = g.getImageData(0, 0, 512, 512), d = id.data; for (let i = 0; i < d.length; i += 4) { const v = (R() - 0.5) * 30; d[i] += v; d[i + 1] += v * 1.2; d[i + 2] += v * 0.6; } g.putImageData(id, 0, 0);
+    T.moss = tex(mc, 1 / 0.9); T.mossB = tex(bc, 1 / 0.9, false); }
+  // zachte contactschaduw (radiaal verloop)
+  { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.45, 'rgba(0,0,0,.62)'); gr.addColorStop(0.75, 'rgba(0,0,0,.2)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); T.ao = tex(c, 1, false); T.ao.wrapS = T.ao.wrapT = THREE.ClampToEdgeWrapping; }
+  // varenblad (frond): nerf met fijne veertjes die naar de punt kleiner worden
+  { const c = document.createElement('canvas'); c.width = 128; c.height = 512; const g = c.getContext('2d'); const R = mulberry(17);
+    for (let i = 0; i < 46; i++) { const t = i / 46, y = 500 - t * 488, len = 52 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.95)), 0.7) * (1 - t * 0.35), li = 24 + t * 14 + R() * 6;
+      for (const sx of [-1, 1]) { g.save(); g.translate(64, y - sx * 3); g.rotate(sx * (1.15 - t * 0.35)); g.fillStyle = `hsl(${92 + R() * 14},${48 + R() * 12}%,${li}%)`; g.beginPath(); g.moveTo(0, 0);
+        for (let k = 0; k <= 8; k++) { const u = k / 8; g.lineTo(-len * u, -3.8 * Math.sin(Math.PI * u) - (k % 2 ? 1.2 : 0)); } for (let k = 8; k >= 0; k--) { const u = k / 8; g.lineTo(-len * u, 3.8 * Math.sin(Math.PI * u) + (k % 2 ? 1.2 : 0)); } g.fill(); g.restore(); } }
+    g.strokeStyle = '#3d5a2a'; g.lineWidth = 3; g.beginPath(); g.moveTo(64, 512); g.lineTo(64, 8); g.stroke(); T.fern = tex(c, 1); T.fern.wrapS = T.fern.wrapT = THREE.ClampToEdgeWrapping; }
+  // papieren lampbladen: atlas van 4x4 bedrukte vellen (historie, rassen, mensen van Axia)
+  { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); const R = mulberry(23);
+    const heads = ['Sinds 1956', 'Naaldwijk', 'Van zaad tot smaak', 'Proeven', 'Het Westland', 'Onze telers', 'Rassen', 'Familiebedrijf', 'Veredeling', 'Cherry tomaat', 'Oogst', 'Duurzaam', 'Samen', 'De kas', 'Smaakpanel', 'Toekomst'];
+    const words = 'teelt zaad plant kas smaak tomaat ras teler oogst licht water bodem familie groei kleur zoet fris Westland proef veld zomer kennis vakmanschap'.split(' ');
+    for (let k = 0; k < 16; k++) { const X = (k % 4) * 256, Y = Math.floor(k / 4) * 256; g.fillStyle = ['#fbf8f1', '#f7f2e6', '#fdfbf6', '#f4eee0'][k % 4]; g.fillRect(X, Y, 256, 256);
+      g.fillStyle = 'rgba(120,100,70,.05)'; for (let i = 0; i < 60; i++) g.fillRect(X + R() * 256, Y + R() * 256, 1 + R() * 3, 1 + R() * 3);
+      g.fillStyle = '#2c2a26'; g.font = `600 ${17 + Math.floor(R() * 6)}px Georgia, serif`; g.fillText(heads[k], X + 22, Y + 40);
+      let y = Y + 64; if (k % 3 === 0) { g.fillStyle = k % 2 ? '#8a3b2a' : '#5d6e47'; g.globalAlpha = 0.75; g.fillRect(X + 22, y, 212, 70); g.globalAlpha = 1; g.fillStyle = '#c4452f'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(X + 50 + i * 30, y + 38 + (i % 2) * 8, 11, 0, 6.283); g.fill(); } y += 84; }
+      if (k % 5 === 2) { g.strokeStyle = '#3d3a33'; g.lineWidth = 1.4; g.beginPath(); g.arc(X + 128, y + 34, 26, 0, 6.283); g.stroke(); g.beginPath(); g.moveTo(X + 128, y + 8); g.lineTo(X + 120, y - 2); g.moveTo(X + 128, y + 8); g.lineTo(X + 138, y - 2); g.stroke(); y += 72; }
+      g.fillStyle = '#55524b'; g.font = '11px Georgia, serif';
+      for (; y < Y + 236; y += 15) { let line = '', n = 0; while (n < 7) { line += words[Math.floor(R() * words.length)] + ' '; n++; } g.fillText(line.slice(0, 34 + Math.floor(R() * 6)), X + 22, y); } }
+    T.paper = tex(c, 1); T.paper.wrapS = T.paper.wrapT = THREE.ClampToEdgeWrapping; }
 }
 
 /* ---------- materials & batching ---------- */
@@ -564,13 +593,15 @@ function buildMaterials() {
   defMat('rug', { map: T.rug, color: 0xffffff, roughness: 1 }, { cast: false });
   defMat('rugGreen', { map: T.rugG, color: 0xffffff, roughness: 1 }, { cast: false });
   defMat('moss', { map: T.moss, bumpMap: T.mossB, bumpScale: 4, color: 0xffffff, roughness: 1 });
+  defMat('ao', { map: T.ao, transparent: true, depthWrite: false, opacity: 0.6, color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -2 }, { basic: true, cast: false, receive: false, order: 1 });
+  defMat('fern', { map: T.fern, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.75 }, { cast: false });
   defMat('logoWall', { color: 0xf3f2ee, roughness: 0.6 });
   defMat('fluted', { color: 0x3a4853, roughness: 0.5, metalness: 0.1 });
   defMat('cognac', { color: 0x8e4f25, roughness: 0.45, metalness: 0.05 });
   defMat('mustard', { color: 0xc4952a, roughness: 0.92 });
   defMat('olive', { color: 0x6b6a34, roughness: 0.92 });
   defMat('brass', { color: 0xcaa560, roughness: 0.22, metalness: 1 }, { cast: false });
-  defMat('paperLamp', { color: 0xfbf8f2, emissive: 0xffd7a0, emissiveIntensity: 0.35, roughness: 0.9, side: THREE.DoubleSide }, { cast: false });
+  defMat('paperLamp', { map: T.paper, emissiveMap: T.paper, color: 0xffffff, emissive: 0xffd7a0, emissiveIntensity: 0.35, roughness: 0.9, side: THREE.DoubleSide }, { cast: false });
   defMat('velvet', { color: 0x2b4a36, roughness: 0.9, sheen: 1, sheenColor: new THREE.Color(0x9fc29a), sheenRoughness: 0.35, side: THREE.DoubleSide }, { phys: true });
   defMat('sheer', { color: 0xf7f6f1, roughness: 0.9, transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide }, { cast: false, order: 3 });
   defMat('kasGlass', { color: 0xeef5f4, roughness: 0.04, metalness: 0.3, transparent: true, opacity: 0.13, depthWrite: false, envMapIntensity: 1.8 }, { cast: false, order: 2 });
@@ -606,10 +637,12 @@ function buildMaterials() {
   defMat('carton', { color: 0xb7905e, roughness: 0.9 });
   defMat('crate', { color: 0x2f6a3a, roughness: 0.7 });
   defMat('leaf', { color: 0x4f7a3a, roughness: 0.8 });
+  defMat('leafStem', { color: 0x4d6a34, roughness: 0.8 }, { cast: false });
   TOMATO.forEach((V, i) => defMat('tom' + i, { color: V.c, roughness: 0.3 }, { cast: false }));
   defMat('bigLeaf', { map: T.bigLeaf, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.7 }, { cast: false });
   defMat('cropLeaf', { map: T.leafRow, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.8 }, { cast: false });
-  defMat('pot', { color: 0x2b2e2c, roughness: 0.6 });
+  defMat('pot', { color: 0x3a3a36, roughness: 0.75 });
+  defMat('soil', { color: 0x2a1f16, roughness: 1 }, { cast: false });
   defMat('led', { color: 0xffffff, emissive: 0xfff6e8, emissiveIntensity: 2.2 }, { cast: false });
   defMat('lamp', { color: 0xffffff, emissive: 0xffe2b0, emissiveIntensity: 0 }, { cast: false });
   defMat('asphalt', { map: T.asphalt, roughness: 0.92 }, { clip: false, cast: false });
@@ -631,7 +664,7 @@ function buildMaterials() {
   defMat('pole', { color: 0x9aa0a4, roughness: 0.4, metalness: 0.7 }, { clip: false });
   defMat('streetlamp', { color: 0x222222, emissive: 0xffd9a0, emissiveIntensity: 0 }, { clip: false, cast: false });
 }
-const KEEP_UV = new Set(['bigLeaf']);
+const KEEP_UV = new Set(['bigLeaf', 'ao', 'fern', 'paperLamp']);
 let CAP = null; // als een element wordt opgebouwd, gaat alle geometrie naar dat element in plaats van naar de vaste batches
 function addGeo(key, g) { if (CAP) { (CAP.geos[key] ||= []).push(g); return; } batches.get(key).geos.push(g); }
 function capture(fn) { const prev = CAP; CAP = { geos: {}, cols: [], extra: [] }; try { fn(); } finally { const r = CAP; CAP = prev; capture.last = r; } return capture.last; }
@@ -697,7 +730,7 @@ function flushBatches() {
     const gs = b.geos.map(g => { let q = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(q.attributes)) if (!['position', 'normal', 'uv'].includes(k)) q.deleteAttribute(k); if (!q.attributes.normal) q.computeVertexNormals(); return q; });
     // merge in chunks to keep buffers reasonable
     const merged = mergeGeometries(gs, false);
-    worldUV(merged);
+    if (!KEEP_UV.has(key)) worldUV(merged);
     const mesh = new THREE.Mesh(merged, b.mat);
     mesh.castShadow = b.cast; mesh.receiveShadow = b.receive; mesh.renderOrder = b.order;
     mesh.name = key; scene.add(mesh); buildingMeshes.push(mesh);
@@ -849,22 +882,36 @@ function table(x0, y0, x1, y1, h = 0.75, top = 'oak') {
   box(top, x0, y0, h - 0.04, x1, y1, h, { col: true });
   const i = 0.06; for (const [x, y] of [[x0 + i, y0 + i], [x1 - i, y0 + i], [x0 + i, y1 - i], [x1 - i, y1 - i]]) box('black', x - 0.025, y - 0.025, 0, x + 0.025, y + 0.025, h - 0.04, { col: true });
 }
-function chair(cx, cy, face, mat = 'fabric', z = 0) {
-  const s = 0.23; box(mat, cx - s, cy - s, z + 0.43, cx + s, cy + s, z + 0.49);
-  const d = { n: [0, -1], s: [0, 1], e: [-1, 0], w: [1, 0] }[face];
-  const bx = cx + d[0] * s, by = cy + d[1] * s;
-  if (d[0] === 0) box(mat, cx - s, by - 0.03, z + 0.49, cx + s, by + 0.03, z + 0.92); else box(mat, bx - 0.03, cy - s, z + 0.49, bx + 0.03, cy + s, z + 0.92);
-  for (const [ox, oy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box('black', cx + ox * (s - 0.03) - 0.015, cy + oy * (s - 0.03) - 0.015, z, cx + ox * (s - 0.03) + 0.015, cy + oy * (s - 0.03) + 0.015, z + 0.43);
+// zachte contactschaduw op de vloer (ellips rx * ry, gedraaid over ang)
+function aoBlob(x, y, rx, ry, ang = 0, z = 0) { const g = new THREE.PlaneGeometry(rx * 2, ry * 2); g.rotateX(-Math.PI / 2); g.rotateY(ang); g.translate(x, z + 0.026, -y); addGeo('ao', g); }
+// gemodelleerde stoel: gestoffeerd zitkussen, gebogen rugschaal, taps toelopende schuine poten
+const CHAIR_GEO = {};
+function chairParts(mat) {
+  if (CHAIR_GEO[mat]) return CHAIR_GEO[mat];
+  const legK = ['cognac', 'fabricBlack', 'velvet'].includes(mat) ? 'black' : 'oak', parts = [];
+  const seat = new RoundedBoxGeometry(0.47, 0.075, 0.45, 3, 0.03); seat.translate(0, 0.462, -0.01); parts.push([mat, seat]);
+  const pan = new RoundedBoxGeometry(0.43, 0.02, 0.41, 2, 0.008); pan.translate(0, 0.415, -0.01); parts.push([legK === 'oak' ? 'oak' : 'black', pan]);
+  const sh = new THREE.Shape(), Ro = 0.56, Ri = 0.53, c0 = 0.34, A = 0.44, N = 14;
+  for (let i = 0; i <= N; i++) { const f = -A + 2 * A * i / N; i ? sh.lineTo(Ro * Math.sin(f), c0 - Ro * Math.cos(f)) : sh.moveTo(Ro * Math.sin(f), c0 - Ro * Math.cos(f)); }
+  for (let i = N; i >= 0; i--) { const f = -A + 2 * A * i / N; sh.lineTo(Ri * Math.sin(f), c0 - Ri * Math.cos(f)); }
+  const back = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.008, bevelSegments: 3, curveSegments: 4 });
+  back.rotateX(-Math.PI / 2); back.rotateX(0.13); back.translate(0, 0.555, 0.0); parts.push([mat, back]);
+  for (const ox of [-1, 1]) for (const oz of [-1, 1]) { const g = new THREE.CylinderGeometry(0.0115, 0.017, 0.44, 10); g.translate(0, -0.22, 0); g.rotateZ(ox * 0.06); g.rotateX(-oz * 0.06); g.translate(ox * 0.185, 0.41, oz * 0.175); parts.push([legK, g]); }
+  for (const ox of [-1, 1]) { const g = new THREE.CylinderGeometry(0.008, 0.008, 0.2, 8); g.translate(0, 0.1, 0); g.rotateX(0.13); g.translate(ox * 0.15, 0.43, 0.185); parts.push(['black', g]); }
+  return (CHAIR_GEO[mat] = parts);
 }
+function chair(cx, cy, face, mat = 'fabric', z = 0) { chairRot(cx, cy, { n: Math.PI / 2, s: -Math.PI / 2, e: 0, w: Math.PI }[face], mat, z); }
 function chairsAround(x0, y0, x1, y1, mat = 'fabric', z = 0) {
   const w = x1 - x0, d = y1 - y0;
   if (w >= d) { const n = Math.max(1, Math.floor(w / 0.7)); for (let i = 0; i < n; i++) { const x = x0 + w * (i + .5) / n; chair(x, y0 - 0.3, 'n', mat, z); chair(x, y1 + 0.3, 's', mat, z); } }
   else { const n = Math.max(1, Math.floor(d / 0.7)); for (let i = 0; i < n; i++) { const y = y0 + d * (i + .5) / n; chair(x0 - 0.3, y, 'e', mat, z); chair(x1 + 0.3, y, 'w', mat, z); } }
 }
-function counter(x0, y0, x1, y1, h = 0.92, body = 'white', top = 'stone') { box(body, x0, y0, 0.1, x1, y1, h - 0.03, { col: true }); box('black', x0 + 0.03, y0 + 0.03, 0, x1 - 0.03, y1 - 0.03, 0.1); box(top, x0 - 0.02, y0 - 0.02, h - 0.03, x1 + 0.02, y1 + 0.02, h); }
+function counter(x0, y0, x1, y1, h = 0.92, body = 'white', top = 'stone') { aoBlob((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 + 0.22, (y1 - y0) / 2 + 0.22);
+  box(body, x0, y0, 0.1, x1, y1, h - 0.03, { col: true }); box('black', x0 + 0.03, y0 + 0.03, 0, x1 - 0.03, y1 - 0.03, 0.1); box(top, x0 - 0.02, y0 - 0.02, h - 0.03, x1 + 0.02, y1 + 0.02, h); }
 const plantSpots = [];
-function plant(x, y, s = 1, z = 0) { box('pot', x - 0.22 * s, y - 0.22 * s, z, x + 0.22 * s, y + 0.22 * s, z + 0.5 * s, { col: true }); plantSpots.push([x, y, z + 0.5 * s, s]); }
+function plant(x, y, s = 1, z = 0) { aoBlob(x, y, 0.36 * s + 0.05, 0.36 * s + 0.05, 0, z); cyl('pot', 0.23 * s, 0.5 * s, x, y, z, 32, 0.17 * s); cyl('soil', 0.205 * s, 0.01, x, y, z + 0.46 * s, 24); { const t = new THREE.TorusGeometry(0.225 * s, 0.012, 6, 32); t.rotateX(Math.PI / 2); t.translate(x, z + 0.5 * s, -y); addGeo('pot', t); } pushCol({ x0: x - 0.23 * s, x1: x + 0.23 * s, y0: y - 0.23 * s, y1: y + 0.23 * s, z0: z, z1: z + 0.5 * s, active: true }); plantSpots.push([x, y, z + 0.5 * s, s]); }
 function sofa(x0, y0, x1, y1, face, mat = 'fabric2') {
+  aoBlob((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 + 0.2, (y1 - y0) / 2 + 0.2);
   box(mat, x0, y0, 0.1, x1, y1, 0.45, { col: true }); box('black', x0 + 0.05, y0 + 0.05, 0, x1 - 0.05, y1 - 0.05, 0.1);
   const d = { n: [0, -1], s: [0, 1], e: [-1, 0], w: [1, 0] }[face];
   if (d[0] === 0) { const yb = d[1] < 0 ? y0 : y1 - 0.2; box(mat, x0, yb, 0.45, x1, yb + 0.2, 0.85); }
@@ -981,14 +1028,14 @@ function stadium(cx, cy, L, Wd, ang = 0, n = 18) {
   const c = Math.cos(ang), s = Math.sin(ang); return pts.map(([u, v]) => [cx + u * c - v * s, cy + u * s + v * c]);
 }
 // contour gelijkmatig herbemonsteren en geribd maken (cannelures)
-function flute(pts, step, amp) {
+function flute(pts, step, amp, sub = 7) { // halfronde cannelures: per rib een boogje naar buiten
   const out = [], P = [...pts, pts[0]]; let L = 0; const seg = [];
   for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); seg.push(d); L += d; }
-  const n = Math.round(L / step);
+  const n = Math.round(L / step) * sub;
   for (let k = 0; k < n; k++) {
     let s = k * L / n, i = 0; while (i < seg.length - 1 && s > seg[i]) { s -= seg[i]; i++; }
     const t = seg[i] ? s / seg[i] : 0, x = P[i][0] + (P[i + 1][0] - P[i][0]) * t, y = P[i][1] + (P[i + 1][1] - P[i][1]) * t;
-    const dx = (P[i + 1][0] - P[i][0]) / (seg[i] || 1), dy = (P[i + 1][1] - P[i][1]) / (seg[i] || 1), o = amp * (k % 2 ? -1 : 1);
+    const dx = (P[i + 1][0] - P[i][0]) / (seg[i] || 1), dy = (P[i + 1][1] - P[i][1]) / (seg[i] || 1), o = amp * (Math.sqrt(Math.max(0, Math.sin(Math.PI * (k % sub) / sub))) - 0.5);
     out.push([x + dy * o, y - dx * o]);
   }
   return out;
@@ -1002,7 +1049,7 @@ function ovalTableSet(cx, cy, L, Wd, ang, z, top, leg, chairMat, h = 0.75) {
   for (let k = 1; k < Math.round(L / 1.2); k++) { const u = -L / 2 + k * L / Math.round(L / 1.2); obox('black', cx + u * c, cy + u * s, tz - 0.0005, tz + 0.0008, 0.004, Wd * 0.92, ang); } // naden tussen de modules
   const lk = leg === 'oak' ? 'oak' : leg;
   for (const u of [-(L / 2 - Wd * 0.75), L / 2 - Wd * 0.75]) { const x = cx + u * c, y = cy + u * s; cyl(lk, 0.05, h - 0.06, x, y, z, 16); cyl(lk, 0.3, 0.025, x, y, z, 32); }
-  colsAlong(cx, cy, L, Wd, ang, z, tz);
+  colsAlong(cx, cy, L, Wd, ang, z, tz); aoBlob(cx, cy, L * 0.58, Wd * 0.62, ang, z);
   if (!chairMat) return;
   const r = Wd / 2, hl = L / 2 - r, sp = 0.68, n = Math.max(1, Math.floor((2 * hl + 0.2) / sp));
   for (const side of [-1, 1]) for (let i = 0; i < n; i++) { const u = -((n - 1) * sp) / 2 + i * sp, v = side * (r + 0.36); chairRot(cx + u * c - v * s, cy + u * s + v * c, ang + (side > 0 ? -Math.PI / 2 : Math.PI / 2), chairMat, z); }
@@ -1010,6 +1057,7 @@ function ovalTableSet(cx, cy, L, Wd, ang, z, top, leg, chairMat, h = 0.75) {
 }
 // barkruk met rond zitje
 function stool(x, y, mat, z = 0, hs = 0.68) {
+  aoBlob(x, y, 0.3, 0.3, 0, z);
   cyl('black', 0.21, 0.02, x, y, z, 24); cyl('black', 0.025, hs - 0.05, x, y, z, 10); cyl(mat, 0.19, 0.06, x, y, z + hs - 0.05, 24, 0.2);
   const t = new THREE.TorusGeometry(0.15, 0.01, 6, 24); t.rotateX(Math.PI / 2); t.translate(x, z + 0.28, -y); addGeo('black', t);
   pushCol({ x0: x - 0.2, x1: x + 0.2, y0: y - 0.2, y1: y + 0.2, z0: z, z1: z + hs, active: true });
@@ -1032,7 +1080,7 @@ const arcPts = (cx, cy, r, a0, a1, n = 32) => Array.from({ length: n + 1 }, (_, 
 function arcBench(cx, cy, R, a0, a1, z, mat) {
   const ring = (r0, r1) => [...arcPts(cx, cy, r1, a0, a1, 40), ...arcPts(cx, cy, r0, a1, a0, 40)];
   planExtrude('black', ring(R - 0.26, R + 0.3), z, z + 0.08); planExtrude(mat, ring(R - 0.32, R + 0.36), z + 0.08, z + 0.44); planExtrude(mat, ring(R + 0.22, R + 0.36), z + 0.44, z + 0.8); for (let i = 1; i < 6; i++) { const a = a0 + (a1 - a0) * i / 6; obox('black', cx + R * Math.cos(a), cy + R * Math.sin(a), z + 0.44, z + 0.442, 0.68, 0.006, a); }
-  for (let i = 0; i < 8; i++) { const a = a0 + (a1 - a0) * (i + 0.5) / 8, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a); pushCol({ x0: x - 0.4, x1: x + 0.4, y0: y - 0.4, y1: y + 0.4, z0: z, z1: z + 0.86, active: true }); }
+  for (let i = 0; i < 8; i++) { const a = a0 + (a1 - a0) * (i + 0.5) / 8, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a); aoBlob(x, y, 0.5, 0.5, a, z); pushCol({ x0: x - 0.4, x1: x + 0.4, y0: y - 0.4, y1: y + 0.4, z0: z, z1: z + 0.86, active: true }); }
 }
 // tomaten in een kistje op een gedraaide module (lokale u, v in meters, hoek ang)
 function crateRot(cx, cy, ang, u, v, z, V, w = 0.4, d = 0.3) {
@@ -1045,7 +1093,7 @@ function crateRot(cx, cy, ang, u, v, z, V, w = 0.4, d = 0.3) {
 // wit presentatiemodule (1,2 m) op wieltjes met twee kistjes en een rasinfo-kaartje met QR-code
 function displayModule(cx, cy, ang, k) {
   const c = Math.cos(ang), s = Math.sin(ang), P = (a, b) => [cx + a * c - b * s, cy + a * s + b * c];
-  obox('black', cx, cy, 0.05, 0.11, 1.1, 0.5, ang); obox('white', cx, cy, 0.11, 0.9, 1.18, 0.58, ang, true); obox('tableWhite', cx, cy, 0.9, 0.93, 1.2, 0.62, ang);
+  aoBlob(cx, cy, 0.78, 0.46, ang); obox('black', cx, cy, 0.05, 0.11, 1.1, 0.5, ang); obox('white', cx, cy, 0.11, 0.9, 1.18, 0.58, ang, true); obox('tableWhite', cx, cy, 0.9, 0.93, 1.2, 0.62, ang);
   for (const [a, b] of [[-0.5, -0.22], [0.5, -0.22], [-0.5, 0.22], [0.5, 0.22]]) { const [x, y] = P(a, b); cyl('black', 0.035, 0.05, x, y, 0.0, 12); }
   crateRot(cx, cy, ang, -0.26, 0.02, 0.93, TOMATO[k % TOMATO.length]); crateRot(cx, cy, ang, 0.26, 0.02, 0.93, TOMATO[(k + 3) % TOMATO.length]);
   const [lx, ly] = P(0, -0.27); obox('white', lx, ly, 0.93, 1.03, 0.16, 0.012, ang); const [qx, qy] = P(0.045, -0.278); obox('black', qx, qy, 0.95, 1.0, 0.045, 0.004, ang);
@@ -1055,14 +1103,20 @@ function displayCurve(pts, k0) {
   for (let i = 0; i < n; i++) { const a = curve.getPointAt((i * 1.21 + 0.6) / L), t = curve.getTangentAt((i * 1.21 + 0.6) / L); displayModule(a.x, a.z, Math.atan2(t.z, t.x), k0 + i); }
 }
 // hangende wolk van papieren/akoestische panelen: de 'storytelling'-lamp boven de ovale tafel
-function paperCloud(cx, cy, rx, ry, zLo, zHi, zTop, n) {
-  const R = mulberry(77);
-  for (let i = 0; i < n; i++) {
+function paperCloud(cx, cy, rx, ry, zLo, zHi, zTop, n) { // vellen A4/A5 met verhalen, in een golvende wolk aan dunne draden
+  const R = mulberry(77), zm = (zLo + zHi) / 2, amp = (zHi - zLo) * 0.32;
+  for (let w = 0; w < n; w++) {
     let u, v; do { u = R() * 2 - 1; v = R() * 2 - 1; } while (u * u + v * v > 1);
-    const e = 1 - (u * u + v * v), x = cx + u * rx, y = cy + v * ry, zc = (zLo + zHi) / 2 + (R() - 0.5) * (zHi - zLo) * (0.35 + 0.65 * e);
-    const w = 0.35 + R() * 0.45, h = 0.22 + R() * 0.3, ang = R() * Math.PI;
-    obox('paperLamp', x, y, zc - h / 2, zc + h / 2, w, 0.012, ang);
-    box('black', x - 0.003, y - 0.003, zc + h / 2, x + 0.003, y + 0.003, zTop);
+    const e = 1 - (u * u + v * v), x = cx + u * rx, y = cy + v * ry, wave = Math.sin(v * 3.6 + u * 1.3) * amp * (0.45 + 0.55 * e), yaw0 = Math.cos(v * 3.6 + u * 1.3) * 0.7 + 0.3;
+    const cnt = 1 + Math.floor(R() * 3); let zt = zm + wave + (0.15 + R() * 0.25) * (cnt - 1) / 2 + 0.2;
+    box('black', x - 0.0015, y - 0.0015, zt, x + 0.0015, y + 0.0015, zTop);
+    for (let j = 0; j < cnt; j++) {
+      const land = R() < 0.25, A = R() < 0.55, sw = A ? 0.21 : 0.148, sh2 = A ? 0.297 : 0.21, W2 = land ? sh2 : sw, H2 = land ? sw : sh2;
+      const g = new THREE.PlaneGeometry(W2, H2, 6, 2), p = g.attributes.position, bend = (R() - 0.3) * 0.05, uv = g.attributes.uv, k = Math.floor(R() * 16);
+      for (let i = 0; i < p.count; i++) { const q = p.getX(i) / (W2 / 2); p.setZ(i, bend * (1 - q * q) + p.getY(i) * (R() - 0.5) * 0.002); uv.setXY(i, ((k % 4) + (land ? uv.getY(i) : uv.getX(i))) / 4, (3 - Math.floor(k / 4) + (land ? 1 - uv.getX(i) : uv.getY(i))) / 4); }
+      g.computeVertexNormals(); g.rotateX((R() - 0.5) * 0.12); g.rotateY(yaw0 + (R() - 0.5) * 0.7); g.translate(x + (R() - 0.5) * 0.02, zt - H2 / 2, -y + (R() - 0.5) * 0.02); addGeo('paperLamp', g);
+      zt -= H2 + 0.03 + R() * 0.06;
+    }
   }
 }
 // moswand met eiken lijst en hangvarens erboven
@@ -1071,12 +1125,24 @@ function mossWall(x0, x1, yFace, dir, z0, z1) {
   box('moss', x0 + 0.06, Math.min(yFace, y1), z0 + 0.06, x1 - 0.06, Math.max(yFace, y1), z1 - 0.06);
   for (const [a0, b0, c0, a1, c1] of [[x0, 0, z0, x1, z0 + 0.06], [x0, 0, z1 - 0.06, x1, z1], [x0, 0, z0, x0 + 0.06, z1], [x1 - 0.06, 0, z0, x1, z1]]) box('oak', a0, Math.min(yFace, yFace + dir * 0.09), c0, a1, Math.max(yFace, yFace + dir * 0.09), c1);
 }
+function leafAt(x, y, z, l, yaw, elev, droop, R, key = 'bigLeaf') { // één blad (gebogen vlak) met de basis in (x, y, z)
+  const w = l * 0.62, g = new THREE.PlaneGeometry(w, l, 2, 4), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const a = p.getX(i), t = p.getY(i) / l + 0.5; p.setXYZ(i, t * l, -droop * t * t * l + Math.abs(a) * 0.35, a); }
+  g.computeVertexNormals(); g.rotateZ(elev); g.rotateY(yaw); g.translate(x, z, -y); addGeo(key, g);
+}
+function leafTuft(x, y, z, n, r, R) { for (let i = 0; i < n; i++) { const a = R() * 6.283, d = R() * r; leafAt(x + Math.cos(a) * d, y + Math.sin(a) * d, z + R() * 0.05, 0.09 + R() * 0.05, a + (R() - 0.5), 0.2 + R() * 0.5, 0.5, R); } }
+function trailVine(x, y, z, len, R) { // hangende ranken (pothos): dunne stengel met afwisselende blaadjes
+  let px = x, py = y, pz = z; const dx = (R() - 0.5) * 0.25, dy = (R() - 0.5) * 0.25, n = Math.round(len / 0.07);
+  for (let i = 0; i < n; i++) { const t = i / n, nx = px + dx * 0.07 + Math.sin(i * 0.9 + x * 7) * 0.012, ny = py + dy * 0.07 + Math.cos(i * 1.1 + y * 5) * 0.012, nz = pz - 0.07;
+    beam('leafStem', W(px, py, pz), W(nx, ny, nz), 0.005, 0.005);
+    leafAt(nx, ny, nz, 0.075 + 0.03 * (1 - t) + R() * 0.02, i * 2.4 + R(), -0.3 - R() * 0.5, 0.3, R); px = nx; py = ny; pz = nz; }
+}
 function ferns(pts, z) { for (const [x, y, s] of pts) plantSpots.push([x, y, z, s, 'fern']); }
 
 function buildConcept() {
   // ---------- Ontvangst / corporate (0.03): kwartcirkel tapijt, ovale tafel (element), papieren lampwolk, lichtringen
   planExtrude('rug', [[24.94, 8.06], ...arcPts(24.94, 8.06, 5.2, Math.PI / 2, Math.PI, 48)], 0.011, 0.024);
-  paperCloud(22.8, 11.5, 1.55, 2.5, 3.5, 5.7, 7.3, 90);
+  paperCloud(22.8, 11.5, 1.6, 2.55, 3.6, 5.8, 7.3, 150);
   for (const [x, y] of [[21.0, 14.6], [24.0, 15.2]]) { const t = new THREE.TorusGeometry(0.45, 0.022, 8, 48); t.rotateX(Math.PI / 2); t.translate(x, 3.25, -y); addGeo('led', t); for (const a of [0, 2.1, 4.2]) box('black', x + 0.45 * Math.cos(a) - 0.003, y + 0.45 * Math.sin(a) - 0.003, 3.25, x + 0.45 * Math.cos(a) + 0.003, y + 0.45 * Math.sin(a) + 0.003, 7.0); }
   bowl(22.8, 11.5, 0.75, 22, 0.22);
   // ---------- Entree / sluis: bank met opbergvakken voor overschoenen, papierdispenser en gesloten afvalbak
@@ -1424,15 +1490,31 @@ function buildCrops() {
   const pm = inst(new THREE.CylinderGeometry(0.026, 0.026, 1, 6), M.alu, pipes.length * 2, false);
   pipes.forEach(([x, y0, y1], i) => { for (const s2 of [-1, 1]) { mtx.compose(new THREE.Vector3(x + s2 * 0.28, 0.16, -(y0 + y1) / 2), new THREE.Quaternion().setFromAxisAngle(_upX, Math.PI / 2), new THREE.Vector3(1, y1 - y0, 1)); pm.setMatrixAt(i * 2 + (s2 > 0 ? 1 : 0), mtx); } });
   // kamerplanten (grote bladeren in een spiraal) en jonge tomatenplantjes (rozet van blaadjes)
-  const big = []; for (let k = 0; k < 13; k++) { const yaw = k * 2.399, up = 0.35 + (k / 13) * 0.9, l = 0.42 - k * 0.012; const st = new THREE.CylinderGeometry(0.008, 0.01, up, 4, 1, true).toNonIndexed(); st.translate(Math.cos(yaw) * 0.03, up / 2, -Math.sin(yaw) * 0.03); { const uv = st.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.32, 0.5); } big.push(upN(st));
-    const pl = new THREE.PlaneGeometry(0.2, l); pl.translate(0, l / 2, 0); pl.rotateX(-Math.PI / 2 + 0.55 + (k / 13) * 0.5); pl.rotateY(yaw - Math.PI / 2); pl.translate(Math.cos(yaw) * 0.04, up, -Math.sin(yaw) * 0.04); big.push(upN(pl)); }
+  // kamerplant: een paar gebogen stengels met afwisselend geplaatste, hangende en gevouwen bladeren (geen 'stervorm')
+  const leafG = (l, yaw, elev, droop, bx, by, bz) => { const w = l * 0.6, g = new THREE.PlaneGeometry(w, l, 2, 4), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const a = p.getX(i), t = p.getY(i) / l + 0.5; p.setXYZ(i, t * l, -droop * t * t * l + Math.abs(a) * 0.3, a); }
+    g.computeVertexNormals(); g.rotateZ(elev); g.rotateY(yaw); g.translate(bx, by, bz); return g; };
+  const stemG = (x0, y0, z0, x1, y1, z1, r) => { const v = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0), L = v.length(), g = new THREE.CylinderGeometry(r * 0.7, r, L, 5, 1, true).toNonIndexed(); g.translate(0, L / 2, 0); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize())); g.translate(x0, y0, z0); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.5, 0.35); return g; };
+  const big = [], PR = mulberry(314);
+  for (let s3 = 0; s3 < 6; s3++) { const yaw0 = s3 * 1.05 + PR() * 0.5, H = 0.45 + PR() * 0.55, lean = 0.08 + PR() * 0.14; let px = (PR() - 0.5) * 0.08, pz = (PR() - 0.5) * 0.08, py = 0; const nseg = 6;
+    for (let k = 1; k <= nseg; k++) { const t = k / nseg, nx = Math.cos(yaw0) * lean * t * t + (PR() - 0.5) * 0.02, nz = -Math.sin(yaw0) * lean * t * t + (PR() - 0.5) * 0.02, ny = H * t; big.push(upN(stemG(px, py, pz, nx, ny, nz, 0.012 * (1.2 - t * 0.6)))); px = nx; py = ny; pz = nz;
+      if (k >= 2) { const l = 0.17 + PR() * 0.1 - t * 0.04; big.push(leafG(l, yaw0 + (k % 2 ? 1.2 : -1.2) + (PR() - 0.5) * 0.8, 0.75 - t * 0.2 - (1 - t) * 0.9 + PR() * 0.3, 0.55 + PR() * 0.4, px, py, pz)); } }
+    big.push(leafG(0.2 + PR() * 0.06, yaw0 + (PR() - 0.5) * 0.6, 1.0 + PR() * 0.3, 0.6, px, py, pz)); }
+  for (let k = 0; k < 7; k++) big.push(leafG(0.18 + PR() * 0.08, k * 0.9 + PR(), 0.15 + PR() * 0.3, 0.9, 0, 0.03, 0));
   const bigGeo = mergeGeometries(big.map(g => g.index ? g.toNonIndexed() : g));
+  // varen (Nephrolepis): lange, overhangende bladeren rond een kort hart
+  const frond = []; for (let k = 0; k < 22; k++) { const yaw = k * 2.399, up = k < 7, l = up ? 0.45 + (k % 3) * 0.06 : 0.5 + (k % 4) * 0.08, g = new THREE.PlaneGeometry(0.13, l, 1, 8), p = g.attributes.position, droop = up ? 0.55 : 1.25 + (k % 3) * 0.2, el = up ? 1.1 : 0.55;
+    for (let i = 0; i < p.count; i++) { const a = p.getX(i), t = p.getY(i) / l + 0.5, ang = el - droop * t; let x = 0, y = 0; for (let j = 0; j < 8; j++) { const aa = el - droop * (j / 8) * t; x += Math.cos(aa) * l * t / 8; y += Math.sin(aa) * l * t / 8; } p.setXYZ(i, x, y + Math.abs(a) * 0.15 * Math.cos(ang), a); }
+    g.computeVertexNormals(); g.rotateY(yaw); g.translate(Math.cos(yaw) * 0.03, 0.02, -Math.sin(yaw) * 0.03); frond.push(g); }
+  const fernGeo = mergeGeometries(frond.map(g => g.index ? g.toNonIndexed() : g));
   const seed = []; for (let k = 0; k < 5; k++) { const yaw = k * 1.257; seed.push(leafPlane(0.045, 0.085, yaw, 0.0, 0, 0.04 + k * 0.01, 0)); }
   const seedGeo = mergeGeometries(seed.map(g => g.index ? g.toNonIndexed() : g));
   const bigMat = new THREE.MeshStandardMaterial({ map: T.bigLeaf, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.7, envMapIntensity: 0.35 }); bigMat.clippingPlanes = CLIP;
-  const trays = plantSpots.filter(p => p[4] === 'tray'), pots = plantSpots.filter(p => p[4] !== 'tray');
+  const trays = plantSpots.filter(p => p[4] === 'tray'), pots = plantSpots.filter(p => !p[4]), fernSpots = plantSpots.filter(p => p[4] === 'fern');
+  const fernMat = new THREE.MeshStandardMaterial({ map: T.fern, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.75, envMapIntensity: 0.35 }); fernMat.clippingPlanes = CLIP;
+  if (fernSpots.length) { const fm = inst(fernGeo, fernMat, fernSpots.length, false); fernSpots.forEach(([x, y, z, s2], i) => { q.setFromAxisAngle(_up, rnd() * 6.28); const k = s2 * 1.5; mtx.compose(new THREE.Vector3(x, z, -y), q, new THREE.Vector3(k, k, k)); fm.setMatrixAt(i, mtx); c.setRGB(rr(0.85, 1.1), rr(0.9, 1.1), rr(0.8, 1.0)); fm.setColorAt(i, c); }); }
   const pm2 = inst(bigGeo, bigMat, pots.length, true), sm2 = inst(seedGeo, tomLeafMat, trays.length, false);
-  pots.forEach(([x, y, z, s2], i) => { q.setFromAxisAngle(_up, rnd() * 6.28); mtx.compose(new THREE.Vector3(x, z, -y), q, new THREE.Vector3(s2 * 1.6, s2 * 1.6, s2 * 1.6)); pm2.setMatrixAt(i, mtx); c.setRGB(rr(0.85, 1.1), rr(0.9, 1.1), rr(0.85, 1.05)); pm2.setColorAt(i, c); });
+  pots.forEach(([x, y, z, s2], i) => { q.setFromAxisAngle(_up, rnd() * 6.28); mtx.compose(new THREE.Vector3(x, z, -y), q, new THREE.Vector3(s2 * 1.55, s2 * 1.55, s2 * 1.55)); pm2.setMatrixAt(i, mtx); c.setRGB(rr(0.85, 1.1), rr(0.9, 1.1), rr(0.85, 1.05)); pm2.setColorAt(i, c); });
   trays.forEach(([x, y, z], i) => { q.setFromAxisAngle(_up, rnd() * 6.28); const k = rr(1.6, 2.4); mtx.compose(new THREE.Vector3(x, z, -y), q, new THREE.Vector3(k, k, k)); sm2.setMatrixAt(i, mtx); c.setRGB(rr(0.9, 1.15), rr(0.95, 1.15), rr(0.85, 1.05)); sm2.setColorAt(i, c); });
   // gepresenteerde tomaten (kistjes, schalen)
   const dm = inst(sphereGeo(1, 0, 0, 0, 1, 0.86, 1, 1), fruitMat, displayFruit.length, true);
@@ -2619,7 +2701,7 @@ const FLOORS = [['wood', 'Eiken'], ['concrete', 'Gepolijst beton'], ['tile', 'Te
 function defineEl(d) { d.values = {}; for (const [k, p] of Object.entries(d.props)) d.values[k] = p.def; ELS.push(d); elById[d.id] = d; return d; }
 // tafel met blad, onderstel en stoelen eromheen (ook op de verdieping)
 function tableSet(x0, y0, x1, y1, z, h, top, leg, chairMat) {
-  const tz = z + h;
+  const tz = z + h; aoBlob((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 + 0.15, (y1 - y0) / 2 + 0.15, 0, z);
   if (top === 'glass') { box('glass', x0, y0, tz - 0.02, x1, y1, tz, { col: true }); box('frame', x0, y0, tz - 0.025, x1, y1, tz - 0.02); } else box(top, x0, y0, tz - 0.04, x1, y1, tz, { col: true });
   const along = (x1 - x0) >= (y1 - y0);
   if (leg === 'oak') { for (const e of [0.25, -0.25]) { if (along) { const xx = e > 0 ? x0 + 0.25 : x1 - 0.33; box('oak', xx, y0 + 0.08, z, xx + 0.08, y1 - 0.08, tz - 0.04, { col: true }); } else { const yy = e > 0 ? y0 + 0.25 : y1 - 0.33; box('oak', x0 + 0.08, yy, z, x1 - 0.08, yy + 0.08, tz - 0.04, { col: true }); } } }
@@ -2684,17 +2766,16 @@ function defineElements() {
     build: v => {
       if (v.vorm === 'recht') { counter(21.2, 17.3, 23.8, 18.0, 0.95, v.front === 'fluted' ? 'anthracite' : v.front, v.blad); return; }
       const cx = 22.45, cy = 17.6, L = 3.2, Wd = 1.0, ang = 0.33, c = Math.cos(ang), s = Math.sin(ang);
-      planExtrude('black', stadium(cx, cy, L - 0.14, Wd - 0.14, ang, 22), 0, 0.1);
+      aoBlob(cx, cy, L * 0.6, Wd * 0.7, ang); planExtrude('black', stadium(cx, cy, L - 0.14, Wd - 0.14, ang, 22), 0, 0.1);
       const body = stadium(cx, cy, L - 0.06, Wd - 0.06, ang, 26);
-      planExtrude(v.front, v.front === 'fluted' ? flute(body, 0.022, 0.006) : body, 0.1, 0.93);
+      planExtrude(v.front, v.front === 'fluted' ? flute(body, 0.03, 0.009) : body, 0.1, 0.93);
       planExtrude(v.blad, stadium(cx, cy, L, Wd, ang, 26), 0.93, 0.97); colsAlong(cx, cy, L, Wd, ang, 0, 0.97);
       // ovale plantenring met hangplanten erboven
       planExtrude('black', stadium(cx, cy, 2.8, 1.0, ang, 26), 2.42, 2.56, [stadium(cx, cy, 2.62, 0.82, ang, 26).reverse()]);
       for (const u of [-1.1, 1.1]) for (const w of [-0.4, 0.4]) { const x = cx + u * c - w * s, y = cy + u * s + w * c; box('black', x - 0.004, y - 0.004, 2.56, x + 0.004, y + 0.004, CEIL); }
       const ring = stadium(cx, cy, 2.71, 0.91, ang, 26), R = mulberry(5);
       for (let i = 0; i < ring.length; i++) { const [x, y] = ring[i];
-        const g = new THREE.IcosahedronGeometry(0.13 + R() * 0.06, 0); g.scale(1, 0.7, 1); g.translate(x, 2.6, -y); addGeo('leaf', g);
-        if (i % 2 === 0) { const len = 0.45 + R() * 0.75, pl = new THREE.PlaneGeometry(0.26, len); pl.translate(0, -len / 2, 0); pl.rotateY(R() * Math.PI); pl.translate(x, 2.58, -y); addGeo('bigLeaf', pl); } }
+        leafTuft(x, y, 2.56, 9, 0.16, R); if (i % 2 === 0) trailVine(x, y, 2.55, 0.45 + R() * 0.9, R); }
       if (v.kruk !== 'geen') for (let i = 0; i < 4; i++) { const u = -1.05 + i * 0.7, w = -(Wd / 2 + 0.36); stool(cx + u * c - w * s, cy + u * s + w * c, v.kruk === 'cognac' ? 'cognac' : i % 2 ? 'olive' : 'mustard'); }
     } });
   defineEl({ id: 'lattenwand', name: 'Lattenwand en ontvangstbalie', room: 'Ontvangstruimte 0.03', view: ['', 23.8, 13.8, 0, 270],
@@ -2973,9 +3054,8 @@ function itemCrate(x0, y0, z, ti, w = 0.4, d = 0.3) {
   for (let x = x0 + 0.02 + r; x < x0 + w - 0.015 - r * 0.6; x += st) for (let y = y0 + 0.02 + r; y < y0 + d - 0.015 - r * 0.6; y += st) fruit(ti, x, y, z + 0.02, r);
 }
 function chairRot(x, y, ang, mat, z = 0) { // stoel in willekeurige richting (ang = richting waarin je kijkt)
-  const parts = [[mat, -0.23, -0.23, 0.43, 0.23, 0.23, 0.49], [mat, -0.23, -0.26, 0.49, 0.23, -0.2, 0.92]];
-  for (const [ox, oy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) parts.push(['black', ox * 0.2 - 0.015, oy * 0.2 - 0.015, 0, ox * 0.2 + 0.015, oy * 0.2 + 0.015, 0.43]);
-  for (const [k, a0, b0, c0, a1, b1, c1] of parts) { const g = new THREE.BoxGeometry(a1 - a0, c1 - c0, b1 - b0); g.translate((a0 + a1) / 2, (c0 + c1) / 2, -(b0 + b1) / 2); g.rotateY(ang - Math.PI / 2); g.translate(x, z, -y); addGeo(k, g); }
+  for (const [k, g0] of chairParts(mat)) { const g = g0.clone(); g.rotateY(ang - Math.PI / 2); g.translate(x, z, -y); addGeo(k, g); }
+  aoBlob(x - Math.cos(ang) * 0.02, y - Math.sin(ang) * 0.02, 0.36, 0.34, ang, z);
 }
 function cabinet(L, D, H, k, fronts = true) {
   box(k, -L / 2, -D / 2, 0.06, L / 2, D / 2, H, { col: true }); box('black', -L / 2 + 0.03, -D / 2 + 0.04, 0, L / 2 - 0.03, D / 2, 0.06);
