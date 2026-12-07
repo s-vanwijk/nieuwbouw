@@ -1430,26 +1430,34 @@ function buildCrops() {
   const setCol = (g, rgb) => { const n = g.attributes.position.count, a2 = new Float32Array(n * 3); for (let i = 0; i < n; i++) a2.set(rgb, i * 3); g.setAttribute('color', new THREE.BufferAttribute(a2, 3)); return g; };
   const upN = g => { const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); return g; };
   const leafPlane = (w, l, yaw, roll, x, y, z) => { const p = new THREE.PlaneGeometry(w, l); p.translate(0, l / 2, 0); p.rotateX(-Math.PI / 2); p.rotateZ(roll); p.rotateY(yaw); p.translate(x, y, z); return upN(p); };
-  const compoundLeaf = len => { const parts = [];
-    const rach = new THREE.CylinderGeometry(0.005, 0.008, len, 4, 1, true).toNonIndexed(); rach.rotateZ(-Math.PI / 2); rach.translate(len / 2, 0, 0); { const uv = rach.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.36, 0.5); } parts.push(rach);
-    for (const [s2, sz] of [[0.25, 0.8], [0.48, 1.0], [0.7, 1.05]]) for (const side of [1, -1]) parts.push(leafPlane(0.085 * sz * len / 0.45, 0.15 * sz * len / 0.45, side > 0 ? -0.5 : -2.64, rr(-0.25, 0.25), s2 * len, -s2 * s2 * 0.06, 0));
-    for (const [s2, side] of [[0.37, 1], [0.6, -1]]) parts.push(leafPlane(0.04 * len / 0.45, 0.06 * len / 0.45, side > 0 ? -0.4 : -2.74, 0, s2 * len, -0.01, 0)); // tussenblaadjes
-    parts.push(leafPlane(0.09 * len / 0.45, 0.17 * len / 0.45, -Math.PI / 2, 0, len * 0.9, -0.05, 0));                                // eindblaadje
-    return mergeGeometries(parts.map(g => { const q2 = g.index ? g.toNonIndexed() : g; return q2; })); };
+  const compoundLeaf = len => { const parts = [], Y = u => (0.32 * u - 0.62 * u * u) * len, slope = u => Math.atan(0.32 - 1.24 * u);
+    const rach = new THREE.CylinderGeometry(0.004, 0.008, len * 0.55, 4, 1, true).toNonIndexed(); rach.rotateZ(-Math.PI / 2 + 0.12); rach.translate(len * 0.27, Y(0.27) + 0.01, 0); { const uv = rach.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.36, 0.5); } parts.push(rach);
+    const lf = (u, w, l, side) => { const p = new THREE.PlaneGeometry(w, l); p.translate(0, l / 2, 0); p.rotateX(-Math.PI / 2); p.rotateX(side * 0.55); p.rotateY(side > 0 ? -0.55 : -2.59); p.rotateZ(slope(u) - 0.25); p.translate(u * len, Y(u), 0); return upN(p); };
+    for (const [u, sz] of [[0.22, 0.75], [0.42, 1.0], [0.62, 1.05], [0.8, 0.9]]) for (const side of [1, -1]) parts.push(lf(u + side * 0.02, 0.085 * sz * len / 0.45, 0.15 * sz * len / 0.45, side));
+    { const p = new THREE.PlaneGeometry(0.09 * len / 0.45, 0.17 * len / 0.45); p.translate(0, p.parameters.height / 2, 0); p.rotateX(-Math.PI / 2); p.rotateY(-Math.PI / 2); p.rotateZ(slope(0.95) - 0.2); p.translate(len * 0.93, Y(0.93), 0); parts.push(upN(p)); } // eindblaadje
+    return mergeGeometries(parts.map(g => g.index ? g.toNonIndexed() : g)); };
   const LEAF = [compoundLeaf(0.42), compoundLeaf(0.5)];
   const tomLeafMat = new THREE.MeshStandardMaterial({ map: T.leaflet, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.68, envMapIntensity: 0.5 }); tomLeafMat.clippingPlanes = CLIP;
   const stemMat = new THREE.MeshStandardMaterial({ color: 0x5b7a33, roughness: 0.7 }); stemMat.clippingPlanes = CLIP;
   const stemGeo = new THREE.CylinderGeometry(0.011, 0.014, 2.95, 5, 1, true); stemGeo.translate(0, 0.55 + 1.475, 0);
   const plantGeo = stemGeo;
-  const truss = (cherry, r) => {
-    const parts = [], n = cherry ? 10 : 6;
-    for (const [side, z0] of [[1, 1.35], [-1, 0.95], [1, 0.62]]) {
-      for (let k = 0; k < n; k++) { const t = k / (n - 1); parts.push(setCol(sphereGeo(r, side * (0.12 + t * 0.12) + (k % 2 ? 0.03 : -0.03) * (cherry ? 1 : 0.6), z0 - t * (cherry ? 0.22 : 0.3), (k % 2 ? 0.035 : -0.035)), [1, 1, 1])); }
-      const st = new THREE.CylinderGeometry(0.005, 0.006, 0.2, 4, 1, true).toNonIndexed(); st.rotateZ(side * 1.0); st.translate(side * 0.07, z0 + 0.07, 0); parts.push(setCol(st, [0.28, 0.45, 0.16]));
+  const truss = (V, hi) => {
+    const parts = [], cherry = !!V.cherry, r = V.r, ripeC = new THREE.Color(V.c), green = new THREE.Color(0x7fa24a), tc = new THREE.Color(), R = mulberry(Math.round(r * 1e4) + (hi ? 7 : 3));
+    const TR = hi ? [[1, 0.66, 1], [-1, 0.98, 0.72], [1, 1.3, 0.35]] : [[1, 0.66, 1], [-1, 0.98, 0.72]];
+    for (const [side, z0, ripe] of TR) {
+      const n = cherry ? (hi ? 11 : 7) : (r > 0.05 ? 4 : 5), L = cherry ? 0.26 : 0.13;
+      const ped = new THREE.CylinderGeometry(0.0035, 0.0045, 0.13, 4, 1, true).toNonIndexed(); ped.rotateZ(side * 1.25); ped.translate(side * 0.06, z0 + 0.03, 0); parts.push(setCol(ped, [0.33, 0.47, 0.2]));
+      const ra = new THREE.CylinderGeometry(0.003, 0.0035, L, 4, 1, true).toNonIndexed(); ra.rotateZ(side * 0.25); ra.translate(side * 0.13, z0 - L / 2 + 0.01, 0); parts.push(setCol(ra, [0.33, 0.47, 0.2]));
+      for (let k = 0; k < n; k++) { const t = n > 1 ? k / (n - 1) : 0, alt = k % 2 ? 1 : -1;
+        const x = side * (0.125 + t * L * 0.25 + (cherry ? alt * 0.018 : 0.01)), y = z0 - (cherry ? t * L : 0.02 + Math.floor(k / 2) * r * 1.75), z = cherry ? alt * 0.022 : (k === n - 1 && n % 2 ? 0 : (k % 2 ? 1 : -1) * r * 1.08);
+        const rk = r * (1 - t * (cherry ? 0.18 : 0.1)) * (0.92 + R() * 0.12), flat = cherry ? 0.95 : 0.86, rp = Math.min(1, Math.max(0, ripe + (0.5 - t) * 0.35 + (R() - 0.5) * 0.15));
+        tc.copy(green).lerp(ripeC, rp); if (rp > 0.2 && rp < 0.8) tc.lerp(new THREE.Color(0xe08a2a), 0.25 * (1 - Math.abs(rp - 0.5) * 2));
+        parts.push(setCol(sphereGeo(rk, x, y, z, 1, flat, 1, hi ? 1 : 0), [tc.r, tc.g, tc.b]));
+        if (hi) { const cx2 = new THREE.CircleGeometry(rk * 0.55, 5); cx2.rotateX(-Math.PI / 2); cx2.rotateY(R() * 6); cx2.translate(x, y + rk * flat * 0.97, z); { const nn = cx2.attributes.normal; for (let i = 0; i < nn.count; i++) nn.setXYZ(i, 0, 1, 0); } parts.push(setCol(cx2.toNonIndexed(), [0.22, 0.38, 0.14])); } }
     }
     return mergeGeometries(parts.map(g => { if (g.attributes.uv) g.deleteAttribute('uv'); return g; }));
   };
-  const tCache = {}; const trussFor = V => tCache[V.n] || (tCache[V.n] = truss(!!V.cherry, V.r));
+  const tCache = {}; const trussFor = (V, hi) => tCache[V.n + hi] || (tCache[V.n + hi] = truss(V, hi));
   const leafMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78, map: T.leafSolid }); leafMat.clippingPlanes = CLIP;
   const fruitMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.22, metalness: 0.0 }); fruitMat.clippingPlanes = CLIP;
   const trussMat = fruitMat.clone(); trussMat.vertexColors = true; trussMat.clippingPlanes = CLIP;
@@ -1468,21 +1476,21 @@ function buildCrops() {
         for (const dx of [-0.05, 0.05]) poly('cropLeaf', [W(x + dx, y0 + 0.2, 1.8), W(x + dx, y1 - 0.2, 1.8), W(x + dx, y1 - 0.2, 3.3), W(x + dx, y0 + 0.2, 3.3)]); // dichte kern van de rij
         for (let y = y0 + 0.3; y < y1 - 0.2; y += dens) spots.push([x + rr(-0.04, 0.04), y + rr(-0.05, 0.05)]);
       }
-      if (!spots.length) continue;
-      const lm = inst(plantGeo, stemMat, spots.length, false), tm = inst(trussFor(V), trussMat, spots.length, false);
-      const lv = inst(LEAF[vi % 2], tomLeafMat, spots.length * LP, false); const e3 = new THREE.Euler(0, 0, 0, 'YZX');
-      spots.forEach(([x, y], i) => {
-        q.setFromAxisAngle(_up, (rnd() < 0.5 ? 0 : Math.PI) + rr(-0.35, 0.35)); const s2 = rr(0.9, 1.1);
-        mtx.compose(pv.set(x, 0, -y), q, sc.set(1, rr(0.95, 1.05), 1)); lm.setMatrixAt(i, mtx);
-        for (let k = 0; k < LP; k++) { const h = 1.42 + k * (1.95 / (LP - 1)) + rr(-0.06, 0.06), kk = k / (LP - 1);
-          e3.set(0, k * 2.399 + rnd() * 0.6, -(0.12 + rnd() * 0.3) - (1 - kk) * 0.25); q.setFromEuler(e3); const ls = (1.05 + (1 - kk) * 0.35) * rr(0.85, 1.12);
-          mtx.compose(pv.set(x + rr(-0.02, 0.02), h, -y), q, sc.set(ls, ls, ls)); lv.setMatrixAt(i * LP + k, mtx); c.setRGB(rr(0.82, 1.08), rr(0.88, 1.1), rr(0.8, 1.05)); lv.setColorAt(i * LP + k, c); }
+      for (let sy = y0; sy < y1 - 0.5; sy += 11) { const seg = spots.filter(([, y]) => y >= sy && y < sy + 11); if (!seg.length) continue;
+      const lm = inst(plantGeo, stemMat, seg.length, false), th = inst(trussFor(V, true), trussMat, seg.length, false), tl = inst(trussFor(V, false), trussMat, seg.length, false);
+      const lv = inst(LEAF[vi % 2], tomLeafMat, seg.length * LP, false); const e3 = new THREE.Euler(0, 0, 0, 'YZX');
+      seg.forEach(([x, y], i) => {
         q.setFromAxisAngle(_up, (rnd() < 0.5 ? 0 : Math.PI) + rr(-0.35, 0.35));
-        mtx.compose(pv.set(x, 0, -y), q, sc.set(1, rr(0.95, 1.05), 1)); tm.setMatrixAt(i, mtx);
-        c.set(V.c); c.offsetHSL(rr(-0.01, 0.01), 0, rr(-0.04, 0.04)); tm.setColorAt(i, c);
+        mtx.compose(pv.set(x, 0, -y), q, sc.set(1, rr(0.95, 1.05), 1)); lm.setMatrixAt(i, mtx);
+        for (let k = 0; k < LP; k++) { const h = 1.5 + k * (1.85 / (LP - 1)) + rr(-0.06, 0.06), kk = k / (LP - 1);
+          e3.set(0, k * 2.399 + rnd() * 0.6, -0.05 - rnd() * 0.25 - (1 - kk) * 0.2 + kk * 0.25); q.setFromEuler(e3); const ls = (1.05 + (1 - kk) * 0.4) * rr(0.85, 1.12);
+          mtx.compose(pv.set(x + rr(-0.02, 0.02), h, -y), q, sc.set(ls, ls, ls)); lv.setMatrixAt(i * LP + k, mtx); c.setRGB(rr(0.78, 1.05), rr(0.86, 1.08), rr(0.76, 1.0)); lv.setColorAt(i * LP + k, c); }
+        q.setFromAxisAngle(_up, (rnd() < 0.5 ? 0 : Math.PI) + rr(-0.3, 0.3));
+        mtx.compose(pv.set(x, 0, -y), q, sc.set(1, rr(0.97, 1.03), 1)); th.setMatrixAt(i, mtx); tl.setMatrixAt(i, mtx);
+        c.setRGB(rr(0.92, 1.05), rr(0.92, 1.05), rr(0.92, 1.05)); th.setColorAt(i, c); tl.setColorAt(i, c);
       });
-      lm.computeBoundingSphere(); tm.computeBoundingSphere(); lv.computeBoundingSphere();
-      cropChunks.push({ x0: bx, x1: bx + 9.6, y0, y1, leaves: lv, stems: lm, fruit: tm, variety: V.n });
+      lm.computeBoundingSphere(); th.computeBoundingSphere(); tl.computeBoundingSphere(); lv.computeBoundingSphere();
+      cropChunks.push({ x0: bx, x1: bx + 9.6, y0: sy, y1: Math.min(y1, sy + 11), leaves: lv, stems: lm, fruit: th, fruitLo: tl, variety: V.n }); }
     }
   };
   zone(0, 55, 29.5, 73.5);
@@ -3317,7 +3325,7 @@ function cullCrops() {
   const x = camera.position.x, y = -camera.position.z, h = camera.position.y;
   for (const c of cropChunks) {
     const dx = Math.max(c.x0 - x, 0, x - c.x1), dy = Math.max(c.y0 - y, 0, y - c.y1), d = Math.hypot(dx, dy, Math.max(0, h - 4));
-    c.fruit.visible = d < (mode === 'orbit' ? 60 : 38); c.leaves.visible = d < (mode === 'walk' ? 90 : 220); if (c.stems) c.stems.visible = d < 60;
+    const near = mode === 'orbit' ? 0 : 7, far = mode === 'orbit' ? 55 : 19; c.fruit.visible = d < near; c.fruitLo.visible = d >= near && d < far; c.leaves.visible = d < (mode === 'orbit' ? 220 : 30); if (c.stems) c.stems.visible = d < 40;
   }
 }
 // opnamemodus (MP4): vaste tijdstap per beeld, geen afhankelijkheid van de klok
@@ -3396,7 +3404,7 @@ async function boot() {
     for (const g of ['Binnenwanden en deuren', 'Gevels, ramen en dak', 'Inrichting en afwerking']) { const og = document.createElement('optgroup'); og.label = g; for (const e of ELS.filter(x => grpOf(x) === g)) { const o = document.createElement('option'); o.value = e.id; o.textContent = e.name; og.appendChild(o); } sel.appendChild(og); } }
 }
 boot().catch(err => { $('#ldtxt').textContent = 'Het 3D-model kon niet laden: ' + err.message + '. Probeer een recente versie van Chrome, Edge, Safari of Firefox.'; console.error(err); });
-window.__dbg = { orbit, ELS, ITEMS, selectEl: x => selectEl(x), place(t, x, y, z, r, v) { const it = { id: newId(), t, v: itemValues(t, v), x, y, z, r }; ITEMS.set(it.id, it); buildItem(it); saveItem(it); return it.id; }, setWall(id, wand, deur) { const e = elById[id]; e.values.wand = wand; if (deur) e.values.deur = deur; buildEl(e, false); }, findPath, setWalkTarget, get walkTarget() { return walkTarget; }, M, T, scene, pickScene: (...a) => pickScene(...a), FB, pickAt(x, y, h, tx, ty, th) { const rc = new THREE.Raycaster(W(x, y, h), W(tx, ty, th).sub(W(x, y, h)).normalize()); return rc.intersectObjects(scene.children, true).slice(0, 4).map(i => (i.object.name || i.object.type) + '@' + i.point.toArray().map(v => v.toFixed(2)).join(',')); }, setMode, applyPreset, setCut, teleport, player, camera, get tourT() { return tourT; }, set tourT(v) { tourT = v; } };
+window.__dbg = { orbit, renderer, ELS, ITEMS, selectEl: x => selectEl(x), place(t, x, y, z, r, v) { const it = { id: newId(), t, v: itemValues(t, v), x, y, z, r }; ITEMS.set(it.id, it); buildItem(it); saveItem(it); return it.id; }, setWall(id, wand, deur) { const e = elById[id]; e.values.wand = wand; if (deur) e.values.deur = deur; buildEl(e, false); }, findPath, setWalkTarget, get walkTarget() { return walkTarget; }, M, T, scene, pickScene: (...a) => pickScene(...a), FB, pickAt(x, y, h, tx, ty, th) { const rc = new THREE.Raycaster(W(x, y, h), W(tx, ty, th).sub(W(x, y, h)).normalize()); return rc.intersectObjects(scene.children, true).slice(0, 4).map(i => (i.object.name || i.object.type) + '@' + i.point.toArray().map(v => v.toFixed(2)).join(',')); }, setMode, applyPreset, setCut, teleport, player, camera, get tourT() { return tourT; }, set tourT(v) { tourT = v; } };
 </script>
 </body>
 </html>
