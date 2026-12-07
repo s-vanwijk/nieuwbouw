@@ -570,7 +570,7 @@ function buildMaterials() {
   defMat('mustard', { color: 0xc4952a, roughness: 0.92 });
   defMat('olive', { color: 0x6b6a34, roughness: 0.92 });
   defMat('brass', { color: 0xcaa560, roughness: 0.22, metalness: 1 }, { cast: false });
-  defMat('paperLamp', { color: 0xfbf8f2, emissive: 0xffd7a0, emissiveIntensity: 0.6, roughness: 0.9, side: THREE.DoubleSide }, { cast: false });
+  defMat('paperLamp', { color: 0xfbf8f2, emissive: 0xffd7a0, emissiveIntensity: 0.35, roughness: 0.9, side: THREE.DoubleSide }, { cast: false });
   defMat('velvet', { color: 0x2b4a36, roughness: 0.9, sheen: 1, sheenColor: new THREE.Color(0x9fc29a), sheenRoughness: 0.35, side: THREE.DoubleSide }, { phys: true });
   defMat('sheer', { color: 0xf7f6f1, roughness: 0.9, transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide }, { cast: false, order: 3 });
   defMat('kasGlass', { color: 0xeef5f4, roughness: 0.04, metalness: 0.3, transparent: true, opacity: 0.13, depthWrite: false, envMapIntensity: 1.8 }, { cast: false, order: 2 });
@@ -1081,7 +1081,7 @@ function buildConcept() {
   bowl(22.8, 11.5, 0.75, 22, 0.22);
   // ---------- Entree / sluis: bank met opbergvakken voor overschoenen, papierdispenser en gesloten afvalbak
   box('anthracite', 16.08, 9.0, 0, 16.55, 10.95, 0.42, { col: true }); box('oak', 16.06, 8.98, 0.42, 16.57, 10.97, 0.46);
-  for (let y = 9.06; y < 10.9; y += 0.48) { box('black', 16.5, y, 0.06, 16.551, y + 0.42, 0.38); box('white', 16.3, y + 0.05, 0.08, 16.53, y + 0.37, 0.3); }
+  for (let y = 9.06; y < 10.9; y += 0.48) { box('black', 16.5, y, 0.06, 16.552, y + 0.42, 0.38); box('white', 16.3, y + 0.07, 0.08, 16.575, y + 0.35, 0.24); box('blue', 16.575, y + 0.1, 0.1, 16.578, y + 0.32, 0.2); }
   box('white', 16.06, 11.25, 1.05, 16.2, 11.6, 1.45); box('black', 16.2, 11.3, 1.08, 16.205, 11.55, 1.1);
   cyl('inox', 0.19, 0.68, 16.35, 11.42, 0, 24); cyl('black', 0.2, 0.04, 16.35, 11.42, 0.68, 24); colliders.push({ x0: 16.1, x1: 16.6, y0: 11.2, y1: 11.65, z0: 0, z1: 0.72, active: true });
   // ---------- Hal (0.02): logowand, moswand achter de proeftafel, route-lijnen in de vloer, hangplanten
@@ -1904,7 +1904,7 @@ function applyPreset(name) {
   scene.traverse(o => { if (o.material && 'envMapIntensity' in o.material && o.material !== M.glass && o.material !== M.ghGlass && o.material !== M.water) o.material.envMapIntensity = P.env; });
   ghLampMat.emissiveIntensity = P.lamps; M.lamp.emissiveIntensity = P.lamps; if (neonSign) neonSign.material.emissiveIntensity = name === 'dusk' ? 2.6 : 0.12;
   M.ngRoof.emissiveIntensity = P.gh; M.ngSide.emissiveIntensity = P.gh * 0.25; M.streetlamp.emissiveIntensity = P.street;
-  M.led.emissiveIntensity = P.interior; M.paperLamp.emissiveIntensity = name === 'dusk' ? 1.5 : 0.6; for (const L of interiorLights) L.intensity = L.userData.base ? L.userData.base * (name === 'dusk' ? 1.3 : 1) : (L.userData.base = L.intensity);
+  M.led.emissiveIntensity = P.interior; M.paperLamp.emissiveIntensity = name === 'dusk' ? 0.55 : 0.35; for (const L of interiorLights) L.intensity = L.userData.base ? L.userData.base * (name === 'dusk' ? 1.3 : 1) : (L.userData.base = L.intensity);
   if (steam) { steam.material.uniforms.uFog.value.set(P.fog); steam.material.uniforms.uDen.value = P.fogD; steam.material.uniforms.uLight.value = P.steam; }
   shadowDirty = true; bloom.enabled = name === 'dusk' || !lowGPU; bloom.strength = name === 'dusk' ? 0.75 : 0.22; bloom.threshold = name === 'dusk' ? 0.6 : 0.92;
   document.querySelectorAll('[data-time]').forEach(b => b.setAttribute('aria-pressed', b.dataset.time === name));
@@ -3296,7 +3296,7 @@ async function boot() {
   buildBuilding(); buildNeon();
   defineElements(); for (const e of ELS) buildEl(e, false);
   // binnenverlichting: warme plafondlampen die echt licht geven in de belangrijkste ruimtes
-  for (const [x, y, z, I, d] of [[21.5, 12.5, 5.8, 14, 15], [22.8, 11.5, 4.6, 7, 9], [22.4, 17.6, 2.7, 4, 7], [17.6, 19.5, 6.0, 14, 13], [32, 20, 6.6, 16, 15], [33, 20, 2.8, 8, 12], [12.5, 10.5, 2.8, 6, 10]]) {
+  for (const [x, y, z, I, d] of [[21.5, 12.5, 5.8, 14, 15], [22.8, 11.5, 4.4, 4, 8], [22.4, 17.6, 2.7, 4, 7], [17.6, 19.5, 6.0, 14, 13], [32, 20, 6.6, 16, 15], [33, 20, 2.8, 8, 12], [12.5, 10.5, 2.8, 6, 10]]) {
     const L = new THREE.PointLight(0xfff0dc, I, d, 2); L.position.copy(W(x, y, z)); scene.add(L); interiorLights.push(L); }
   setLoad(0.5, 'Kas en gewassen plaatsen…'); await tick();
   buildGreenhouse(); buildCrops();
