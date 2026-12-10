@@ -211,10 +211,10 @@ body.placing #stage canvas{cursor:copy}
   <div class="ld">
     <canvas id="ldLogo" width="492" height="200" role="img" aria-label="Axia Vegetable Seeds"></canvas>
     <div class="eyebrow">218300-B · Hoge Noordweg 6a · Naaldwijk</div>
-    <h1>Nieuwbouw bedrijfsruimte</h1>
-    <p>3D-impressie op basis van de plattegronden begane grond en verdieping (schaal 1:100), met de kas eromheen.</p>
+    <h1>New business premises</h1>
+    <p>3D impression based on the ground-floor and upper-floor plans (scale 1:100), with the greenhouse around it.</p>
     <div class="bar"><i id="ldfill"></i></div>
-    <div id="ldtxt">Model opbouwen…</div>
+    <div id="ldtxt">Building model…</div>
   </div>
 </div>
 
@@ -223,110 +223,110 @@ body.placing #stage canvas{cursor:copy}
 
 <header id="brand">
   <canvas id="brandLogo" width="492" height="200" role="img" aria-label="Axia Vegetable Seeds"></canvas>
-  <span>Nieuwbouw bedrijfsruimte · Naaldwijk</span>
+  <span>New business premises · Naaldwijk</span>
 </header>
 
 <div id="caption"><div id="capK"></div><div id="capT"></div><div id="capS"></div></div>
-<div id="tourbar" role="slider" aria-label="Tijdlijn film" tabindex="0"><i id="tourfill"></i></div>
+<div id="tourbar" role="slider" aria-label="Film timeline" tabindex="0"><i id="tourfill"></i></div>
 <div id="player" class="pnl" hidden>
-  <button class="btn" id="playBtn" aria-label="Pauzeren"><svg viewBox="0 0 24 24" fill="currentColor" id="playIco"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+  <button class="btn" id="playBtn" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="playIco"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
   <span id="tourTime">00:00 / 01:16</span>
-  <button class="btn nudge" id="sndBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/></svg><span id="sndLbl">Geluid uit</span></button>
-  <button class="btn ghost" id="skip">Overslaan</button>
+  <button class="btn nudge" id="sndBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/></svg><span id="sndLbl">Sound off</span></button>
+  <button class="btn ghost" id="skip">Skip</button>
 </div>
 <div id="endcard" hidden>
   <canvas id="endLogo" width="984" height="320" role="img" aria-label="Axia Vegetable Seeds"></canvas>
-  <div class="ec-t">Nieuwbouw bedrijfsruimte</div>
+  <div class="ec-t">New business premises</div>
   <div class="ec-s">Hoge Noordweg 6a · Naaldwijk</div>
 </div>
 
 <div id="roomchip" class="pnl" hidden><b id="rcName"></b><span id="rcMeta"></span></div>
 <div id="reticle" hidden></div>
 <div id="mapwrap" class="pnl" hidden>
-  <div class="eyebrow"><span id="mapLvl">Begane grond</span><span>N ↑</span></div>
-  <canvas id="minimap" width="400" height="400" aria-label="Plattegrond met uw positie; klik om erheen te gaan"></canvas>
+  <div class="eyebrow"><span id="mapLvl">Ground floor</span><span>N ↑</span></div>
+  <canvas id="minimap" width="400" height="400" aria-label="Floor plan with your position; click to go there"></canvas>
 </div>
 <div id="hint" class="pnl" hidden>
-  <h2>Rondlopen</h2>
+  <h2>Walk around</h2>
   <dl>
-    <dt>KLIK</dt><dd>Klik op de vloer en je loopt er vanzelf heen</dd>
-    <dt>SLEPEN</dt><dd>Rondkijken</dd>
-    <dt>W A S D</dt><dd>Zelf lopen (of pijltjestoetsen)</dd>
-    <dt>SHIFT</dt><dd>Sneller lopen</dd>
-    <dt>KAART</dt><dd>Klik op de plattegrond om te verplaatsen</dd>
-    <dt>F</dt><dd>Feedback plaatsen op de plek in het midden</dd>
-    <dt>GA NAAR</dt><dd>Direct naar een ruimte via het menu onderin</dd>
+    <dt>CLICK</dt><dd>Click the floor and you walk there automatically</dd>
+    <dt>DRAG</dt><dd>Look around</dd>
+    <dt>W A S D</dt><dd>Walk yourself (or arrow keys)</dd>
+    <dt>SHIFT</dt><dd>Walk faster</dd>
+    <dt>MAP</dt><dd>Click the floor plan to move</dd>
+    <dt>F</dt><dd>Place feedback at the centre point</dd>
+    <dt>GO TO</dt><dd>Jump straight to a room via the menu below</dd>
   </dl>
-  <div class="go">Klik om te beginnen</div>
+  <div class="go">Click to begin</div>
 </div>
 <div id="legend" class="pnl" hidden></div>
 <div id="labels"></div>
 <div id="pins"></div>
 <aside id="fbPanel" class="pnl" hidden aria-label="Feedback">
-  <header><h2>Feedback</h2><button class="btn" id="fbClose" aria-label="Feedback sluiten">✕</button></header>
-  <p class="fb-intro">Zet een opmerking op een plek in het model. Ruimte en standpunt worden meegenomen, zodat Claude weet wat er aangepast moet worden.</p>
-  <div class="fb-actions"><button class="btn primary" id="fbAdd">+ Opmerking op een plek</button><button class="btn ghost" id="fbGeneral">Algemene opmerking</button></div>
+  <header><h2>Feedback</h2><button class="btn" id="fbClose" aria-label="Close feedback">✕</button></header>
+  <p class="fb-intro">Place a comment at a spot in the model. The room and viewpoint are included, so Claude knows what to change.</p>
+  <div class="fb-actions"><button class="btn primary" id="fbAdd">+ Comment on a spot</button><button class="btn ghost" id="fbGeneral">General comment</button></div>
   <div class="fb-status" id="fbStatus"></div>
-  <div class="fb-filter" role="group" aria-label="Filter"><button class="btn" data-ff="open" aria-pressed="true">Open</button><button class="btn" data-ff="done" aria-pressed="false">Verwerkt</button><button class="btn" data-ff="all" aria-pressed="false">Alles</button></div>
+  <div class="fb-filter" role="group" aria-label="Filter"><button class="btn" data-ff="open" aria-pressed="true">Open</button><button class="btn" data-ff="done" aria-pressed="false">Done</button><button class="btn" data-ff="all" aria-pressed="false">All</button></div>
   <ol id="fbList"></ol>
 </aside>
-<aside id="cfgPanel" class="pnl" hidden aria-label="Aanpassen">
-  <header><div><div class="eyebrow" id="cfgRoom"></div><h2 id="cfgTitle">Aanpassen</h2></div><button class="btn" id="cfgClose" aria-label="Aanpassen sluiten">✕</button></header>
-  <div class="cfg-tabs" role="group" aria-label="Onderdeel"><button class="btn" data-tab="aanpassen" aria-pressed="true">Aanpassen</button><button class="btn" data-tab="toevoegen" aria-pressed="false">+ Toevoegen</button><button class="btn" data-tab="overzicht" aria-pressed="false">Overzicht</button></div>
-  <div class="cfg-tools"><label class="lbl" for="cfgPick">Element</label><select id="cfgPick"></select><button class="btn ghost" id="cfgView" hidden>Ga erheen</button></div>
+<aside id="cfgPanel" class="pnl" hidden aria-label="Customise">
+  <header><div><div class="eyebrow" id="cfgRoom"></div><h2 id="cfgTitle">Customise</h2></div><button class="btn" id="cfgClose" aria-label="Close customise">✕</button></header>
+  <div class="cfg-tabs" role="group" aria-label="Section"><button class="btn" data-tab="aanpassen" aria-pressed="true">Customise</button><button class="btn" data-tab="toevoegen" aria-pressed="false">+ Add</button><button class="btn" data-tab="overzicht" aria-pressed="false">Overview</button></div>
+  <div class="cfg-tools"><label class="lbl" for="cfgPick">Element</label><select id="cfgPick"></select><button class="btn ghost" id="cfgView" hidden>Go there</button></div>
   <div id="cfgBody"></div>
-  <footer><span id="cfgSum"></span><button class="btn ghost" id="cfgReset" hidden>Terug naar tekening</button><span id="cfgSave" class="fb-status"></span></footer>
+  <footer><span id="cfgSum"></span><button class="btn ghost" id="cfgReset" hidden>Back to drawing</button><span id="cfgSave" class="fb-status"></span></footer>
 </aside>
-<div id="fbPick" class="pnl" hidden><span>Klik in het model op de plek waar je opmerking over gaat.</span><button class="btn ghost" id="fbPickCancel">Annuleren</button></div>
+<div id="fbPick" class="pnl" hidden><span>Click the spot in the model your comment is about.</span><button class="btn ghost" id="fbPickCancel">Cancel</button></div>
 <form id="fbForm" class="pnl" hidden>
-  <div class="eyebrow">Nieuwe opmerking</div>
+  <div class="eyebrow">New comment</div>
   <div id="fbWhere"></div>
-  <label for="fbRoom">Ruimte of onderdeel</label>
+  <label for="fbRoom">Room or element</label>
   <select id="fbRoom"></select>
-  <label for="fbCat">Soort</label>
-  <select id="fbCat"><option>Indeling / maatvoering</option><option>Gevel / dak / ramen</option><option>Materiaal / kleur</option><option>Inrichting</option><option>Kas / teelt</option><option>Buitenterrein</option><option>Overig</option></select>
-  <label for="fbText">Opmerking</label>
-  <textarea id="fbText" required maxlength="2000" placeholder="Bijv. hier moet een deur naar de kas komen, of: deze wand wordt glas"></textarea>
-  <div class="row"><button type="button" class="btn ghost" id="fbCancel">Annuleren</button><button type="submit" class="btn primary" id="fbSave">Opslaan</button></div>
+  <label for="fbCat">Type</label>
+  <select id="fbCat"><option>Layout / dimensions</option><option>Facade / roof / windows</option><option>Material / colour</option><option>Furnishing</option><option>Greenhouse / cultivation</option><option>Outdoor area</option><option>Other</option></select>
+  <label for="fbText">Comment</label>
+  <textarea id="fbText" required maxlength="2000" placeholder="E.g. a door to the greenhouse should go here, or: this wall becomes glass"></textarea>
+  <div class="row"><button type="button" class="btn ghost" id="fbCancel">Cancel</button><button type="submit" class="btn primary" id="fbSave">Save</button></div>
 </form>
 <div id="joy" hidden><div id="joyKnob"></div></div>
 
-<nav id="dock" class="pnl" aria-label="Weergave">
-  <div class="grp" role="group" aria-label="Modus">
+<nav id="dock" class="pnl" aria-label="View">
+  <div class="grp" role="group" aria-label="Mode">
     <button class="btn" data-mode="tour" aria-pressed="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h3l2-2h6l2 2h3"/><path d="M2 9h4M18 9h4"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M12 16v3"/></svg>Drone-tour</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h3l2-2h6l2 2h3"/><path d="M2 9h4M18 9h4"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M12 16v3"/></svg>Drone tour</button>
     <button class="btn" data-mode="walk" aria-pressed="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2.5-6 2.5 2v4M8 12l2-4 4 1 2 3M11.5 15L12.5 9"/></svg>Rondlopen</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2.5-6 2.5 2v4M8 12l2-4 4 1 2 3M11.5 15L12.5 9"/></svg>Walk</button>
     <button class="btn" data-mode="orbit" aria-pressed="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l9-5 9 5-9 5z"/><path d="M3 9v6l9 5 9-5V9"/><path d="M12 14v6"/></svg>Maquette</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l9-5 9 5-9 5z"/><path d="M3 9v6l9 5 9-5V9"/><path d="M12 14v6"/></svg>Model</button>
   </div>
   <div class="sep"></div>
-  <div class="grp" id="cutGrp" role="group" aria-label="Doorsnede" hidden>
-    <span class="lbl">Snede</span>
-    <button class="btn" data-cut="all" aria-pressed="true">Compleet</button>
-    <button class="btn" data-cut="vd" aria-pressed="false">Verdieping</button>
-    <button class="btn" data-cut="bg" aria-pressed="false">Begane grond</button>
+  <div class="grp" id="cutGrp" role="group" aria-label="Section" hidden>
+    <span class="lbl">Section</span>
+    <button class="btn" data-cut="all" aria-pressed="true">Complete</button>
+    <button class="btn" data-cut="vd" aria-pressed="false">Upper floor</button>
+    <button class="btn" data-cut="bg" aria-pressed="false">Ground floor</button>
   </div>
   <div class="grp" id="gotoGrp" hidden>
-    <label class="lbl" for="goto">Ga naar</label>
+    <label class="lbl" for="goto">Go to</label>
     <select id="goto"></select>
   </div>
   <div class="sep"></div>
-  <div class="grp" role="group" aria-label="Tijdstip">
-    <span class="lbl">Licht</span>
-    <button class="btn" data-time="morning" aria-pressed="true">Ochtend</button>
-    <button class="btn" data-time="noon" aria-pressed="false">Middag</button>
-    <button class="btn" data-time="dusk" aria-pressed="false">Avond</button>
+  <div class="grp" role="group" aria-label="Time of day">
+    <span class="lbl">Light</span>
+    <button class="btn" data-time="morning" aria-pressed="true">Morning</button>
+    <button class="btn" data-time="noon" aria-pressed="false">Midday</button>
+    <button class="btn" data-time="dusk" aria-pressed="false">Evening</button>
   </div>
   <div class="sep"></div>
-  <div class="grp" role="group" aria-label="Kwaliteit"><span class="lbl">Kwaliteit</span><button class="btn" data-q="snel" aria-pressed="true">Snel</button><button class="btn" data-q="mooi" aria-pressed="false">Mooi</button></div>
+  <div class="grp" role="group" aria-label="Quality"><span class="lbl">Quality</span><button class="btn" data-q="snel" aria-pressed="true">Fast</button><button class="btn" data-q="mooi" aria-pressed="false">Nice</button></div>
   <div class="sep"></div>
   <button class="btn" id="cfgBtn" aria-pressed="false" aria-controls="cfgPanel">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Aanpassen</button>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Customise</button>
   <button class="btn" id="fbBtn" aria-expanded="false" aria-controls="fbPanel">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Feedback<span class="cnt" id="fbCount"></span></button>
   <div class="sep"></div>
-  <button class="btn" id="fsBtn" title="Volledig scherm" aria-label="Volledig scherm">
+  <button class="btn" id="fsBtn" title="Fullscreen" aria-label="Fullscreen">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 
@@ -551,8 +551,8 @@ function buildTextures() {
     g.strokeStyle = '#3d5a2a'; g.lineWidth = 3; g.beginPath(); g.moveTo(64, 512); g.lineTo(64, 8); g.stroke(); T.fern = tex(c, 1); T.fern.wrapS = T.fern.wrapT = THREE.ClampToEdgeWrapping; }
   // papieren lampbladen: atlas van 4x4 bedrukte vellen (historie, rassen, mensen van Axia)
   { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); const R = mulberry(23);
-    const heads = ['Sinds 1956', 'Naaldwijk', 'Van zaad tot smaak', 'Proeven', 'Het Westland', 'Onze telers', 'Rassen', 'Familiebedrijf', 'Veredeling', 'Cherry tomaat', 'Oogst', 'Duurzaam', 'Samen', 'De kas', 'Smaakpanel', 'Toekomst'];
-    const words = 'teelt zaad plant kas smaak tomaat ras teler oogst licht water bodem familie groei kleur zoet fris Westland proef veld zomer kennis vakmanschap'.split(' ');
+    const heads = ['Since 1956', 'Naaldwijk', 'From seed to flavour', 'Tasting', 'The Westland', 'Our growers', 'Varieties', 'Family business', 'Breeding', 'Cherry tomato', 'Harvest', 'Sustainable', 'Together', 'The greenhouse', 'Taste panel', 'Future'];
+    const words = 'cultivation seed plant greenhouse flavour tomato variety grower harvest light water soil family growth colour sweet fresh Westland tasting field summer knowledge craftsmanship'.split(' ');
     for (let k = 0; k < 16; k++) { const X = (k % 4) * 256, Y = Math.floor(k / 4) * 256; g.fillStyle = ['#fbf8f1', '#f7f2e6', '#fdfbf6', '#f4eee0'][k % 4]; g.fillRect(X, Y, 256, 256);
       g.fillStyle = 'rgba(120,100,70,.05)'; for (let i = 0; i < 60; i++) g.fillRect(X + R() * 256, Y + R() * 256, 1 + R() * 3, 1 + R() * 3);
       g.fillStyle = '#2c2a26'; g.font = `600 ${17 + Math.floor(R() * 6)}px Georgia, serif`; g.fillText(heads[k], X + 22, Y + 40);
@@ -579,7 +579,7 @@ function buildMaterials() {
   defMat('roof', { map: T.panelR, bumpMap: T.panelBumpR, bumpScale: 1.4, color: 0xe2e6e8, roughness: 0.32, metalness: 0.55, side: THREE.DoubleSide });
   defMat('sect', { map: T.sect, color: 0xe9ecee, roughness: 0.4, metalness: 0.4 });
   defMat('trim', { color: 0x2c3134, roughness: 0.45, metalness: 0.6 });
-  defMat('plaster', { color: 0xf6f6f4, roughness: 0.85 });
+  defMat('plaster', { color: 0xf1efe8, roughness: 0.85 });   // RAL 9010
   defMat('accentWall', { color: 0x3f5a48, roughness: 0.85 });
   defMat('concrete', { map: T.concrete, color: 0xffffff, roughness: 0.26, metalness: 0.0, envMapIntensity: 1.2 });
   defMat('wood', { map: T.wood, color: 0xffffff, roughness: 0.5 });
@@ -627,6 +627,12 @@ function buildMaterials() {
   defMat('tileDark', { map: T.tile, color: 0x55585b, roughness: 0.35 });
   defMat('pourWhite', { color: 0xecebe7, roughness: 0.22, envMapIntensity: 1.2 });
   defMat('feltGreen', { color: 0x3f5a48, roughness: 1 });
+  // systeemplafonds en tapijt volgens kleur- en materiaalstaat (Rockphon Sage, demoruimte zwart, Milliken Jardin)
+  defMat('sageCeil', { color: 0xa7c3a0, roughness: 0.92 });                 // Rockphon Sage 600x600
+  defMat('sageFrame', { color: 0x8ba380, roughness: 0.6, metalness: 0.2 });
+  defMat('blackCeil', { color: 0x1a1c1d, roughness: 0.88 });               // demoruimte: zwarte platen
+  defMat('blackFrame', { color: 0x0d0e0f, roughness: 0.5, metalness: 0.3 });
+  defMat('jardin', { map: T.rugG, color: 0x9fb690, roughness: 1 }, { cast: false }); // Milliken PGN25-260-240 Jardin
   defMat('zinc', { color: 0x4a4f54, roughness: 0.4, metalness: 0.7, side: THREE.DoubleSide });
   defMat('sedum', { map: T.leafSolid, color: 0x9bbf6a, roughness: 1, side: THREE.DoubleSide });
   defMat('inox', { color: 0xd4d9dc, roughness: 0.22, metalness: 0.95, side: THREE.DoubleSide });
@@ -1138,6 +1144,14 @@ function trailVine(x, y, z, len, R) { // hangende ranken (pothos): dunne stengel
     leafAt(nx, ny, nz, 0.075 + 0.03 * (1 - t) + R() * 0.02, i * 2.4 + R(), -0.3 - R() * 0.5, 0.3, R); px = nx; py = ny; pz = nz; }
 }
 function ferns(pts, z) { for (const [x, y, s] of pts) plantSpots.push([x, y, z, s, 'fern']); }
+// systeemplafond: 600x600 panelen in een zichtbaar T-profiel raster, bovenkant op hoogte z
+function tileCeiling(x0, y0, x1, y1, z, panel = 'sageCeil', frame = 'sageFrame', g = 0.6) {
+  box(frame, x0, y0, z - 0.05, x1, y1, z - 0.012);                                  // draagprofiel / rasterplaat
+  for (let x = x0; x < x1 - 0.02; x += g) for (let y = y0; y < y1 - 0.02; y += g) {
+    const xa = x + 0.013, ya = y + 0.013, xb = Math.min(x + g, x1) - 0.013, yb = Math.min(y + g, y1) - 0.013;
+    if (xb - xa > 0.03 && yb - ya > 0.03) box(panel, xa, ya, z - 0.05, xb, yb, z - 0.015);
+  }
+}
 
 function buildConcept() {
   // ---------- Ontvangst / corporate (0.03): kwartcirkel tapijt, ovale tafel (element), papieren lampwolk, lichtringen
@@ -1156,17 +1170,19 @@ function buildConcept() {
   box('led', 16.12, 14.9, 0.02, 16.13, 16.8, 0.05);
   mossWall(19.95, 23.75, 19.2 - PT / 2, -1, 0.0, 2.98);
   box('oak', 20.1, 19.0 - PT / 2, 2.62, 23.6, 19.2 - PT / 2, 2.66); ferns([[20.5, 18.98, 0.5], [21.4, 18.98, 0.45], [22.3, 18.98, 0.5], [23.2, 18.98, 0.45]], 2.66);
+  // eiken lattenwand naast de moswand, aan de binnenzijde (ontvangstruimte-perspectief)
+  slatWall('x', 25.1 - PT / 2, 18.4, 22.75, 0, 2.6, -1);
   const route = new THREE.CatmullRomCurve3([[17.9, 13.9], [17.6, 15.3], [18.6, 16.4], [20.4, 16.35], [22.4, 16.3], [24.2, 16.8], [25.6, 17.05], [29.5, 17.05]].map(([x, y]) => new THREE.Vector3(x, 0, y)));
   ribbon('brass', route, 0.035, 0.014, 260);
   const route2 = new THREE.CatmullRomCurve3([[18.25, 13.9], [18.0, 15.0], [18.9, 16.05], [20.4, 16.0], [22.4, 15.95], [24.4, 16.45], [25.6, 16.7], [29.5, 16.7]].map(([x, y]) => new THREE.Vector3(x, 0, y)));
   ribbon('brass', route2, 0.02, 0.014, 260);
   // ---------- Spreekkamer (0.11): rond tapijt, eiken lattenwand achter het scherm, fluwelen gordijn op een gebogen rail
-  cyl('rugGreen', 1.65, 0.012, 27.7, 21.3, 0.011, 64);
+  box('jardin', 25.28, 18.28, 0.004, 30.08, 23.82, 0.018);   // spreekkamer: tapijttegels Milliken PGN25-260-240 Jardin
   slatWall('x', 30.2 - PT / 2, 18.5, 23.7, 0, 2.98, -1);
   curtain('velvet', [[25.25, 22.3], [25.35, 23.35], [25.8, 23.72], [26.5, 23.78]], 0.02, 2.9, 0.06, 0.18);
   curtain('velvet', [[29.0, 23.78], [29.6, 23.74], [30.0, 23.4], [30.08, 22.6]], 0.02, 2.9, 0.06, 0.18);
   curtain('sheer', [[26.5, 23.8], [27.7, 23.82], [28.95, 23.8]], 0.02, 2.9, 0.035, 0.14);
-  plant(25.55, 18.55, 1.2); plant(29.75, 18.55, 1.0);
+  plant(29.75, 18.55, 1.0);   // plant pal voor de ingang van de spreekkamer verwijderd
   // ---------- Demoruimte / product (0.13): golvende modulaire presentatie, modules langs de gevel, kasten, proeftafels, gordijnen, railspots
   displayCurve([[31.0, 17.9], [33.2, 18.9], [35.4, 18.1], [37.6, 18.9], [38.9, 18.4]], 0);
   displayCurve([[31.4, 21.3], [33.6, 20.4], [35.8, 21.3], [38.0, 20.5], [39.0, 20.9]], 7);
@@ -1205,8 +1221,12 @@ function buildBuilding() {
     [10.6, 15.8, 0, EAVE, 'slot'], [20.0, 24.9, 0, EAVE, 'slot'] // aanpasbare gevelvlakken (kantine, ontvangst)
   ], ext);
   wall('panel', 25, 8, 25, 16, 0, EAVE, ST, [[8.4, 15.6, 0, EAVE, 'slot']], ext);
-  wall('panel', 25, 16, 40, 16, 0, EAVE, ST, [[25.6, 39.4, 0, EAVE, 'slot']], ext);
-  wall('panel', 40, 16, 40, 24, 0, EAVE, ST, [[16.4, 22.7, 0, EAVE, 'slot'], [22.95, 23.9, 0, 2.3, 'door']], ext);                    // buitendeur demoruimte naar de kas
+  wall('panel', 25, 16, 40, 16, 0, EAVE, ST, [[26.0, 28.6, 0.9, 2.6, 'win'], [30.3, 39.4, 0, EAVE, 'slot']], ext);   // raam in de gang 0.12 richting spreekkamer
+  // demoruimte oostgevel: nooduitgang (links, hoge y) + raam midden + raam rechts (niet geheel in de hoek); ramen lopen door naar boven in de presentatieruimte (geen deur boven)
+  wall('panel', 40, 16, 40, 24, 0, EAVE, ST, [
+    [16.95, 18.75, 0.9, 2.6, 'win'], [19.65, 21.45, 0.9, 2.6, 'win'], [22.5, 23.6, 0, 2.3, 'door'],
+    [16.95, 18.75, FL1 + 0.35, FL1 + 2.45, 'win'], [19.65, 21.45, FL1 + 0.35, FL1 + 2.45, 'win'], [22.5, 23.6, FL1 + 0.35, FL1 + 2.45, 'win']
+  ], ext);
   kasGevel(ext); // achtergevel naar de kas: volledig kasglas
   wall('panel', 0, 0, 0, 8, 0, R0.e, ST, [], ext); wall('panel', 0, 8, 0, 24, 0, EAVE, ST, [[9, 23, 0, EAVE, 'slot']], ext);
   // plint
@@ -1257,9 +1277,14 @@ function buildBuilding() {
   P(19.9, 21.4, 23.8, 21.4, [D(20.3, 21.2), D(21.75, 22.5), D(22.85, 23.6)]);  // MIVA / WK / WC
   P(21.6, 19.2, 21.6, 21.4); P(22.7, 19.2, 22.7, 21.4);
   P(25.1, 18.1, 25.1, 24, [D(22.9, 23.8)]); P(25.1, 18.1, 30.2, 18.1, [D(25.4, 26.3)]); P(30.2, 18.1, 30.2, 24);
+  // glazen schuifdeur tussen gang 0.12 en demoruimte — schuift naar links (richting y16)
+  glassWall(30.2, 16, 30.2, 18.1, 0, 2.95, [[16.4, 17.6]]);
+  box('steel', 30.08, 15.72, 2.5, 30.32, 17.68, 2.58);                     // bovenrail, loopt door naar links
+  box('glass', 30.15, 16.44, 0.04, 30.25, 17.56, 2.46);                    // glazen schuifblad (dicht)
+  cyl('chrome', 0.016, 0.95, 30.11, 17.46, 0.95, 10);                      // verticale greep
   // entree: glazen sluis met hygiënepoortjes
   glassWall(16, 11.8, 19.8, 11.8, 0, 2.9, [[17.0, 18.8]]);
-  glassWall(19.8, 8, 19.8, 11.8, 0, 2.9, [[9.7, 10.7]]);
+  wall('plaster', 19.8, 8, 19.8, 11.8, 0, CEIL, PT, [[8.5, 10.2, 0.95, 2.4, 'win']], { plan: false });   // dichte wand met raam tussen entree en ontvangstruimte
   // trap naar verdieping (18 treden, 3200)
   const N = 18, ys = 17.4, ye = 21.6, rise = FL1 / N, run = (ye - ys) / N;
   for (let i = 0; i < N; i++) { const top = rise * (i + 1); box('oak', 18.2, ys + i * run, top - 0.05, 19.45, ys + (i + 1) * run + 0.02, top, { walk: true }); box('steel', 18.22, ys + i * run, Math.max(0, top - 0.3), 19.43, ys + (i + 1) * run, top - 0.05); }
@@ -1267,7 +1292,10 @@ function buildBuilding() {
   poly('glass', [W(18.12, ys, 0.15), W(18.12, ye, FL1 + 0.15), W(18.12, ye, FL1 + 1.05), W(18.12, ys, 1.05)]);
   beam('frame', W(18.12, ys, 1.08), W(18.12, ye, FL1 + 1.08), 0.05, 0.05);
   colliders.push({ x0: 18.05, x1: 18.18, y0: ys, y1: ye, z0: 0, z1: 4.4, active: true });
-  wall('plaster', 19.55, ys, 19.55, ye, 0, CEIL, 0.1, [], { plan: false });
+  // rechterzijde van de trap: glazen balustrade (zoals links), alleen op de eerste verdieping
+  poly('glass', [W(19.55, ys, 0.15), W(19.55, ye, FL1 + 0.15), W(19.55, ye, FL1 + 1.05), W(19.55, ys, 1.05)]);
+  beam('frame', W(19.55, ys, 1.08), W(19.55, ye, FL1 + 1.08), 0.05, 0.05);
+  colliders.push({ x0: 19.49, x1: 19.61, y0: ys, y1: ye, z0: 0, z1: 4.4, active: true });
   box('plaster', 18.2, ye - 0.05, 0, 19.55, ye + 0.05, CEIL, { col: true });
   planLines.push({ hor: false, A: ys, B: ye, c: 18.12, ops: [], lvl: 0, glass: true, rail: true });
 
@@ -1287,6 +1315,11 @@ function buildBuilding() {
   for (const y of [18, 21]) pendant(26.5, y - 0.04, 38.5, y + 0.04, 6.0);
   pendant(20.5, 19.96, 24, 20.04, 6.0);
   for (const x of [3, 7]) pendant(x - 0.04, 1, x + 0.04, 7, 5.6);
+
+  // --- systeemplafonds (kleur- en materiaalstaat): entree/halletje en keuken sagegroen, demoruimte zwart
+  tileCeiling(16.0, 8.0, 19.8, 11.8, 2.70);                                  // halletje bij de ingang: Rockphon Sage op 2,70 m
+  tileCeiling(10.2, 8.0, 16.0, 13.3, 2.985);                                 // kantine/keuken: sagegroen
+  tileCeiling(30.2, 16.0, 40.0, 24.0, 2.985, 'blackCeil', 'blackFrame');     // demoruimte: zwarte platen 600x600
 
   // --- inrichting
   // Teeltkantoor 0.15
@@ -1320,7 +1353,7 @@ function buildBuilding() {
   for (const x of [12.5, 14.0, 15.35]) box('sanitary', x - 0.2, 15.6, 0, x + 0.2, 16.05, 0.42);
   for (const x of [20.8, 22.1, 23.2]) box('sanitary', x - 0.2, 19.3, 0, x + 0.2, 19.75, 0.42);
   // Spreekkamer 0.11
-  canvasPlane(2.0, 1.15, drawScreen('Welkom', 'SPREEKKAMER 0.11'), W(30.07, 21.3, 1.55), -Math.PI / 2, { emissive: 0.9 });
+  canvasPlane(2.0, 1.15, drawScreen('Welcome', 'MEETING ROOM 0.11'), W(30.07, 21.3, 1.55), -Math.PI / 2, { emissive: 0.9 });
   // Demoruimte 0.13 — tomatenrassen in kistjes
   // zie buildConcept(): golvende modules, kasten, proeftafels
   // Presentatieruimte 1.02 — scherm op wand I, stoelen gericht naar het westen
@@ -1409,14 +1442,15 @@ function buildGreenhouse() {
   for (const [y, xa, xb] of [[120, 0, 55], [24, 0, 55]]) for (let x = xa; x < xb - 0.01; x += SPAN) poly('ghGlass', [W(x, y, GUT), W(x + SPAN, y, GUT), W(x + SPAN / 2, y, GRID)]);
   // vloeren: paden beton, teelt op witte folie
   box('concrete', 0, 24, -0.2, 55, 29, 0.0, {}); box('concrete', 0, 74, -0.2, 55, 77, 0.0); box('foil', 0, 29, -0.05, 55, 74, 0.003); box('foil', 0, 77, -0.05, 55, 120, 0.003);
+  box('concrete', 0, 29, -0.15, 3.0, 120, 0.0);   // doorgaand betonpad links langs de teeltrijen
   // proeftafels met jonge tomatenplanten aan het middenpad
   for (const x of [2, 6.2, 10.4]) { box('alu', x, 74.4, 0.7, x + 3.0, 76.6, 0.78, { col: true }); for (let xx = x + 0.2; xx < x + 2.9; xx += 0.42) for (let yy = 74.6; yy < 76.5; yy += 0.42) plantSpots.push([xx, yy, 0.78, 0.33, 'tray']); }
 }
 // gewassen: tomaten aan de hoge draad, per vak een ander ras
 const TOMATO = [ // kleur, vruchtgrootte (m), tros-type
-  { n: 'rood trostomaat', c: 0xc42a1c, r: 0.042 }, { n: 'geel', c: 0xe9c11f, r: 0.04 }, { n: 'cherry rood', c: 0xd0281e, r: 0.019, cherry: true },
-  { n: 'oranje', c: 0xe8761c, r: 0.04 }, { n: 'bruin/chocolade', c: 0x5e2a1c, r: 0.043 }, { n: 'cherry geel', c: 0xf0b81e, r: 0.019, cherry: true },
-  { n: 'roze vleestomaat', c: 0xd9574a, r: 0.055 }, { n: 'groen gestreept', c: 0x86a03a, r: 0.042 }, { n: 'cocktail paars', c: 0x6a1f2a, r: 0.028 }];
+  { n: 'red vine tomato', c: 0xc42a1c, r: 0.042 }, { n: 'yellow', c: 0xe9c11f, r: 0.04 }, { n: 'cherry red', c: 0xd0281e, r: 0.019, cherry: true },
+  { n: 'orange', c: 0xe8761c, r: 0.04 }, { n: 'brown/chocolate', c: 0x5e2a1c, r: 0.043 }, { n: 'cherry yellow', c: 0xf0b81e, r: 0.019, cherry: true },
+  { n: 'pink beefsteak', c: 0xd9574a, r: 0.055 }, { n: 'green striped', c: 0x86a03a, r: 0.042 }, { n: 'cocktail purple', c: 0x6a1f2a, r: 0.028 }];
 // sphere with smooth normals (works on a non-indexed icosahedron)
 function sphereGeo(r, cx, cy, cz, sx = 1, sy = 1, sz = 1, detail = 0) {
   const g0 = new THREE.IcosahedronGeometry(1, detail), g = g0.index ? g0.toNonIndexed() : g0; const p = g.attributes.position, n = new Float32Array(p.count * 3);
@@ -1493,8 +1527,8 @@ function buildCrops() {
       cropChunks.push({ x0: bx, x1: bx + 9.6, y0: sy, y1: Math.min(y1, sy + 11), leaves: lv, stems: lm, fruit: th, fruitLo: tl, variety: V.n }); }
     }
   };
-  zone(0, 55, 29.5, 73.5);
-  zone(0, 55, 77.5, 119.5);
+  zone(3.2, 55, 29.5, 73.5);   // teeltrijen beginnen na het betonpad links
+  zone(3.2, 55, 77.5, 119.5);
   const pm = inst(new THREE.CylinderGeometry(0.026, 0.026, 1, 6), M.alu, pipes.length * 2, false);
   pipes.forEach(([x, y0, y1], i) => { for (const s2 of [-1, 1]) { mtx.compose(new THREE.Vector3(x + s2 * 0.28, 0.16, -(y0 + y1) / 2), new THREE.Quaternion().setFromAxisAngle(_upX, Math.PI / 2), new THREE.Vector3(1, y1 - y0, 1)); pm.setMatrixAt(i * 2 + (s2 > 0 ? 1 : 0), mtx); } });
   // kamerplanten (grote bladeren in een spiraal) en jonge tomatenplantjes (rozet van blaadjes)
@@ -2036,44 +2070,44 @@ composer.addPass(finish); composer.addPass(new OutputPass());
    RUIMTES (plattegrond) — voor HUD, labels en minikaart
    ========================================================================== */
 const ROOMS = [
-  { n: 'Entree', c: '0.01', a: 14, l: 0, r: [[16, 8, 19.8, 11.8]] },
-  { n: 'Hal', c: '0.02', a: 147, l: 0, r: [[0, 21.4, 25.1, 24], [16, 11.8, 19.9, 21.4], [19.9, 16, 25.1, 19.2], [23.8, 19.2, 25.1, 21.4], [0, 8.1, 3.5, 21.4]] },
-  { n: 'Ontvangstruimte', c: '0.03', a: 58, l: 0, r: [[19.9, 8, 25, 16]] },
-  { n: 'WK', c: '0.04', a: 2, l: 0, r: [[21.6, 19.2, 22.7, 21.4]] },
-  { n: 'Kantine', c: '0.05', a: 29, l: 0, r: [[10.2, 8, 16, 13.3]] },
-  { n: 'Sanitair', c: '0.06', a: 32, l: 0, r: [[8.6, 16.05, 11.8, 21.4], [10.2, 13.3, 16, 16.1]] },
-  { n: 'Kleedruimte D', c: '0.07', a: 10, l: 0, r: [[11.8, 16.1, 16, 18.6]] },
-  { n: 'Kleedruimte H', c: '0.08', a: 10, l: 0, r: [[11.8, 18.6, 16, 21.4]] },
-  { n: 'Technische dienst', c: '0.09', a: 54, l: 0, r: [[3.5, 8, 10.2, 16.05]] },
+  { n: 'Entrance', c: '0.01', a: 14, l: 0, r: [[16, 8, 19.8, 11.8]] },
+  { n: 'Hall', c: '0.02', a: 147, l: 0, r: [[0, 21.4, 25.1, 24], [16, 11.8, 19.9, 21.4], [19.9, 16, 25.1, 19.2], [23.8, 19.2, 25.1, 21.4], [0, 8.1, 3.5, 21.4]] },
+  { n: 'Reception', c: '0.03', a: 58, l: 0, r: [[19.9, 8, 25, 16]] },
+  { n: 'Cleaning closet', c: '0.04', a: 2, l: 0, r: [[21.6, 19.2, 22.7, 21.4]] },
+  { n: 'Canteen', c: '0.05', a: 29, l: 0, r: [[10.2, 8, 16, 13.3]] },
+  { n: 'Restrooms', c: '0.06', a: 32, l: 0, r: [[8.6, 16.05, 11.8, 21.4], [10.2, 13.3, 16, 16.1]] },
+  { n: 'Changing room W', c: '0.07', a: 10, l: 0, r: [[11.8, 16.1, 16, 18.6]] },
+  { n: 'Changing room M', c: '0.08', a: 10, l: 0, r: [[11.8, 18.6, 16, 21.4]] },
+  { n: 'Technical room', c: '0.09', a: 54, l: 0, r: [[3.5, 8, 10.2, 16.05]] },
   { n: 'Container', c: '0.10', a: 38, l: 0, r: [[0, 0, 10.3, 4]] },
-  { n: 'Spreekkamer 1', c: '0.11', a: 28, l: 0, r: [[25.1, 18.1, 30.2, 24]] },
-  { n: 'Gang', c: '0.12', a: 10, l: 0, r: [[25.1, 16, 30.2, 18.1]] },
-  { n: 'Demoruimte', c: '0.13', a: 76, l: 0, r: [[30.2, 16, 40, 24]] },
-  { n: 'MIVA', c: '0.14', a: 4, l: 0, r: [[19.9, 19.2, 21.6, 21.4]] },
-  { n: 'Teeltkantoor', c: '0.15', a: 26, l: 0, r: [[3.5, 16.05, 8.6, 21.4]] },
-  { n: 'WC', c: '0.17', a: 2, l: 0, r: [[22.7, 19.2, 23.8, 21.4]] },
-  { n: 'Goederenontvangst', c: '0.19', a: 38, l: 0, r: [[0, 4, 10.3, 8]] },
-  { n: 'Overloop', c: 'trap', a: null, l: 1, r: [[18.0, 21.6, 19.6, 24]] },
-  { n: 'Ruimte 1.01', c: '1.01', a: 42, l: 1, r: [[19.6, 16, 24.85, 24]] },
-  { n: 'Presentatieruimte', c: '1.02', a: 121, l: 1, r: [[24.85, 16, 40, 24]] },
-  { n: 'Opslagruimte 1', c: '0.20', a: 167, l: 1, r: [[3.3, 8, 16, 21.4]] },
+  { n: 'Meeting room', c: '0.11', a: 28, l: 0, r: [[25.1, 18.1, 30.2, 24]] },
+  { n: 'Corridor', c: '0.12', a: 10, l: 0, r: [[25.1, 16, 30.2, 18.1]] },
+  { n: 'Demo room', c: '0.13', a: 76, l: 0, r: [[30.2, 16, 40, 24]] },
+  { n: 'Accessible WC', c: '0.14', a: 4, l: 0, r: [[19.9, 19.2, 21.6, 21.4]] },
+  { n: 'Growing office', c: '0.15', a: 26, l: 0, r: [[3.5, 16.05, 8.6, 21.4]] },
+  { n: 'Toilet', c: '0.17', a: 2, l: 0, r: [[22.7, 19.2, 23.8, 21.4]] },
+  { n: 'Goods receipt', c: '0.19', a: 38, l: 0, r: [[0, 4, 10.3, 8]] },
+  { n: 'Landing', c: 'stairs', a: null, l: 1, r: [[18.0, 21.6, 19.6, 24]] },
+  { n: 'Lounge', c: '1.01', a: 42, l: 1, r: [[19.6, 16, 24.85, 24]] },
+  { n: 'Presentation room', c: '1.02', a: 121, l: 1, r: [[24.85, 16, 40, 24]] },
+  { n: 'Storage', c: '0.20', a: 167, l: 1, r: [[3.3, 8, 16, 21.4]] },
 ];
 const OUT = [
-  { n: 'Kas', c: 'tomaten', r: ghRegions.map(R => [R.x0, R.y0, R.x1, R.y1]) },
-  { n: 'Parkeerplein', c: 'P', r: [[0, -9.5, 30, 0], [10.3, 0, 46, 8], [25, 8, 52, 16], [40, 16, 56, 24]] },
-  { n: 'Weg tussen de kassen', c: 'weg', r: [[-5.8, -21, -1.2, 420]] },
-  { n: 'Hoge Noordweg', c: 'weg', r: [[-400, -19.5, 18, -12.5]] },
+  { n: 'Greenhouse', c: 'tomatoes', r: ghRegions.map(R => [R.x0, R.y0, R.x1, R.y1]) },
+  { n: 'Parking', c: 'P', r: [[0, -9.5, 30, 0], [10.3, 0, 46, 8], [25, 8, 52, 16], [40, 16, 56, 24]] },
+  { n: 'Service road', c: 'road', r: [[-5.8, -21, -1.2, 420]] },
+  { n: 'Hoge Noordweg', c: 'road', r: [[-400, -19.5, 18, -12.5]] },
 ];
 function roomAt(x, y, lvl) {
   for (const R of ROOMS) if (R.l === lvl) for (const r of R.r) if (x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) return R;
   if (lvl === 0) for (const R of OUT) for (const r of R.r) if (x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) return R;
-  return { n: 'Buitenterrein', c: 'Westland' };
+  return { n: 'Outdoor area', c: 'Westland' };
 }
 const GOTO = [
-  ['Parkeerplein', 33, 4, 0, 300], ['Entree', 17.9, 0.5, 0, 0], ['Ontvangstruimte', 21.0, 14.8, 0, 160], ['Hal', 17.2, 15.2, 0, 10],
-  ['Kantine', 15.2, 12.6, 0, 225], ['Teeltkantoor', 7.9, 17.0, 0, 300], ['Spreekkamer 1', 29.4, 19.0, 0, 300], ['Demoruimte (tomatenrassen)', 33.0, 19.6, 0, 90],
-  ['Presentatieruimte (verd.)', 38.5, 22.6, FL1, 245], ['Ruimte 1.01 (verd.)', 20.2, 17.0, FL1, 40], ['Technische dienst', 6.0, 11.0, 0, 90], ['Goederenontvangst', 9.4, 4.8, 0, 300],
-  ['Kas — tussen de tomaten', 48.0, 30.0, 0, 0], ['Kas — middenpad', 20, 26.5, 0, 90], ['Kas — glazen voorgevel', 47.9, 26.5, 0, 180], ['Laadpalen en neonlogo', 5.2, -7.5, 0, 0], ['Laad- en losdeuren', 16, 4, 0, 270],
+  ['Parking', 33, 4, 0, 300], ['Entrance', 17.9, 0.5, 0, 0], ['Reception', 21.0, 14.8, 0, 160], ['Hall', 17.2, 15.2, 0, 10],
+  ['Canteen', 15.2, 12.6, 0, 225], ['Growing office', 7.9, 17.0, 0, 300], ['Meeting room', 29.4, 19.0, 0, 300], ['Demo room (tomato varieties)', 33.0, 19.6, 0, 90],
+  ['Presentation room (upper)', 38.5, 22.6, FL1, 245], ['Lounge (upper)', 20.2, 17.0, FL1, 40], ['Technical room', 6.0, 11.0, 0, 90], ['Goods receipt', 9.4, 4.8, 0, 300],
+  ['Greenhouse — among the tomatoes', 48.0, 30.0, 0, 0], ['Greenhouse — central path', 20, 26.5, 0, 90], ['Greenhouse — glass front', 47.9, 26.5, 0, 180], ['Charging points & neon logo', 5.2, -7.5, 0, 0], ['Loading & unloading doors', 16, 4, 0, 270],
 ];
 
 /* ==========================================================================
@@ -2088,7 +2122,7 @@ function drawPlans() {
     const g = mapCanvas[lvl].getContext('2d'), s = MAPB.s; g.fillStyle = '#121816'; g.fillRect(0, 0, mapCanvas[lvl].width, mapCanvas[lvl].height);
     // kas
     g.fillStyle = 'rgba(143,191,106,.10)'; for (const R of ghRegions) { const [a, b] = mpx(R.x0, R.y1); g.fillRect(a, b, (R.x1 - R.x0) * s, (R.y1 - R.y0) * s); }
-    g.strokeStyle = 'rgba(143,191,106,.22)'; g.lineWidth = 2; for (const [yy0, yy1] of [[29.5, 73.5], [77.5, 119.5]]) for (let x = 0.8; x < 54.5; x += 1.6) { const [a, b] = mpx(x, yy1), [, d] = mpx(x, yy0); g.beginPath(); g.moveTo(a, b); g.lineTo(a, d); g.stroke(); }
+    g.strokeStyle = 'rgba(143,191,106,.22)'; g.lineWidth = 2; for (const [yy0, yy1] of [[29.5, 73.5], [77.5, 119.5]]) for (let x = 4.0; x < 54.5; x += 1.6) { const [a, b] = mpx(x, yy1), [, d] = mpx(x, yy0); g.beginPath(); g.moveTo(a, b); g.lineTo(a, d); g.stroke(); }
     g.fillStyle = '#262c2a'; for (const r of [[-5.8, -14, -1.2, 420]]) { const [a, b] = mpx(r[0], r[3]); g.fillRect(a, b, (r[2] - r[0]) * s, (r[3] - r[1]) * s); }
     if (SITE.edge) { g.beginPath(); let [a, b] = mpx(0, 0); g.moveTo(a, b); [a, b] = mpx(0, -9.5); g.lineTo(a, b); for (const p of SITE.edge) { [a, b] = mpx(p.x, p.y); g.lineTo(a, b); } for (const [x, y] of [[40.2, 24], [40.2, 16], [25, 16], [25, 8], [10.3, 8], [10.3, 0]]) { [a, b] = mpx(x, y); g.lineTo(a, b); } g.closePath(); g.fill(); }
     if (SITE.road) { g.strokeStyle = '#262c2a'; g.lineWidth = 6.4 * s; g.beginPath(); SITE.road.getSpacedPoints(300).forEach((p, i) => { const [a, b] = mpx(p.x, p.z); i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.stroke(); }
@@ -2108,7 +2142,7 @@ function drawPlans() {
     // labels
     g.fillStyle = '#2a3330'; g.textAlign = 'center';
     for (const R of ROOMS) if (R.l === lvl && R.r[0][2] - R.r[0][0] > 2) { const r = R.r[0]; const [a, b] = mpx((r[0] + r[2]) / 2, (r[1] + r[3]) / 2); g.font = '600 13px Archivo, Arial'; g.fillText(R.n, a, b); g.font = '11px "IBM Plex Mono", monospace'; g.fillStyle = '#9a6a1f'; g.fillText(R.c + (R.a ? ' · ' + R.a + ' m²' : ''), a, b + 14); g.fillStyle = '#2a3330'; }
-    g.fillStyle = 'rgba(200,225,190,.75)'; g.font = '600 18px Archivo, Arial'; if (lvl === 0) { let [a, b] = mpx(27, 76); g.fillText('TOMATENKAS', a, b); [a, b] = mpx(34, 3); g.fillStyle = 'rgba(238,241,236,.6)'; g.fillText('P', a, b); [a, b] = mpx(-14, -20); g.fillText('HOGE NOORDWEG', a, b); g.fillStyle = 'rgba(238,241,236,.35)'; [a, b] = mpx(-28, -4); g.fillText('BUREN', a, b); [a, b] = mpx(-3.5, 100); g.save(); g.translate(a, b); g.rotate(-Math.PI / 2); g.fillText('WEG', 0, 0); g.restore(); }
+    g.fillStyle = 'rgba(200,225,190,.75)'; g.font = '600 18px Archivo, Arial'; if (lvl === 0) { let [a, b] = mpx(27, 76); g.fillText('TOMATO GREENHOUSE', a, b); [a, b] = mpx(34, 3); g.fillStyle = 'rgba(238,241,236,.6)'; g.fillText('P', a, b); [a, b] = mpx(-14, -20); g.fillText('HOGE NOORDWEG', a, b); g.fillStyle = 'rgba(238,241,236,.35)'; [a, b] = mpx(-28, -4); g.fillText('BUREN', a, b); [a, b] = mpx(-3.5, 100); g.save(); g.translate(a, b); g.rotate(-Math.PI / 2); g.fillText('ROAD', 0, 0); g.restore(); }
   }
 }
 function drawMinimap(x, y, yaw, lvl) {
@@ -2251,31 +2285,31 @@ function updateWalk(dt) {
    ========================================================================== */
 const BPM = 100, BEAT = 60 / BPM, BAR = BEAT * 4;
 const SHOTS = [
-  { t: 'Nieuwbouw bedrijfsruimte', s: 'Axia Vegetable Seeds — Hoge Noordweg 6a, Naaldwijk', d: 7.2, cut: true,
+  { t: 'New business premises', s: 'Axia Vegetable Seeds — Hoge Noordweg 6a, Naaldwijk', d: 7.2, cut: true,
     p: [W(85, -95, 72), W(62, -76, 52), W(44, -56, 38)], q: [W(28, 55, 0), W(25, 40, 0), W(20, 15, 3)] },
-  { t: 'Kopgevel aan de weg', s: 'Neonlogo en laadpalen voor elektrische auto’s', d: 4.8, cut: true,
+  { t: 'Street-side gable', s: 'Neon logo and charging points for electric cars', d: 4.8, cut: true,
     p: [W(-6, -14, 2.2), W(2, -11.5, 2.0), W(9, -9.6, 2.4)], q: [W(5, 0, 3.6), W(5.2, 0, 3.3), W(8, 0, 2.9)] },
-  { t: 'Entree', s: 'Strak afdak met inbouwspots, glas tot boven', d: 4.8, cut: true,
+  { t: 'Entrance', s: 'Sleek canopy with recessed spots, full-height glazing', d: 4.8, cut: true,
     p: [W(25, -7, 3.2), W(20, -2.5, 2.3), W(17.9, 3, 1.75), W(17.9, 7, 1.75)], q: [W(17.9, 6, 3.6), W(17.9, 8, 2.7), W(17.9, 12, 1.75), W(17.9, 14, 1.6)] },
-  { t: 'Hygiënesluis', s: 'Overschoenen, borstels in de vloer, het buisje draait open', d: 4.8,
+  { t: 'Hygiene lock', s: 'Overshoes, floor brushes and a bar that swings open', d: 4.8,
     p: [W(17.9, 7, 1.75), W(17.9, 10.5, 1.6), W(17.9, 12.4, 1.45), W(17.9, 14.2, 1.6)], q: [W(17.9, 14, 1.3), W(17.9, 13.4, 0.4), W(17.9, 16, 1.3), W(16.1, 15.9, 1.7)] },
-  { t: 'Hal 0.02', s: 'Logowand, moswand en de ovale proeftafel met hangende planten', d: 9.6,
+  { t: 'Hall 0.02', s: 'Logo wall, moss wall and the oval tasting table with hanging plants', d: 9.6,
     p: [W(17.9, 14.2, 1.6), W(18.5, 15.2, 1.6), W(20.4, 15.0, 1.7), W(23.6, 15.4, 1.8)], q: [W(16.1, 15.9, 1.7), W(19.2, 19.0, 1.6), W(22.2, 18.4, 1.4), W(21.2, 19.1, 1.9)] },
-  { t: 'Ontvangstruimte 0.03', s: 'Ovale tafel op warm tapijt, onder een wolk van verhalen op papier', d: 9.6, cut: true,
+  { t: 'Reception 0.03', s: 'Oval table on warm carpet, beneath a cloud of stories on paper', d: 9.6, cut: true,
     p: [W(24.3, 14.0, 2.2), W(24.4, 11.0, 1.9), W(23.6, 9.0, 1.8), W(20.6, 9.4, 2.6)], q: [W(22.6, 11.0, 1.0), W(22.6, 11.5, 1.4), W(22.8, 12.0, 2.6), W(22.8, 11.8, 5.0)] },
-  { t: 'Spreekkamer 0.11', s: 'Ovale tafel, cognac leer, fluwelen gordijnen en eiken latten', d: 7.2, cut: true,
+  { t: 'Meeting room 0.11', s: 'Table and chairs, cognac leather, velvet curtains and oak slats', d: 7.2, cut: true,
     p: [W(25.7, 18.9, 1.75), W(26.3, 19.2, 1.6), W(27.3, 19.0, 1.7)], q: [W(28.6, 22.6, 0.9), W(29.6, 21.8, 1.3), W(30.1, 20.8, 1.45)] },
-  { t: 'Demoruimte 0.13', s: 'Golvende modules met tomatenrassen en zicht op de kas', d: 9.6, cut: true,
+  { t: 'Demo room 0.13', s: 'Flowing modules with tomato varieties and a view of the greenhouse', d: 9.6, cut: true,
     p: [W(31, 22.9, 1.95), W(33.5, 21.6, 1.6), W(36.5, 20.0, 1.45), W(39.0, 17.5, 1.6)], q: [W(34, 20.5, 0.9), W(36.5, 19.2, 0.9), W(39, 18.6, 1.0), W(39.5, 24, 1.6)] },
-  { t: 'Kantine 0.05', s: 'Lange tafel, schaal met tomaten', d: 4.8, cut: true,
+  { t: 'Canteen 0.05', s: 'Long table, bowl of tomatoes', d: 4.8, cut: true,
     p: [W(15.6, 8.6, 1.65), W(14.6, 9.6, 1.5), W(12.8, 10.1, 1.4)], q: [W(11, 12.5, 1.0), W(12, 12.6, 0.9), W(11, 13, 1.0)] },
-  { t: 'Lounge 1.01', s: 'De trap op naar de gebogen cognac bank boven de hal', d: 7.2, cut: true,
+  { t: 'Lounge 1.01', s: 'Up the stairs to the curved cognac bench above the hall', d: 7.2, cut: true,
     p: [W(18.8, 16.2, 1.72), W(18.8, 18.5, 2.9), W(18.8, 21.2, 4.6), W(20.6, 22.7, 4.9), W(22.2, 22.75, 4.95)], q: [W(18.8, 20, 2.2), W(18.8, 23, 3.6), W(19.6, 24, 4.8), W(21.8, 19.6, 4.0), W(22.2, 18.6, 3.9)] },
-  { t: 'Presentatieruimte 1.02', s: 'Rassenpresentatie: tomaten in kistjes', d: 9.6,
+  { t: 'Presentation room 1.02', s: 'Variety presentation: tomatoes in crates', d: 9.6,
     p: [W(22.2, 22.75, 4.95), W(24, 22.6, 4.9), W(26.5, 22.2, 4.95), W(33, 21.4, 5.0), W(36.2, 19.6, 4.65)], q: [W(22.2, 18.6, 3.9), W(26, 22.4, 4.9), W(30, 19.5, 4.6), W(37.5, 17.9, 4.0), W(37.7, 17.8, 4.1)] },
-  { t: 'De tomatenkas', s: 'Tomaten aan de hoge draad — per vak een ander ras', d: 4.8, cut: true,
+  { t: 'The tomato greenhouse', s: 'Tomatoes on the high wire — a different variety per bay', d: 4.8, cut: true,
     p: [W(48, 29, 1.6), W(48, 46, 1.7), W(47, 60, 4), W(40, 80, 22)], q: [W(47.8, 40, 1.3), W(48, 58, 1.5), W(44, 74, 3), W(30, 50, 0)] },
-  { t: 'Totaalbeeld', s: 'Bedrijfsruimte en kas als één geheel', d: 7.2,
+  { t: 'The whole picture', s: 'Premises and greenhouse as one whole', d: 7.2,
     p: [W(40, 80, 22), W(36, 90, 30), W(70, 60, 45), W(82, -20, 60)], q: [W(30, 50, 0), W(28, 40, 0), W(28, 40, 0), W(26, 35, 0)] },
 ];
 SHOTS.forEach(s => { s.pc = new THREE.CatmullRomCurve3(s.p, false, 'centripetal'); s.qc = new THREE.CatmullRomCurve3(s.q, false, 'centripetal'); });
@@ -2453,7 +2487,7 @@ function setMode(m) {
   if (m === 'orbit') {
     if (prev !== 'tour') { camera.position.copy(W(60, -55, 45)); }
     orbit.target.copy(W(25, 30, 2)); orbit.update();
-    $('#legend').innerHTML = '<b>Maquette</b><span>Slepen om te draaien · scrollen om te zoomen · rechtermuis om te schuiven. Kies een snede om de indeling per verdieping te zien.</span>';
+    $('#legend').innerHTML = '<b>Model</b><span>Drag to rotate · scroll to zoom · right-mouse to pan. Choose a section to see the layout per floor.</span>';
   }
   if (walk) {
     if (prev === 'none' || prev === 'tour' || prev === 'orbit') teleport(GOTO[0]);
@@ -2526,7 +2560,7 @@ $('#fsBtn').addEventListener('click', () => { try { if (document.fullscreenEleme
    ========================================================================== */
 const FB = { items: [], db: null, user: null, me: null, canWrite: true, filter: 'open', picking: false, draft: null, local: false, hl: null };
 const fbEls = { panel: $('#fbPanel'), list: $('#fbList'), status: $('#fbStatus'), form: $('#fbForm'), pick: $('#fbPick'), count: $('#fbCount'), pins: $('#pins') };
-const FB_PLACES = [...ROOMS.map(r => r.n + (r.l ? ' (verdieping)' : '')), 'Gevel / dak', 'Kas', 'Voorplein / parkeren', 'Omgeving', 'Algemeen'];
+const FB_PLACES = [...ROOMS.map(r => r.n + (r.l ? ' (upper floor)' : '')), 'Facade / roof', 'Greenhouse', 'Parking', 'Surroundings', 'General'];
 FB_PLACES.forEach(n => { const o = document.createElement('option'); o.textContent = n; $('#fbRoom').appendChild(o); });
 const rc = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function pickScene(cx, cy) {
@@ -2538,10 +2572,10 @@ function pickScene(cx, cy) {
 function describeSpot(pt) {
   const x = pt.x, y = -pt.z, h = pt.y, lvl = h > FL1 - 0.3 && h < 7.2 && x > 3 && x < 40.5 && y > 7.9 && y < 24.1 ? 1 : 0;
   const inB = x >= -0.3 && x <= 40.3 && y >= -0.3 && y <= 24.3 && (y >= 8 || x <= 10.6) && (y >= 16 || x <= 25.3);
-  let R = roomAt(x, y, lvl); if (R.n === 'Buitenterrein' || (!ROOMS.includes(R) && lvl)) R = roomAt(x, y, 0);
-  let place = ROOMS.includes(R) ? R.n + (R.l ? ' (verdieping)' : '') : R.n === 'Kas' ? 'Kas' : R.n === 'Voorplein' ? 'Voorplein / parkeren' : 'Omgeving';
-  if (inB && h > 6.6) place = 'Gevel / dak';
-  if (inB && !ROOMS.includes(R)) place = 'Gevel / dak';
+  let R = roomAt(x, y, lvl); if (R.n === 'Outdoor area' || (!ROOMS.includes(R) && lvl)) R = roomAt(x, y, 0);
+  let place = ROOMS.includes(R) ? R.n + (R.l ? ' (upper floor)' : '') : R.n === 'Greenhouse' ? 'Greenhouse' : R.n === 'Parking' ? 'Parking' : 'Surroundings';
+  if (inB && h > 6.6) place = 'Facade / roof';
+  if (inB && !ROOMS.includes(R)) place = 'Facade / roof';
   return { place, code: ROOMS.includes(R) ? R.c : '', lvl };
 }
 function currentView() {
@@ -2562,9 +2596,9 @@ function startPick() {
 function stopPick() { FB.picking = false; document.body.classList.remove('picking'); fbEls.pick.hidden = true; }
 function openForm(pt) {
   stopPick();
-  const d = pt ? describeSpot(pt) : { place: 'Algemeen', code: '', lvl: 0 };
+  const d = pt ? describeSpot(pt) : { place: 'General', code: '', lvl: 0 };
   FB.draft = { p: pt ? [+pt.x.toFixed(2), +(-pt.z).toFixed(2), +pt.y.toFixed(2)] : null, lvl: d.lvl, code: d.code, view: currentView() };
-  $('#fbWhere').textContent = pt ? d.place + (d.code && d.code !== 'trap' ? ' · ' + d.code : '') : 'Algemene opmerking over het ontwerp';
+  $('#fbWhere').textContent = pt ? d.place + (d.code && d.code !== 'trap' ? ' · ' + d.code : '') : 'General comment about the design';
   $('#fbRoom').value = d.place; $('#fbText').value = '';
   fbEls.form.hidden = false; renderPins(); setTimeout(() => $('#fbText').focus(), 30);
 }
@@ -2608,10 +2642,10 @@ document.querySelectorAll('[data-ff]').forEach(b => b.addEventListener('click', 
 fbEls.form.addEventListener('submit', async e => {
   e.preventDefault(); const text = $('#fbText').value.trim(); if (!text || !FB.draft) return;
   const doc = { text, place: $('#fbRoom').value, code: FB.draft.code, cat: $('#fbCat').value, p: FB.draft.p, lvl: FB.draft.lvl, view: FB.draft.view, status: 'open', at: new Date().toISOString(), by: FB.me || null };
-  const btn = $('#fbSave'); btn.disabled = true; btn.textContent = 'Opslaan…';
-  try { await fbWrite(null, doc); closeForm(); openPanel(true); FB.filter = 'open'; document.querySelectorAll('[data-ff]').forEach(x => x.setAttribute('aria-pressed', x.dataset.ff === 'open')); setStatus('Opgeslagen.'); }
-  catch (err) { setStatus(err && err.code === 'quota_exceeded' ? 'Opslaan lukt niet: de opslag is vol. Verwijder verwerkte opmerkingen.' : 'Opslaan lukte niet. Probeer het nog eens.'); }
-  finally { btn.disabled = false; btn.textContent = 'Opslaan'; }
+  const btn = $('#fbSave'); btn.disabled = true; btn.textContent = 'Saving…';
+  try { await fbWrite(null, doc); closeForm(); openPanel(true); FB.filter = 'open'; document.querySelectorAll('[data-ff]').forEach(x => x.setAttribute('aria-pressed', x.dataset.ff === 'open')); setStatus('Saved.'); }
+  catch (err) { setStatus(err && err.code === 'quota_exceeded' ? 'Saving failed: storage is full. Remove resolved comments.' : 'Saving failed. Please try again.'); }
+  finally { btn.disabled = false; btn.textContent = 'Save'; }
 });
 function setStatus(t) { fbEls.status.textContent = t; }
 // opslag
@@ -2628,15 +2662,15 @@ async function initFeedback() {
   let cl = null; try { cl = window.claude && window.claude.use ? window.claude : null; } catch (e) { }
   const [db, user] = cl ? await Promise.all([cl.use('db').catch(() => null), cl.use('user').catch(() => null)]) : [null, null];
   FB.user = user; FB.me = user ? await user.id() : null;
-  if (!db) { FB.local = true; FB.items = loadLocal(); setStatus('Opmerkingen worden alleen in deze browser bewaard. Open de gedeelde pagina om ze met anderen en Claude te delen.'); renderList(); return; }
+  if (!db) { FB.local = true; FB.items = loadLocal(); setStatus('Comments are saved only in this browser. Open the shared page to share them with others and Claude.'); renderList(); return; }
   FB.db = db; const cw = user ? await user.can('data.write') : null; FB.canWrite = cw !== false; FB.isEditor = user ? await user.canEdit() : false;
-  if (!FB.canWrite) { $('#fbAdd').hidden = true; $('#fbGeneral').hidden = true; setStatus('Je kunt de opmerkingen lezen. Plaatsen kan met bewerk- of bijdragersrechten.'); }
-  setStatus('Opmerkingen laden…');
-  const timer = setTimeout(() => setStatus('De opmerkingen zijn nog niet bereikbaar; ze verschijnen zodra de verbinding er is.'), 10000);
+  if (!FB.canWrite) { $('#fbAdd').hidden = true; $('#fbGeneral').hidden = true; setStatus('You can read the comments. Posting requires edit or contributor rights.'); }
+  setStatus('Loading comments…');
+  const timer = setTimeout(() => setStatus('The comments are not reachable yet; they appear once the connection is established.'), 10000);
   db.collection('feedback').orderBy('at', 'asc').onSnapshot(snap => {
-    if (!snap.metadata.fromCache) { clearTimeout(timer); if (fbEls.status.textContent.startsWith('Opmerkingen laden') || fbEls.status.textContent.startsWith('De opmerkingen zijn nog')) setStatus(''); }
+    if (!snap.metadata.fromCache) { clearTimeout(timer); if (fbEls.status.textContent.startsWith('Loading comments') || fbEls.status.textContent.startsWith('The comments are not reachable')) setStatus(''); }
     FB.items = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderList();
-  }, err => { clearTimeout(timer); setStatus(err.code === 'revoked' ? '' : 'De opmerkingen konden niet worden geladen.'); });
+  }, err => { clearTimeout(timer); setStatus(err.code === 'revoked' ? '' : 'The comments could not be loaded.'); });
 }
 async function renderList() {
   const all = FB.items.slice().sort((a, b) => String(a.at).localeCompare(String(b.at)));
@@ -2648,24 +2682,24 @@ async function renderList() {
   const ids = [...new Set(shown.map(i => i.by).filter(Boolean))];
   const ps = FB.user && ids.length ? await FB.user.profiles(ids) : {};
   fbEls.list.textContent = '';
-  if (!shown.length) { const li = document.createElement('li'); li.className = 'fb-empty'; li.style.border = '0'; li.textContent = FB.filter === 'done' ? 'Nog geen verwerkte opmerkingen.' : 'Nog geen open opmerkingen. Kies "Opmerking op een plek" en klik in het model op wat je wilt laten aanpassen.'; fbEls.list.appendChild(li); return; }
+  if (!shown.length) { const li = document.createElement('li'); li.className = 'fb-empty'; li.style.border = '0'; li.textContent = FB.filter === 'done' ? 'No resolved comments yet.' : 'No open comments yet. Choose "Comment on a spot" and click in the model on what you want changed.'; fbEls.list.appendChild(li); return; }
   for (const it of shown) {
     const li = document.createElement('li'); if (it.status === 'done') li.classList.add('done'); if (FB.hl === it.id) li.classList.add('hl');
     const top = document.createElement('div'); top.className = 'fb-top';
     const n = document.createElement('span'); n.className = 'fb-num'; n.textContent = it._n;
-    const r = document.createElement('span'); r.className = 'fb-room'; r.textContent = (it.place || 'Algemeen') + (it.code && it.code !== 'trap' && !String(it.place).includes(it.code) ? ' · ' + it.code : '');
+    const r = document.createElement('span'); r.className = 'fb-room'; r.textContent = (it.place || 'General') + (it.code && it.code !== 'trap' && !String(it.place).includes(it.code) ? ' · ' + it.code : '');
     const c = document.createElement('span'); c.className = 'fb-cat'; c.textContent = (it.cat || '').split(' /')[0];
     top.append(n, r, c);
     const t = document.createElement('div'); t.className = 'fb-text'; t.textContent = it.text;
     const m = document.createElement('div'); m.className = 'fb-meta';
-    const who = it.by ? ((ps[it.by] && ps[it.by].name) || (it.by === FB.me ? 'jij' : 'iemand')) : (FB.local ? 'jij' : 'iemand');
-    let when = ''; try { when = new Date(it.at).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { }
-    m.textContent = who + ' · ' + when + (it.status === 'done' ? ' · verwerkt' : '');
+    const who = it.by ? ((ps[it.by] && ps[it.by].name) || (it.by === FB.me ? 'you' : 'someone')) : (FB.local ? 'you' : 'someone');
+    let when = ''; try { when = new Date(it.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { }
+    m.textContent = who + ' · ' + when + (it.status === 'done' ? ' · resolved' : '');
     const row = document.createElement('div'); row.className = 'fb-row';
     const mk = (label, fn) => { const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = label; b.addEventListener('click', fn); row.appendChild(b); return b; };
-    if (it.view) mk('Bekijk', () => { FB.hl = it.id; goView(it.view); renderList(); });
-    if (FB.canWrite) mk(it.status === 'done' ? 'Heropen' : 'Verwerkt', () => fbWrite(it.id, { status: it.status === 'done' ? 'open' : 'done' }).catch(() => setStatus('Wijzigen lukte niet.')));
-    if (FB.canWrite && (FB.local || it.by === FB.me || FB.isEditor)) { const del = mk('Verwijder', () => { if (del.dataset.sure) fbDelete(it.id).catch(() => setStatus('Verwijderen lukte niet.')); else { del.dataset.sure = '1'; del.textContent = 'Zeker weten?'; setTimeout(() => { delete del.dataset.sure; del.textContent = 'Verwijder'; }, 3000); } }); }
+    if (it.view) mk('View', () => { FB.hl = it.id; goView(it.view); renderList(); });
+    if (FB.canWrite) mk(it.status === 'done' ? 'Reopen' : 'Resolve', () => fbWrite(it.id, { status: it.status === 'done' ? 'open' : 'done' }).catch(() => setStatus('Change failed.')));
+    if (FB.canWrite && (FB.local || it.by === FB.me || FB.isEditor)) { const del = mk('Remove', () => { if (del.dataset.sure) fbDelete(it.id).catch(() => setStatus('Removing failed.')); else { del.dataset.sure = '1'; del.textContent = 'Are you sure?'; setTimeout(() => { delete del.dataset.sure; del.textContent = 'Remove'; }, 3000); } }); }
     li.append(top, t, m, row); fbEls.list.appendChild(li);
   }
 }
@@ -2676,7 +2710,7 @@ function renderPins() {
   if (FB.draft && FB.draft.p) list.push({ p: FB.draft.p, _n: '+', _new: true });
   for (const it of list) {
     const b = document.createElement('button'); b.className = 'pin' + (it.status === 'done' ? ' done' : '') + (it._new ? ' new' : ''); b.type = 'button';
-    b.setAttribute('aria-label', 'Opmerking ' + it._n + (it.place ? ': ' + it.place : ''));
+    b.setAttribute('aria-label', 'Comment ' + it._n + (it.place ? ': ' + it.place : ''));
     const s2 = document.createElement('span'), i2 = document.createElement('i'); i2.textContent = it._n; s2.appendChild(i2); b.appendChild(s2);
     if (!it._new) b.addEventListener('click', () => { FB.hl = it.id; openPanel(true); setTimeout(() => fbEls.list.querySelector('li.hl')?.scrollIntoView({ block: 'nearest' }), 50); });
     fbEls.pins.appendChild(b); pinEls.push({ el: b, v: new THREE.Vector3(it.p[0], it.p[2], -it.p[1]) });
@@ -2701,11 +2735,11 @@ const ELS = [], elById = {};
 const SW = { oak: '#c49a6c', walnut: '#7a5236', tableWhite: '#f1f0ec', anthracite: '#2d3033', concreteTop: '#b9b6b0', glass: 'linear-gradient(135deg,#cfe3ea,#7d98a3)', marble: 'linear-gradient(135deg,#fff,#d9d9dc)',
   black: '#1b1d1f', white: '#f4f4f2', chrome: 'linear-gradient(135deg,#f5f7f8,#9ea6ab)', fabric: '#4d6b55', fabric2: '#8a8f93', fabricBlack: '#222426', fabricOker: '#b58a3a', fabricBlue: '#2f4f78',
   wood: '#c49a6c', concrete: '#c8c6c1', tile: '#e1e1e3', tileDark: '#55585b', pourWhite: '#ecebe7', feltGreen: '#3f5a48', thatch: '#b89a63', zinc: '#4a4f54', sedum: '#7fa35a' };
-const FACADE = { zilver: [0xf0f2f3, 0xe2e6e8, 'Zilvergrijs (huidig)', '#d9dde0'], wit: [0xffffff, 0xf2f4f5, 'Wit', '#ffffff'], antraciet: [0x5a5f64, 0x4a4f54, 'Antraciet', '#4f5459'], groen: [0x6f8f78, 0x5f7f69, 'Donkergroen', '#5f7f69'], zand: [0xe9dfcc, 0xd8ccb6, 'Zand', '#e2d6c0'] };
-const TOPS = [['oak', 'Eiken'], ['walnut', 'Noten'], ['tableWhite', 'Wit composiet'], ['anthracite', 'Antraciet'], ['concreteTop', 'Beton'], ['marble', 'Marmer'], ['glass', 'Glas']];
-const LEGS = [['black', 'Zwart staal'], ['oak', 'Eiken sledepoot'], ['white', 'Wit'], ['chrome', 'Chroom']];
-const CHAIRS = [['fabric', 'Groen'], ['cognac', 'Cognac leer'], ['velvet', 'Groen fluweel'], ['mustard', 'Mosterd'], ['olive', 'Olijf'], ['fabric2', 'Grijs'], ['fabricBlack', 'Zwart'], ['fabricOker', 'Oker'], ['fabricBlue', 'Blauw']];
-const FLOORS = [['wood', 'Eiken'], ['concrete', 'Gepolijst beton'], ['tile', 'Tegel licht'], ['tileDark', 'Tegel antraciet'], ['pourWhite', 'Gietvloer wit']];
+const FACADE = { zilver: [0xf0f2f3, 0xe2e6e8, 'Silver-grey (current)', '#d9dde0'], wit: [0xffffff, 0xf2f4f5, 'White', '#ffffff'], antraciet: [0x5a5f64, 0x4a4f54, 'Anthracite', '#4f5459'], groen: [0x6f8f78, 0x5f7f69, 'Dark green', '#5f7f69'], zand: [0xe9dfcc, 0xd8ccb6, 'Sand', '#e2d6c0'] };
+const TOPS = [['oak', 'Oak'], ['walnut', 'Walnut'], ['tableWhite', 'White composite'], ['anthracite', 'Anthracite'], ['concreteTop', 'Concrete'], ['marble', 'Marble'], ['glass', 'Glass']];
+const LEGS = [['black', 'Black steel'], ['oak', 'Oak sled base'], ['white', 'White'], ['chrome', 'Chrome']];
+const CHAIRS = [['fabric', 'Green'], ['cognac', 'Cognac leather'], ['velvet', 'Green velvet'], ['mustard', 'Mustard'], ['olive', 'Olive'], ['fabric2', 'Grey'], ['fabricBlack', 'Black'], ['fabricOker', 'Ochre'], ['fabricBlue', 'Blue']];
+const FLOORS = [['wood', 'Oak'], ['concrete', 'Polished concrete'], ['tile', 'Light tile'], ['tileDark', 'Anthracite tile'], ['pourWhite', 'White poured floor']];
 function defineEl(d) { d.values = {}; for (const [k, p] of Object.entries(d.props)) d.values[k] = p.def; ELS.push(d); elById[d.id] = d; return d; }
 // tafel met blad, onderstel en stoelen eromheen (ook op de verdieping)
 function tableSet(x0, y0, x1, y1, z, h, top, leg, chairMat) {
@@ -2718,12 +2752,12 @@ function tableSet(x0, y0, x1, y1, z, h, top, leg, chairMat) {
   if (chairMat) chairsAround(x0, y0, x1, y1, chairMat, z);
 }
 const tableProps = (sizes, def) => ({
-  blad: { label: 'Tafelblad', opts: TOPS, def: 'oak' },
-  maat: { label: 'Afmeting', opts: [...Object.entries(sizes).map(([k, v]) => [k, v[0].toLocaleString('nl-NL') + ' × ' + v[1].toLocaleString('nl-NL') + ' m']), ['geen', 'Geen tafel']], def },
-  poot: { label: 'Onderstel', opts: LEGS, def: 'black' },
-  stoel: { label: 'Stoelen', opts: CHAIRS, def: 'fabric' } });
+  blad: { label: 'Tabletop', opts: TOPS, def: 'oak' },
+  maat: { label: 'Size', opts: [...Object.entries(sizes).map(([k, v]) => [k, v[0].toLocaleString('en-GB') + ' × ' + v[1].toLocaleString('en-GB') + ' m']), ['geen', 'No table']], def },
+  poot: { label: 'Base', opts: LEGS, def: 'black' },
+  stoel: { label: 'Chairs', opts: CHAIRS, def: 'fabric' } });
 function defTable(id, name, room, cx, cy, axis, sizes, def, view, stoel = 'fabric', vorm = 'recht') {
-  const props = { vorm: { label: 'Vorm', opts: [['ovaal', 'Ovaal, modulair'], ['recht', 'Rechthoekig']], def: vorm }, ...tableProps(sizes, def) };
+  const props = { vorm: { label: 'Shape', opts: [['ovaal', 'Oval, modular'], ['recht', 'Rectangular']], def: vorm }, ...tableProps(sizes, def) };
   const d = defineEl({ id, name, room, view, props, build: v => { if (v.maat === 'geen') return; const [L, Wd] = sizes[v.maat];
     if (v.vorm === 'ovaal') return ovalTableSet(cx, cy, L, Wd, axis === 'x' ? 0 : Math.PI / 2, 0, v.blad, v.poot, v.stoel);
     const hx = axis === 'x' ? L / 2 : Wd / 2, hy = axis === 'x' ? Wd / 2 : L / 2; tableSet(cx - hx, cy - hy, cx + hx, cy + hy, 0, 0.75, v.blad, v.poot, v.stoel); } });
@@ -2731,19 +2765,19 @@ function defTable(id, name, room, cx, cy, axis, sizes, def, view, stoel = 'fabri
 }
 function defineElements() {
   defineWalls();
-  defTable('tafel-ontvangst', 'Tafel ontvangstruimte', 'Ontvangstruimte 0.03', 22.8, 11.5, 'y', { s: [3.2, 1.0], m: [4.4, 1.1], l: [5.2, 1.2] }, 'm', ['', 21.2, 15.3, 0, 170], 'velvet', 'ovaal');
-  defTable('tafel-spreek', 'Vergadertafel spreekkamer', 'Spreekkamer 0.11', 27.7, 21.3, 'y', { s: [2.0, 1.0], m: [2.6, 1.2], l: [3.4, 1.2] }, 'm', ['', 29.6, 18.8, 0, 320], 'cognac', 'ovaal');
-  defTable('tafel-kantine', 'Lange tafel kantine', 'Kantine 0.05', 13.6, 12.0, 'x', { s: [3.0, 0.8], m: [4.0, 0.8], l: [4.8, 0.9] }, 'm', ['', 15.4, 9.0, 0, 320]);
+  defTable('tafel-ontvangst', 'Reception table', 'Reception 0.03', 22.8, 11.5, 'y', { s: [3.2, 1.0], m: [4.4, 1.1], l: [5.2, 1.2] }, 'm', ['', 21.2, 15.3, 0, 170], 'velvet', 'ovaal');
+  defTable('tafel-spreek', 'Meeting room table', 'Meeting room 0.11', 27.7, 21.3, 'y', { s: [2.0, 1.0], m: [2.6, 1.2], l: [3.4, 1.2] }, 'm', ['', 29.6, 18.8, 0, 320], 'cognac', 'ovaal');
+  defTable('tafel-kantine', 'Long canteen table', 'Canteen 0.05', 13.6, 12.0, 'x', { s: [3.0, 0.8], m: [4.0, 0.8], l: [4.8, 0.9] }, 'm', ['', 15.4, 9.0, 0, 320]);
   // presentatieruimte: scherm + opstelling
   const PS = { wandI: { S: [25.1, 19.6], N: [1, 0], L: [0, 1], depth: 14.5, lat: 3.4 }, noord: { S: [32.5, 23.85], N: [0, -1], L: [1, 0], depth: 7.3, lat: 6.8 }, zuid: { S: [32.5, 16.15], N: [0, 1], L: [1, 0], depth: 7.3, lat: 6.8 } };
   const faceOf = (vx, vy) => vx > 0.5 ? 'e' : vx < -0.5 ? 'w' : vy > 0.5 ? 'n' : 's';
-  defineEl({ id: 'presentatie', name: 'Scherm en opstelling', room: 'Presentatieruimte 1.02', view: ['', 38.5, 22.6, FL1, 245],
+  defineEl({ id: 'presentatie', name: 'Screen and layout', room: 'Presentation room 1.02', view: ['', 38.5, 22.6, FL1, 245],
     props: {
-      positie: { label: 'Positie scherm', opts: [['wandI', 'Kopwand (wand I)'], ['noord', 'Zijwand noord'], ['zuid', 'Zijwand zuid']], def: 'wandI' },
-      formaat: { label: 'Formaat', opts: [['75', '75 inch'], ['86', '86 inch'], ['98', '98 inch'], ['beamer', 'Projectiescherm 3,6 m']], def: 'beamer' },
-      opstelling: { label: 'Opstelling', opts: [['theater', 'Theater'], ['vergader', 'Vergadertafel'], ['u', 'U-vorm']], def: 'theater' },
-      stoel: { label: 'Stoelen', opts: CHAIRS, def: 'fabric' },
-      wand: { label: 'Wand achter scherm', opts: [['oak', 'Eiken latten'], ['walnut', 'Noten latten'], ['black', 'Zwarte latten'], ['feltGreen', 'Groen vilt'], ['none', 'Geen']], def: 'oak' } },
+      positie: { label: 'Screen position', opts: [['wandI', 'End wall (wall I)'], ['noord', 'North side wall'], ['zuid', 'South side wall']], def: 'wandI' },
+      formaat: { label: 'Size', opts: [['75', '75 inch'], ['86', '86 inch'], ['98', '98 inch'], ['beamer', 'Projection screen 3.6 m']], def: 'beamer' },
+      opstelling: { label: 'Layout', opts: [['theater', 'Theatre'], ['vergader', 'Meeting table'], ['u', 'U-shape']], def: 'theater' },
+      stoel: { label: 'Chairs', opts: CHAIRS, def: 'fabric' },
+      wand: { label: 'Wall behind screen', opts: [['oak', 'Oak slats'], ['walnut', 'Walnut slats'], ['black', 'Black slats'], ['feltGreen', 'Green felt'], ['none', 'None']], def: 'oak' } },
     build: v => {
       const P = PS[v.positie], at = (d, l) => [P.S[0] + P.N[0] * d + P.L[0] * l, P.S[1] + P.N[1] * d + P.L[1] * l];
       const [w, h] = { 75: [1.66, 0.94], 86: [1.9, 1.07], 98: [2.17, 1.22], beamer: [3.6, 2.0] }[v.formaat];
@@ -2755,8 +2789,8 @@ function defineElements() {
         else { const c = ay; if (k === 'feltGreen') box(k, Math.min(ax, bx), c - (P.N[1] < 0 ? 0.04 : 0), FL1 + 0.3, Math.max(ax, bx), c + (P.N[1] > 0 ? 0.04 : 0), FL1 + 3.4); else slatWall('y', c + (P.N[1] < 0 ? 0.0 : 0.0), Math.min(ax, bx), Math.max(ax, bx), FL1, 6.9, P.N[1] < 0 ? -1 : 1); } }
       // scherm
       const [sx, sy] = at(0.09, 0);
-      if (v.formaat === 'beamer') { canvasPlane(w, h, drawScreen('Tomatenrassen', 'RASSENPRESENTATIE · 1.02'), W(sx, sy, zc), rotY, { emissive: 0.8 }); const [cx1, cy1] = at(0.04, -w / 2 - 0.1), [cx2, cy2] = at(0.2, w / 2 + 0.1); box('black', cx1, cy1, zc + h / 2 + 0.02, cx2, cy2, zc + h / 2 + 0.16); }
-      else { canvasPlane(w, h, drawScreen('Tomatenrassen', 'RASSENPRESENTATIE · 1.02'), W(sx, sy, zc), rotY, { emissive: 1.0 }); const [bx1, by1] = at(0.02, -w / 2 - 0.025), [bx2, by2] = at(0.08, w / 2 + 0.025); box('black', bx1, by1, zc - h / 2 - 0.025, bx2, by2, zc + h / 2 + 0.025); }
+      if (v.formaat === 'beamer') { canvasPlane(w, h, drawScreen('Tomato varieties', 'VARIETY PRESENTATION · 1.02'), W(sx, sy, zc), rotY, { emissive: 0.8 }); const [cx1, cy1] = at(0.04, -w / 2 - 0.1), [cx2, cy2] = at(0.2, w / 2 + 0.1); box('black', cx1, cy1, zc + h / 2 + 0.02, cx2, cy2, zc + h / 2 + 0.16); }
+      else { canvasPlane(w, h, drawScreen('Tomato varieties', 'VARIETY PRESENTATION · 1.02'), W(sx, sy, zc), rotY, { emissive: 1.0 }); const [bx1, by1] = at(0.02, -w / 2 - 0.025), [bx2, by2] = at(0.08, w / 2 + 0.025); box('black', bx1, by1, zc - h / 2 - 0.025, bx2, by2, zc + h / 2 + 0.025); }
       { const [lx, ly] = at(1.1, -(w / 2 + 0.9)); box('black', lx - 0.3, ly - 0.3, FL1, lx + 0.3, ly + 0.3, FL1 + 1.1, { col: true }); }
       const fN = faceOf(-P.N[0], -P.N[1]), avoid = (x, y) => x > 36.3 && x < 39.1 && y > 16.9 && y < 18.7;
       if (v.opstelling === 'theater') { for (let d = 3.0; d <= P.depth - 0.8; d += (P.N[0] ? 1.4 : 1.15)) for (let l = -P.lat + 0.5; l <= P.lat - 0.5; l += 0.62) { if (Math.abs(l) < 0.45) continue; const [x, y] = at(d, l); if (!avoid(x, y)) chair(x, y, fN, v.stoel, FL1); } }
@@ -2766,11 +2800,11 @@ function defineElements() {
         for (let d = 2.6; d <= dEnd - 0.4; d += 0.7) { const [x1, y1] = at(d, -2.95), [x2, y2] = at(d, 2.95); chair(x1, y1, faceOf(P.L[0], P.L[1]), v.stoel, FL1); chair(x2, y2, faceOf(-P.L[0], -P.L[1]), v.stoel, FL1); }
         for (let l = -1.4; l <= 1.4; l += 0.7) { const [x, y] = at(dEnd + 0.35, l); chair(x, y, fN, v.stoel, FL1); } }
     } });
-  defineEl({ id: 'keukeneiland', name: 'Proeftafel / keukeneiland', room: 'Hal 0.02', view: ['', 20.6, 15.0, 0, 30],
-    props: { vorm: { label: 'Vorm', opts: [['ovaal', 'Ovaal, diagonaal met plantenring'], ['recht', 'Recht keukeneiland']], def: 'ovaal' },
-      blad: { label: 'Werkblad', opts: [['oak', 'Eiken'], ['marble', 'Wit marmer'], ['concreteTop', 'Beton'], ['anthracite', 'Antraciet'], ['stone', 'Natuursteen grijs']], def: 'oak' },
-      front: { label: 'Front', opts: [['fluted', 'Geribd blauwgrijs'], ['white', 'Wit'], ['oak', 'Eiken'], ['anthracite', 'Antraciet'], ['walnut', 'Noten']], def: 'fluted' },
-      kruk: { label: 'Barkrukken', opts: [['mix', 'Mosterd en olijf'], ['cognac', 'Cognac'], ['geen', 'Geen']], def: 'mix' } },
+  defineEl({ id: 'keukeneiland', name: 'Tasting table / kitchen island', room: 'Hall 0.02', view: ['', 20.6, 15.0, 0, 30],
+    props: { vorm: { label: 'Shape', opts: [['ovaal', 'Oval, diagonal with planter ring'], ['recht', 'Straight kitchen island']], def: 'ovaal' },
+      blad: { label: 'Worktop', opts: [['oak', 'Oak'], ['marble', 'White marble'], ['concreteTop', 'Concrete'], ['anthracite', 'Anthracite'], ['stone', 'Grey stone']], def: 'oak' },
+      front: { label: 'Front', opts: [['fluted', 'Ribbed blue-grey'], ['white', 'White'], ['oak', 'Oak'], ['anthracite', 'Anthracite'], ['walnut', 'Walnut']], def: 'fluted' },
+      kruk: { label: 'Bar stools', opts: [['mix', 'Mustard and olive'], ['cognac', 'Cognac'], ['geen', 'None']], def: 'mix' } },
     build: v => {
       if (v.vorm === 'recht') { counter(21.2, 17.3, 23.8, 18.0, 0.95, v.front === 'fluted' ? 'anthracite' : v.front, v.blad); return; }
       const cx = 22.45, cy = 17.6, L = 3.2, Wd = 1.0, ang = 0.33, c = Math.cos(ang), s = Math.sin(ang);
@@ -2786,27 +2820,27 @@ function defineElements() {
         leafTuft(x, y, 2.56, 9, 0.16, R); if (i % 2 === 0) trailVine(x, y, 2.55, 0.45 + R() * 0.9, R); }
       if (v.kruk !== 'geen') for (let i = 0; i < 4; i++) { const u = -1.05 + i * 0.7, w = -(Wd / 2 + 0.36); stool(cx + u * c - w * s, cy + u * s + w * c, v.kruk === 'cognac' ? 'cognac' : i % 2 ? 'olive' : 'mustard'); }
     } });
-  defineEl({ id: 'lattenwand', name: 'Lattenwand en ontvangstbalie', room: 'Ontvangstruimte 0.03', view: ['', 23.8, 13.8, 0, 270],
-    props: { latten: { label: 'Wandafwerking', opts: [['oak', 'Eiken latten'], ['walnut', 'Noten latten'], ['black', 'Zwarte latten'], ['white', 'Witte latten'], ['feltGreen', 'Groen vilt']], def: 'oak' }, balie: { label: 'Balie', opts: [['oak', 'Eiken'], ['white', 'Wit'], ['anthracite', 'Antraciet'], ['walnut', 'Noten']], def: 'oak' } },
+  defineEl({ id: 'lattenwand', name: 'Slat wall and reception desk', room: 'Reception 0.03', view: ['', 23.8, 13.8, 0, 270],
+    props: { latten: { label: 'Wall finish', opts: [['oak', 'Oak slats'], ['walnut', 'Walnut slats'], ['black', 'Black slats'], ['white', 'White slats'], ['feltGreen', 'Green felt']], def: 'oak' }, balie: { label: 'Desk', opts: [['oak', 'Oak'], ['white', 'White'], ['anthracite', 'Anthracite'], ['walnut', 'Walnut']], def: 'oak' } },
     build: v => { if (v.latten === 'feltGreen') box('feltGreen', 19.96, 12.4, 0, 20.0, 15.8, 6.6); else { const k = v.latten; for (let t = 12.4; t < 15.76; t += 0.1) box(k, 19.96, t, 0, 20.005, t + 0.045, 6.6); box('black', 19.95, 12.4, 0, 19.96, 15.8, 6.6); }
       box(v.balie, 20.3, 13.0, 0, 20.95, 15.4, 1.05, { col: true }); box('white', 20.25, 12.95, 1.05, 21.0, 15.45, 1.1); box('led', 20.95, 13.1, 0.08, 20.96, 15.3, 0.12); } });
   const defFloor = (id, name, room, x0, y0, x1, y1, z, def, view) => defineEl({ id, name, room, view, props: { vloer: { label: 'Vloer', opts: FLOORS, def } }, build: v => box(v.vloer, x0, y0, z, x1, y1, z + 0.01) });
-  defFloor('vloer-ontvangst', 'Vloer ontvangstruimte', 'Ontvangstruimte 0.03', 19.9, 8, 25, 16, 0, 'wood', ['', 21.2, 15.3, 0, 170]);
-  defFloor('vloer-kantine', 'Vloer kantine', 'Kantine 0.05', 10.2, 8, 16, 13.3, 0, 'wood', ['', 15.4, 9.0, 0, 320]);
-  defFloor('vloer-kantoor', 'Vloer spreekkamer, gang en demoruimte', 'Kantoorvleugel', 25.1, 16, 40, 24, 0, 'wood', ['', 31.0, 17.2, 0, 60]);
-  defFloor('vloer-verdieping', 'Vloer verdieping', 'Verdieping 1.01 / 1.02', 19.6, 16, 40, 24, FL1, 'wood', ['', 38.5, 22.6, FL1, 245]);
+  defFloor('vloer-ontvangst', 'Reception floor', 'Reception 0.03', 19.9, 8, 25, 16, 0, 'wood', ['', 21.2, 15.3, 0, 170]);
+  defFloor('vloer-kantine', 'Canteen floor', 'Canteen 0.05', 10.2, 8, 16, 13.3, 0, 'wood', ['', 15.4, 9.0, 0, 320]);
+  defFloor('vloer-kantoor', 'Meeting room, corridor and demo room floor', 'Office wing', 25.1, 16, 40, 24, 0, 'wood', ['', 31.0, 17.2, 0, 60]);
+  defFloor('vloer-verdieping', 'Upper floor', 'Upper floor 1.01 / 1.02', 19.6, 16, 40, 24, FL1, 'wood', ['', 38.5, 22.6, FL1, 245]);
   // gevelvlakken: raam of muur
-  const facadeOpts = [['dicht', 'Dichte gevel'], ['raam', 'Raamstrook'], ['plafond', 'Glas tot plafond'], ['vlies', 'Glas tot boven']];
+  const facadeOpts = [['dicht', 'Solid facade'], ['raam', 'Window strip'], ['plafond', 'Glass to ceiling'], ['vlies', 'Glass full height']];
   const defFacade = (id, name, room, line, a, b, wins, view, def = 'dicht', opts = facadeOpts) => defineEl({ id, name, room, view, props: { gevel: { label: 'Gevel', opts, def } },
     build: v => { const ops = wins[v.gevel] || []; if (line[0] === 'y') wall('panel', a, line[1], b, line[1], 0, EAVE, ST, ops, { plan: false }); else wall('panel', line[1], a, line[1], b, 0, EAVE, ST, ops, { plan: false }); } });
-  defFacade('gevel-kantine', 'Gevel kantine', 'Voorgevel beuk 2', ['y', 8], 10.6, 15.8, { hoog: [[12.45, 13.95, 0.05, 6.4, 'win']], raam: [[10.8, 15.6, 0.9, 2.6, 'win']], plafond: [[10.8, 15.6, 0.05, 2.9, 'win']], vlies: [[10.8, 15.6, 0.05, 6.6, 'win']] }, ['', 13.0, 10.0, 0, 180], 'hoog', [['hoog', 'Eén hoog raam'], ...facadeOpts]);
-  defFacade('gevel-ontvangst', 'Gevel ontvangstruimte', 'Voorgevel beuk 2', ['y', 8], 20.0, 24.9, { hoog2: [[20.75, 22.25, 0.05, 6.4, 'win'], [22.9, 24.4, 0.05, 6.4, 'win']], raam: [[20.2, 24.7, 0.9, 2.6, 'win']], plafond: [[20.2, 24.7, 0.05, 2.9, 'win']], vlies: [[20.2, 24.7, 0.05, 6.6, 'win']] }, ['', 22.5, 14.8, 0, 180], 'hoog2', [['hoog2', 'Twee hoge ramen'], ...facadeOpts]);
-  defFacade('gevel-ontvangst-zij', 'Zijgevel ontvangstruimte', 'Rechterzijgevel beuk 2', ['x', 25], 8.4, 15.6, { hoog: [[11.25, 12.75, 0.05, 6.2, 'win']], raam: [[8.6, 15.4, 0.9, 2.6, 'win']], plafond: [[8.6, 15.4, 0.05, 2.9, 'win']], vlies: [[8.6, 15.4, 0.05, 6.2, 'win']] }, ['', 21.5, 12.0, 0, 90], 'hoog', [['hoog', 'Eén hoog raam'], ...facadeOpts]);
-  defFacade('gevel-beuk3', 'Voorgevel spreekkamer en presentatieruimte', 'Voorgevel beuk 3', ['y', 16], 25.6, 39.4, { hoog3: [[26.75, 28.25, 0.05, 6.4, 'win'], [31.75, 33.25, 0.05, 6.4, 'win'], [36.75, 38.25, 0.05, 6.4, 'win']], bg: [[31.0, 39.2, 0.9, 2.7, 'win']], vd: [[26.3, 29.3, 4.0, 6.3, 'win'], [31.4, 34.4, 4.0, 6.3, 'win'], [36.0, 39.0, 4.0, 6.3, 'win']], beide: [[31.0, 39.2, 0.9, 2.7, 'win'], [26.3, 29.3, 4.0, 6.3, 'win'], [31.4, 34.4, 4.0, 6.3, 'win'], [36.0, 39.0, 4.0, 6.3, 'win']] }, ['', 33, 8, 0, 0], 'hoog3', [['hoog3', 'Drie hoge ramen'], ['dicht', 'Dichte gevel'], ['bg', 'Ramen begane grond'], ['vd', 'Ramen verdieping'], ['beide', 'Beide']]);
-  defFacade('gevel-demo', 'Kopgevel demoruimte', 'Kopgevel beuk 3', ['x', 40], 16.4, 22.7, { hoog: [[18.8, 20.3, 0.05, 6.2, 'win']], raam: [[18.0, 22.6, 0.9, 2.7, 'win']], plafond: [[17.0, 22.6, 0.05, 2.9, 'win']], vlies: [[17.0, 22.6, 0.05, 2.9, 'win'], [17.2, 19.6, 4.0, 6.3, 'win'], [20.3, 22.4, 4.0, 6.3, 'win']] }, ['', 35, 20.5, 0, 90], 'hoog', [['hoog', 'Eén hoog raam'], ['dicht', 'Dichte gevel'], ['raam', 'Raamstrook'], ['plafond', 'Glazen pui'], ['vlies', 'Pui + ramen verdieping']]);
-  defFacade('gevel-west', 'Westgevel', 'Langs de weg tussen de kassen', ['x', 0], 9, 23, { raam: [[10.5, 15.5, 0.9, 2.6, 'win'], [18.0, 22.8, 0.9, 2.6, 'win']], plafond: [[10.5, 15.5, 0.05, 2.9, 'win'], [18.0, 22.8, 0.05, 2.9, 'win']], vlies: [[9.2, 22.8, 0.9, 6.0, 'win']] }, ['', -3.5, 16, 0, 90]);
-  defineEl({ id: 'luifel', name: 'Afdak entree', room: 'Entree', view: ['', 17.9, -6, 0, 0],
-    props: { type: { label: 'Type', opts: [['plat', 'Plat afdak met spots'], ['riet', 'Puntig rieten dak']], def: 'plat' }, kleur: { label: 'Kleur afdak', opts: [['anthracite', 'Antraciet'], ['white', 'Wit'], ['oak', 'Eiken onderzijde']], def: 'anthracite' } },
+  defFacade('gevel-kantine', 'Canteen facade', 'Front facade bay 2', ['y', 8], 10.6, 15.8, { hoog: [[12.45, 13.95, 0.05, 6.4, 'win']], raam: [[10.8, 15.6, 0.9, 2.6, 'win']], plafond: [[10.8, 15.6, 0.05, 2.9, 'win']], vlies: [[10.8, 15.6, 0.05, 6.6, 'win']] }, ['', 13.0, 10.0, 0, 180], 'hoog', [['hoog', 'One tall window'], ...facadeOpts]);
+  defFacade('gevel-ontvangst', 'Reception facade', 'Front facade bay 2', ['y', 8], 20.0, 24.9, { hoog2: [[20.75, 22.25, 0.05, 6.4, 'win'], [22.9, 24.4, 0.05, 6.4, 'win']], raam: [[20.2, 24.7, 0.9, 2.6, 'win']], plafond: [[20.2, 24.7, 0.05, 2.9, 'win']], vlies: [[20.2, 24.7, 0.05, 6.6, 'win']] }, ['', 22.5, 14.8, 0, 180], 'hoog2', [['hoog2', 'Two tall windows'], ...facadeOpts]);
+  defFacade('gevel-ontvangst-zij', 'Reception side facade', 'Right side facade bay 2', ['x', 25], 8.4, 15.6, { hoog: [[11.25, 12.75, 0.05, 6.2, 'win']], raam: [[8.6, 15.4, 0.9, 2.6, 'win']], plafond: [[8.6, 15.4, 0.05, 2.9, 'win']], vlies: [[8.6, 15.4, 0.05, 6.2, 'win']] }, ['', 21.5, 12.0, 0, 90], 'hoog', [['hoog', 'One tall window'], ...facadeOpts]);
+  defFacade('gevel-beuk3', 'Front facade meeting & presentation room', 'Front facade bay 3', ['y', 16], 25.6, 39.4, { hoog3: [[26.75, 28.25, 0.05, 6.4, 'win'], [31.75, 33.25, 0.05, 6.4, 'win'], [36.75, 38.25, 0.05, 6.4, 'win']], bg: [[31.0, 39.2, 0.9, 2.7, 'win']], vd: [[26.3, 29.3, 4.0, 6.3, 'win'], [31.4, 34.4, 4.0, 6.3, 'win'], [36.0, 39.0, 4.0, 6.3, 'win']], beide: [[31.0, 39.2, 0.9, 2.7, 'win'], [26.3, 29.3, 4.0, 6.3, 'win'], [31.4, 34.4, 4.0, 6.3, 'win'], [36.0, 39.0, 4.0, 6.3, 'win']] }, ['', 33, 8, 0, 0], 'hoog3', [['hoog3', 'Three tall windows'], ['dicht', 'Solid facade'], ['bg', 'Ground-floor windows'], ['vd', 'Upper-floor windows'], ['beide', 'Both']]);
+  defFacade('gevel-demo', 'Demo room end facade', 'End facade bay 3', ['x', 40], 16.4, 22.7, { hoog: [[18.8, 20.3, 0.05, 6.2, 'win']], raam: [[18.0, 22.6, 0.9, 2.7, 'win']], plafond: [[17.0, 22.6, 0.05, 2.9, 'win']], vlies: [[17.0, 22.6, 0.05, 2.9, 'win'], [17.2, 19.6, 4.0, 6.3, 'win'], [20.3, 22.4, 4.0, 6.3, 'win']] }, ['', 35, 20.5, 0, 90], 'hoog', [['hoog', 'One tall window'], ['dicht', 'Solid facade'], ['raam', 'Window strip'], ['plafond', 'Glass front'], ['vlies', 'Glass front + upper windows']]);
+  defFacade('gevel-west', 'West facade', 'Along the road between the greenhouses', ['x', 0], 9, 23, { raam: [[10.5, 15.5, 0.9, 2.6, 'win'], [18.0, 22.8, 0.9, 2.6, 'win']], plafond: [[10.5, 15.5, 0.05, 2.9, 'win'], [18.0, 22.8, 0.05, 2.9, 'win']], vlies: [[9.2, 22.8, 0.9, 6.0, 'win']] }, ['', -3.5, 16, 0, 90]);
+  defineEl({ id: 'luifel', name: 'Entrance canopy', room: 'Entree', view: ['', 17.9, -6, 0, 0],
+    props: { type: { label: 'Type', opts: [['plat', 'Flat canopy with spots'], ['riet', 'Pointed thatched roof']], def: 'plat' }, kleur: { label: 'Canopy colour', opts: [['anthracite', 'Anthracite'], ['white', 'White'], ['oak', 'Oak underside']], def: 'anthracite' } },
     build: v => {
       if (v.type === 'riet') { for (const [x, y] of [[15.7, 3.6], [20.1, 3.6]]) box('oak', x - 0.1, y - 0.1, 0, x + 0.1, y + 0.1, 3.05, { col: true }); box('oak', 15.6, 3.5, 2.86, 20.2, 8, 3.05);
         const cone = new THREE.ConeGeometry(1, 1, 4, 1, false); cone.rotateY(Math.PI / 4); cone.scale(6.2 / Math.SQRT2, 3.6, 5.6 / Math.SQRT2); cone.translate(17.9, 4.8, -5.6); addGeo('thatch', cone); return; }
@@ -2817,8 +2851,8 @@ function defineElements() {
       for (const x of [x0 + 0.4, x1 - 0.4]) beam('steel', W(x, y0 + 0.2, zt + 0.02), W(x, 7.95, 5.6), 0.03, 0.03);
       for (const x of [15.9, 16.9, 17.9, 18.9, 19.9]) for (const y of [6.0, 7.2]) { const g = new THREE.CylinderGeometry(0.06, 0.06, 0.012, 20); g.translate(x, zb - 0.012, -y); addGeo('black', g); const l = new THREE.CylinderGeometry(0.045, 0.045, 0.006, 20); l.translate(x, zb - 0.02, -y); addGeo('led', l); }
     } });
-  defineEl({ id: 'gevelkleur', name: 'Gevel- en dakbeplating', room: 'Hele gebouw', global: true, view: ['', 30, -2, 0, 315],
-    props: { kleur: { label: 'Kleur', opts: Object.entries(FACADE).map(([k, v]) => [k, v[2]]), def: 'zilver', sw: Object.fromEntries(Object.entries(FACADE).map(([k, v]) => [k, v[3]])) } },
+  defineEl({ id: 'gevelkleur', name: 'Facade & roof cladding', room: 'Whole building', global: true, view: ['', 30, -2, 0, 315],
+    props: { kleur: { label: 'Colour', opts: Object.entries(FACADE).map(([k, v]) => [k, v[2]]), def: 'zilver', sw: Object.fromEntries(Object.entries(FACADE).map(([k, v]) => [k, v[3]])) } },
     apply: v => { const f = FACADE[v.kleur]; M.panel.color.setHex(f[0]); M.roof.color.setHex(f[1]); M.sect.color.setHex(f[0]); } });
 }
 const _bb = new THREE.Box3();
@@ -2865,26 +2899,26 @@ function renderCfg() {
   $('.cfg-tools').hidden = tab !== 'aanpassen';
   const box2 = $('#cfgBody'); box2.textContent = '';
   const nItems = [...ITEMS.values()].filter(i => !i.placing).length, changed = ELS.filter(e => Object.entries(e.props).some(([k, p]) => e.values[k] !== p.def));
-  $('#cfgSum').textContent = (changed.length ? changed.length + (changed.length === 1 ? ' element aangepast' : ' elementen aangepast') : 'Nog niets aangepast') + (nItems ? ' · ' + nItems + ' toegevoegd' : '');
+  $('#cfgSum').textContent = (changed.length ? changed.length + (changed.length === 1 ? ' element changed' : ' elements changed') : 'Nothing changed yet') + (nItems ? ' · ' + nItems + ' added' : '');
   $('#cfgReset').hidden = true; $('#cfgView').hidden = true;
-  if (tab === 'toevoegen') { $('#cfgTitle').textContent = 'Toevoegen'; $('#cfgRoom').textContent = 'Meubels, wanden en deuren'; renderCatalog(box2); return; }
-  if (tab === 'overzicht') { $('#cfgTitle').textContent = 'Overzicht'; $('#cfgRoom').textContent = 'Alle wijzigingen ten opzichte van de tekening'; renderOverview(); return; }
+  if (tab === 'toevoegen') { $('#cfgTitle').textContent = 'Add'; $('#cfgRoom').textContent = 'Furniture, walls and doors'; renderCatalog(box2); return; }
+  if (tab === 'overzicht') { $('#cfgTitle').textContent = 'Overview'; $('#cfgRoom').textContent = 'All changes compared to the drawing'; renderOverview(); return; }
   const el = CFG.sel, item = isItem(el);
   const C = item ? catById[el.t] : null;
-  $('#cfgTitle').textContent = el ? (item ? C.name : el.name) : 'Aanpassen';
-  $('#cfgRoom').textContent = el ? (item ? (el.room || itemRoom(el)) + ' · toegevoegd' : el.room) : 'Klik in het model op een wand, deur, tafel, gevel of vloer';
+  $('#cfgTitle').textContent = el ? (item ? C.name : el.name) : 'Customise';
+  $('#cfgRoom').textContent = el ? (item ? (el.room || itemRoom(el)) + ' · added' : el.room) : 'Click a wall, door, table, facade or floor in the model';
   $('#cfgPick').value = el && !item ? el.id : '';
-  if (!el) { const p = document.createElement('p'); p.className = 'cfg-empty'; p.textContent = 'Wat je kunt aanpassen licht op als je eroverheen beweegt: binnenwanden (dicht, glas of weg, met of zonder deur), gevels (raam of dicht), tafels, vloeren en meer. Wil je iets neerzetten? Kies "+ Toevoegen".'; box2.appendChild(p); return; }
+  if (!el) { const p = document.createElement('p'); p.className = 'cfg-empty'; p.textContent = 'What you can change lights up as you move over it: interior walls (solid, glass or none, with or without a door), facades (window or solid), tables, floors and more. Want to place something? Choose "+ Add".'; box2.appendChild(p); return; }
   if (item) {
     const sec = document.createElement('section'); sec.className = 'cfg-act';
     const hint = document.createElement('p'); hint.className = 'cfg-hint';
     const row = document.createElement('div'); row.className = 'fb-row';
-    if (el.placing) { hint.textContent = 'Beweeg de muis en klik op de vloer om het neer te zetten. R draait 90°, Shift+R 15°, Esc annuleert.'; row.append(mkBtn('Hier neerzetten', commitPlace, 'btn primary'), mkBtn('Draai 90°', () => rotateItem(el, 90)), mkBtn('Annuleren', () => { cancelPlace(); renderCfg(); })); }
-    else { hint.textContent = FB.canWrite ? 'Sleep het in het model om te verplaatsen (Alt = zonder rasters). R draait, Delete verwijdert.' : 'Je kunt dit bekijken; aanpassen kan met bewerkrechten.';
-      if (FB.canWrite) row.append(mkBtn('Draai 90°', () => rotateItem(el, 90)), mkBtn('Draai 15°', () => rotateItem(el, 15)), mkBtn('Verplaats', () => startMove(el)), mkBtn('Dupliceer', () => startPlace(el.t, el.v, el)));
-      if (FB.canWrite) { const del = mkBtn('Verwijder', () => { if (del.dataset.sure) deleteItem(el); else { del.dataset.sure = '1'; del.textContent = 'Zeker weten?'; setTimeout(() => { delete del.dataset.sure; del.textContent = 'Verwijder'; }, 3000); } }); row.append(del); } }
+    if (el.placing) { hint.textContent = 'Move the mouse and click the floor to place it. R rotates 90°, Shift+R 15°, Esc cancels.'; row.append(mkBtn('Place here', commitPlace, 'btn primary'), mkBtn('Rotate 90°', () => rotateItem(el, 90)), mkBtn('Cancel', () => { cancelPlace(); renderCfg(); })); }
+    else { hint.textContent = FB.canWrite ? 'Drag it in the model to move (Alt = no grid snap). R rotates, Delete removes.' : 'You can view this; editing requires edit rights.';
+      if (FB.canWrite) row.append(mkBtn('Rotate 90°', () => rotateItem(el, 90)), mkBtn('Rotate 15°', () => rotateItem(el, 15)), mkBtn('Move', () => startMove(el)), mkBtn('Duplicate', () => startPlace(el.t, el.v, el)));
+      if (FB.canWrite) { const del = mkBtn('Remove', () => { if (del.dataset.sure) deleteItem(el); else { del.dataset.sure = '1'; del.textContent = 'Are you sure?'; setTimeout(() => { delete del.dataset.sure; del.textContent = 'Remove'; }, 3000); } }); row.append(del); } }
     sec.append(hint, row); box2.appendChild(sec);
-    if (!el.placing && el.at) { const m = document.createElement('p'); m.className = 'fb-meta'; m.dataset.by = el.by || ''; let when = ''; try { when = new Date(el.at).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { } m.textContent = 'Geplaatst · ' + when; box2.appendChild(m); whoInto(m, el.by, 'Geplaatst door ', ' · ' + when); }
+    if (!el.placing && el.at) { const m = document.createElement('p'); m.className = 'fb-meta'; m.dataset.by = el.by || ''; let when = ''; try { when = new Date(el.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { } m.textContent = 'Placed · ' + when; box2.appendChild(m); whoInto(m, el.by, 'Placed by ', ' · ' + when); }
   }
   const props = item ? C.props : el.props, vals = item ? el.v : el.values;
   for (const [k, p] of Object.entries(props)) {
@@ -2896,7 +2930,7 @@ function renderCfg() {
       const col = (p.sw && p.sw[val]) || SW[val];
       if (col) { const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = col; b.appendChild(sw); }
       const t = document.createElement('span'); t.textContent = label; b.appendChild(t);
-      if (!item && val === p.def) { const d = document.createElement('i'); d.textContent = 'tekening'; b.appendChild(d); }
+      if (!item && val === p.def) { const d = document.createElement('i'); d.textContent = 'drawing'; b.appendChild(d); }
       b.addEventListener('click', () => {
         if (item) { el.v = { ...el.v, [k]: val }; buildItem(el); hlSel.box.setFromObject(el.group).expandByScalar(0.04); if (!el.placing) saveItem(el); renderCfg(); }
         else { el.values[k] = val; buildEl(el, true); renderCfg(); saveCfg(); } });
@@ -2908,13 +2942,13 @@ function renderCfg() {
   else $('#cfgView').hidden = !!el.placing;
 }
 async function whoInto(node, by, pre, post) {
-  if (!by) return; let name = by === FB.me ? 'jou' : 'iemand';
-  try { if (FB.user) { const ps = await FB.user.profiles([by]); if (ps[by] && ps[by].name) name = by === FB.me ? 'jou' : ps[by].name; } } catch (e) { }
+  if (!by) return; let name = by === FB.me ? 'you' : 'someone';
+  try { if (FB.user) { const ps = await FB.user.profiles([by]); if (ps[by] && ps[by].name) name = by === FB.me ? 'you' : ps[by].name; } } catch (e) { }
   if (node.isConnected) node.textContent = pre + name + post;
 }
 function renderCatalog(box2) {
   const p = document.createElement('p'); p.className = 'cfg-empty';
-  p.textContent = FB.canWrite ? 'Kies wat je wilt neerzetten. Het verschijnt in beeld en volgt je muis; klik op de vloer om het te plaatsen. Daarna kun je het verslepen, draaien en aanpassen. Iedereen in het project ziet het meteen.' : 'Je hebt leesrechten: je ziet wat anderen hebben neergezet, maar kunt zelf niets toevoegen.';
+  p.textContent = FB.canWrite ? 'Choose what you want to place. It appears in view and follows your mouse; click the floor to place it. After that you can drag, rotate and adjust it. Everyone in the project sees it right away.' : 'You have read access: you can see what others have placed, but cannot add anything yourself.';
   box2.appendChild(p); if (!FB.canWrite) return;
   const cats = [...new Set(CATALOG.map(c => c.cat))];
   for (const cat of cats) {
@@ -2932,24 +2966,24 @@ function renderCatalog(box2) {
 }
 function viewItem(it) { setMode('orbit'); setCut(it.z > 2 ? 'vd' : 'bg', false); orbit.target.set(it.x, it.z + 0.6, -it.y); camera.position.set(it.x + 5.5, it.z + 7, -it.y + 6.5); orbit.update(); selectEl(it); }
 function renderOverview() {
-  if (!CFG.on) return; if ((CFG.tab || 'aanpassen') !== 'overzicht') { const n = [...ITEMS.values()].filter(i => !i.placing).length, t = $('#cfgSum').textContent.replace(/ · \d+ toegevoegd$/, ''); $('#cfgSum').textContent = t + (n ? ' · ' + n + ' toegevoegd' : ''); return; }
+  if (!CFG.on) return; if ((CFG.tab || 'aanpassen') !== 'overzicht') { const n = [...ITEMS.values()].filter(i => !i.placing).length, t = $('#cfgSum').textContent.replace(/ · \d+ toegevoegd$/, ''); $('#cfgSum').textContent = t + (n ? ' · ' + n + ' added' : ''); return; }
   const box2 = $('#cfgBody'); box2.textContent = '';
   const items = [...ITEMS.values()].filter(i => !i.placing).sort((a, b) => String(a.room).localeCompare(String(b.room)) || String(a.at).localeCompare(String(b.at)));
   const changed = ELS.filter(e => Object.entries(e.props).some(([k, p]) => e.values[k] !== p.def));
-  if (!items.length && !changed.length) { const p = document.createElement('p'); p.className = 'cfg-empty'; p.textContent = 'Nog niets gewijzigd. Alles staat zoals op de tekening.'; box2.appendChild(p); return; }
+  if (!items.length && !changed.length) { const p = document.createElement('p'); p.className = 'cfg-empty'; p.textContent = 'Nothing changed yet. Everything is as in the drawing.'; box2.appendChild(p); return; }
   const list = (title, rows) => { if (!rows.length) return; const sec = document.createElement('section'); sec.className = 'cfg-prop'; const h = document.createElement('h3'); h.textContent = title; sec.appendChild(h); const ol = document.createElement('ol'); ol.className = 'ov-list'; rows.forEach(r => ol.appendChild(r)); sec.appendChild(ol); box2.appendChild(sec); };
-  list('Toegevoegd (' + items.length + ')', items.map(it => { const li = document.createElement('li'); const top = document.createElement('div'); top.className = 'fb-top';
+  list('Added (' + items.length + ')', items.map(it => { const li = document.createElement('li'); const top = document.createElement('div'); top.className = 'fb-top';
     const n = document.createElement('span'); n.className = 'fb-room'; n.textContent = catById[it.t].name; const c = document.createElement('span'); c.className = 'fb-cat'; c.textContent = it.room || ''; top.append(n, c);
     const m = document.createElement('div'); m.className = 'fb-meta'; m.textContent = Object.entries(catById[it.t].props).map(([k, p]) => (p.opts.find(o => o[0] === it.v[k]) || [, ''])[1]).join(' · '); 
-    const row = document.createElement('div'); row.className = 'fb-row'; row.append(mkBtn('Bekijk', () => { CFG.tab = 'aanpassen'; viewItem(it); }, 'btn'));
-    if (FB.canWrite) row.append(mkBtn('Verwijder', () => deleteItem(it), 'btn'));
+    const row = document.createElement('div'); row.className = 'fb-row'; row.append(mkBtn('View', () => { CFG.tab = 'aanpassen'; viewItem(it); }, 'btn'));
+    if (FB.canWrite) row.append(mkBtn('Remove', () => deleteItem(it), 'btn'));
     li.append(top, m, row); return li; }));
-  list('Aangepast t.o.v. tekening (' + changed.length + ')', changed.map(el => { const li = document.createElement('li'); const top = document.createElement('div'); top.className = 'fb-top';
+  list('Changed vs drawing (' + changed.length + ')', changed.map(el => { const li = document.createElement('li'); const top = document.createElement('div'); top.className = 'fb-top';
     const n = document.createElement('span'); n.className = 'fb-room'; n.textContent = el.name; const c = document.createElement('span'); c.className = 'fb-cat'; c.textContent = el.room || ''; top.append(n, c);
     const m = document.createElement('div'); m.className = 'fb-meta'; m.textContent = Object.entries(el.props).filter(([k, p]) => el.values[k] !== p.def).map(([k, p]) => p.label + ': ' + (p.opts.find(o => o[0] === el.values[k]) || [, el.values[k]])[1]).join(' · ');
     const row = document.createElement('div'); row.className = 'fb-row';
-    row.append(mkBtn('Bekijk', () => { CFG.tab = 'aanpassen'; if (el.view) { setMode('walk'); $('#hint').hidden = true; teleport(el.view); } selectEl(el); }, 'btn'));
-    if (FB.canWrite) row.append(mkBtn('Terug naar tekening', () => { for (const [k, p] of Object.entries(el.props)) el.values[k] = p.def; buildEl(el, false); saveCfg(); renderCfg(); }, 'btn'));
+    row.append(mkBtn('View', () => { CFG.tab = 'aanpassen'; if (el.view) { setMode('walk'); $('#hint').hidden = true; teleport(el.view); } selectEl(el); }, 'btn'));
+    if (FB.canWrite) row.append(mkBtn('Back to drawing', () => { for (const [k, p] of Object.entries(el.props)) el.values[k] = p.def; buildEl(el, false); saveCfg(); renderCfg(); }, 'btn'));
     li.append(top, m, row); return li; }));
 }
 function startMove(it) { cancelPlace(); PLACE.it = it; PLACE.restore = { x: it.x, y: it.y, z: it.z, r: it.r }; it.placing = true; document.body.classList.add('placing'); renderCfg(); }
@@ -2965,8 +2999,8 @@ function saveCfg() {
   clearTimeout(CFG.timer);
   CFG.timer = setTimeout(async () => {
     const values = cfgState();
-    if (CFG.db) { try { await CFG.db.doc('config/current').set({ values, at: new Date().toISOString(), by: FB.me || null }); $('#cfgSave').textContent = 'Keuzes opgeslagen en gedeeld'; } catch (e) { $('#cfgSave').textContent = 'Opslaan lukte niet'; } }
-    else { try { localStorage.setItem(CKEY, JSON.stringify(values)); } catch (e) { } $('#cfgSave').textContent = 'Keuzes bewaard in deze browser'; }
+    if (CFG.db) { try { await CFG.db.doc('config/current').set({ values, at: new Date().toISOString(), by: FB.me || null }); $('#cfgSave').textContent = 'Choices saved and shared'; } catch (e) { $('#cfgSave').textContent = 'Saving failed'; } }
+    else { try { localStorage.setItem(CKEY, JSON.stringify(values)); } catch (e) { } $('#cfgSave').textContent = 'Choices saved in this browser'; }
   }, 500);
 }
 async function initCfg() {
@@ -3004,9 +3038,9 @@ function bandOps(A, B, doors, z0, z1) {
   if (B - 0.1 - cur > 0.3) out.push([cur, B - 0.1, z0, z1, 'win']);
   return out;
 }
-const WALL_TYPES = [['stuc', 'Dichte wand'], ['glas', 'Glazen wand'], ['half', 'Borstwering + glas'], ['akoestisch', 'Akoestische wand (vilt)'], ['weg', 'Geen wand (open)']];
-const DOOR_TYPES = [['opening', 'Kozijn, geen blad'], ['draai', 'Draaideur wit'], ['eiken', 'Draaideur eiken'], ['glas', 'Glazen deur'], ['schuif', 'Schuifdeur'], ['dicht', 'Geen deur (dicht)']];
-const ADD_DOOR = [['geen', 'Geen deur'], ['draai', 'Draaideur in het midden'], ['glas', 'Glazen deur in het midden'], ['schuif', 'Schuifdeur in het midden']];
+const WALL_TYPES = [['stuc', 'Solid wall'], ['glas', 'Glass wall'], ['half', 'Parapet + glass'], ['akoestisch', 'Acoustic wall (felt)'], ['weg', 'No wall (open)']];
+const DOOR_TYPES = [['opening', 'Frame, no leaf'], ['draai', 'Hinged door white'], ['eiken', 'Hinged door oak'], ['glas', 'Glass door'], ['schuif', 'Sliding door'], ['dicht', 'No door (closed)']];
+const ADD_DOOR = [['geen', 'No door'], ['draai', 'Hinged door in the middle'], ['glas', 'Glass door in the middle'], ['schuif', 'Sliding door in the middle']];
 SW.stuc = '#f6f6f4'; SW.glas = 'linear-gradient(135deg,#cfe3ea,#7d98a3)'; SW.half = 'linear-gradient(180deg,#cfe3ea 55%,#f6f6f4 55%)'; SW.akoestisch = '#3f5a48'; SW.weg = 'repeating-linear-gradient(45deg,transparent 0 6px,rgba(255,255,255,.25) 6px 8px)';
 function defineWalls() {
   const used = {};
@@ -3015,13 +3049,13 @@ function defineWalls() {
     const doors = w.ops.filter(o => (o[4] || 'door') === 'door'), wins = w.ops.filter(o => o[4] === 'win');
     const mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2, side = s => roomAt(hor ? mx : mx + s, hor ? my + s : my, w.lvl);
     const r1 = side(-0.35), r2 = side(0.35), names = [...new Set([r1, r2].filter(r => ROOMS.includes(r)).map(r => r.n))];
-    let name = 'Wand ' + (names.length ? names.join(' / ') : 'binnen'); used[name] = (used[name] || 0) + 1; if (used[name] > 1) name += ' (' + used[name] + ')';
+    let name = 'Wall ' + (names.length ? names.join(' / ') : 'interior'); used[name] = (used[name] || 0) + 1; if (used[name] > 1) name += ' (' + used[name] + ')';
     const inR = ROOMS.includes(r1) ? -1 : 1, dist = Math.min(2.2, ((ROOMS.includes(r1) ? r1 : r2).r[0][hor ? 3 : 2] - (ROOMS.includes(r1) ? r1 : r2).r[0][hor ? 1 : 0]) * 0.75);
     const view = ['', hor ? mx : mx + inR * dist, hor ? my + inR * dist : my, w.lvl ? FL1 : 0, hor ? (inR < 0 ? 0 : 180) : (inR < 0 ? 90 : 270)];
-    const props = { wand: { label: 'Wand', opts: WALL_TYPES, def: 'stuc' } };
-    props.deur = doors.length ? { label: doors.length > 1 ? 'Deuren (' + doors.length + ')' : 'Deur', opts: DOOR_TYPES, def: 'opening' } : { label: 'Deur', opts: ADD_DOOR, def: 'geen' };
-    if (wins.length) props.raam = { label: 'Binnenraam', opts: [['raam', 'Raam'], ['dicht', 'Geen raam']], def: 'raam' };
-    const room = (names[0] || 'Binnenwand') + (w.lvl ? ' (verdieping)' : '');
+    const props = { wand: { label: 'Wall', opts: WALL_TYPES, def: 'stuc' } };
+    props.deur = doors.length ? { label: doors.length > 1 ? 'Doors (' + doors.length + ')' : 'Door', opts: DOOR_TYPES, def: 'opening' } : { label: 'Door', opts: ADD_DOOR, def: 'geen' };
+    if (wins.length) props.raam = { label: 'Interior window', opts: [['raam', 'Window'], ['dicht', 'No window']], def: 'raam' };
+    const room = (names[0] || 'Interior wall') + (w.lvl ? ' (upper floor)' : '');
     const el = defineEl({ id: 'wand-' + i, name, room, view, props, wallSpec: w,
       build: v => {
         if (v.wand === 'weg') return;
@@ -3051,7 +3085,7 @@ function replan() { clearTimeout(planTimer); planTimer = setTimeout(() => drawPl
 /* ==========================================================================
    INRICHTEN — meubels en losse wanden toevoegen, verslepen, draaien, opslaan
    ========================================================================== */
-const CABS = [['white', 'Wit'], ['oak', 'Eiken'], ['anthracite', 'Antraciet'], ['walnut', 'Noten']];
+const CABS = [['white', 'White'], ['oak', 'Oak'], ['anthracite', 'Anthracite'], ['walnut', 'Walnut']];
 const yesno = (a, b) => [['ja', a], ['nee', b]];
 function cyl(key, r, h, x, y, z, seg = 28, r2 = r) { const g = new THREE.CylinderGeometry(r, r2, h, seg); g.translate(x, z + h / 2, -y); addGeo(key, g); }
 function fruit(i, x, y, z, rad) { const g = new THREE.SphereGeometry(rad, 12, 8); g.scale(1, 0.86, 1); g.translate(x, z + rad * 0.86, -y); addGeo('tom' + i, g); }
@@ -3074,7 +3108,7 @@ function cabinet(L, D, H, k, fronts = true) {
 function screenTV(inch, wallMount) {
   const [w, h] = { 55: [1.22, 0.69], 65: [1.44, 0.81], 75: [1.66, 0.94], 86: [1.9, 1.07], 98: [2.17, 1.22] }[inch], zc = wallMount ? 1.55 : 1.35;
   box('black', -w / 2 - 0.02, -0.03, zc - h / 2 - 0.02, w / 2 + 0.02, 0.03, zc + h / 2 + 0.02);
-  canvasPlane(w, h, drawScreen('Tomatenrassen', 'AXIA · RASSENPRESENTATIE'), new THREE.Vector3(0, zc, 0.032), 0, { emissive: 0.9 });
+  canvasPlane(w, h, drawScreen('Tomato varieties', 'AXIA · VARIETY PRESENTATION'), new THREE.Vector3(0, zc, 0.032), 0, { emissive: 0.9 });
   if (wallMount) return;
   for (const x of [-0.3, 0.3]) box('black', x - 0.03, 0.03, 0.12, x + 0.03, 0.09, zc - 0.2);
   box('black', -0.45, -0.3, 0.06, 0.45, 0.35, 0.12, { col: true }); for (const [x, y] of [[-0.4, -0.25], [0.4, -0.25], [-0.4, 0.3], [0.4, 0.3]]) cyl('black', 0.04, 0.06, x, y, 0, 12);
@@ -3088,93 +3122,93 @@ function bigPlant(s, potKey) {
 function colliderLocal(x0, y0, x1, y1, z0, z1) { if (CAP) CAP.cols.push({ x0, y0, x1, y1, z0, z1, active: true }); }
 const SIZES = { 120: [1.2, 0.8], 160: [1.6, 0.9], 200: [2.0, 1.0], 240: [2.4, 1.1], 300: [3.0, 1.2], 400: [4.0, 1.2] };
 const CATALOG = [
-  { id: 'tafel', cat: 'Tafels', name: 'Vergadertafel', icon: 'M3 9h18v2H3zM5 11v8M19 11v8',
-    props: { maat: { label: 'Afmeting', opts: Object.keys(SIZES).map(k => [k, SIZES[k][0].toLocaleString('nl-NL') + ' × ' + SIZES[k][1].toLocaleString('nl-NL') + ' m']), def: '200' }, blad: { label: 'Tafelblad', opts: TOPS, def: 'oak' }, poot: { label: 'Onderstel', opts: LEGS, def: 'black' }, stoelen: { label: 'Stoelen', opts: yesno('Met stoelen', 'Zonder stoelen'), def: 'ja' }, stoel: { label: 'Kleur stoelen', opts: CHAIRS, def: 'fabric' } },
+  { id: 'tafel', cat: 'Tables', name: 'Meeting table', icon: 'M3 9h18v2H3zM5 11v8M19 11v8',
+    props: { maat: { label: 'Size', opts: Object.keys(SIZES).map(k => [k, SIZES[k][0].toLocaleString('en-GB') + ' × ' + SIZES[k][1].toLocaleString('en-GB') + ' m']), def: '200' }, blad: { label: 'Tabletop', opts: TOPS, def: 'oak' }, poot: { label: 'Base', opts: LEGS, def: 'black' }, stoelen: { label: 'Chairs', opts: yesno('With chairs', 'Without chairs'), def: 'ja' }, stoel: { label: 'Chair colour', opts: CHAIRS, def: 'fabric' } },
     build: v => { const [L, D] = SIZES[v.maat]; tableSet(-L / 2, -D / 2, L / 2, D / 2, 0, 0.75, v.blad, v.poot, v.stoelen === 'ja' ? v.stoel : null); } },
-  { id: 'rond', cat: 'Tafels', name: 'Ronde tafel', icon: 'M4 9a8 3 0 1 0 16 0a8 3 0 1 0-16 0M12 12v8M8 20h8',
-    props: { maat: { label: 'Diameter', opts: [['90', 'Ø 0,9 m'], ['120', 'Ø 1,2 m'], ['150', 'Ø 1,5 m']], def: '120' }, blad: { label: 'Tafelblad', opts: TOPS, def: 'tableWhite' }, stoelen: { label: 'Stoelen', opts: yesno('Met stoelen', 'Zonder stoelen'), def: 'ja' }, stoel: { label: 'Kleur stoelen', opts: CHAIRS, def: 'fabric' } },
+  { id: 'rond', cat: 'Tables', name: 'Round table', icon: 'M4 9a8 3 0 1 0 16 0a8 3 0 1 0-16 0M12 12v8M8 20h8',
+    props: { maat: { label: 'Diameter', opts: [['90', 'Ø 0.9 m'], ['120', 'Ø 1.2 m'], ['150', 'Ø 1.5 m']], def: '120' }, blad: { label: 'Tabletop', opts: TOPS, def: 'tableWhite' }, stoelen: { label: 'Chairs', opts: yesno('With chairs', 'Without chairs'), def: 'ja' }, stoel: { label: 'Chair colour', opts: CHAIRS, def: 'fabric' } },
     build: v => { const r = +v.maat / 200; cyl(v.blad === 'glass' ? 'glass' : v.blad, r, 0.04, 0, 0, 0.71, 48); cyl('black', 0.04, 0.68, 0, 0, 0.03, 12); cyl('black', 0.3, 0.03, 0, 0, 0, 32); colliderLocal(-r, -r, r, r, 0, 0.75);
       if (v.stoelen === 'ja') { const n = r < 0.5 ? 3 : r < 0.7 ? 4 : 6; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + 0.3; chairRot(Math.cos(a) * (r + 0.32), Math.sin(a) * (r + 0.32), a + Math.PI, v.stoel); } } } },
-  { id: 'sta', cat: 'Tafels', name: 'Statafel', icon: 'M7 6h10M12 6v13M8 19h8',
-    props: { blad: { label: 'Tafelblad', opts: TOPS, def: 'oak' } },
+  { id: 'sta', cat: 'Tables', name: 'High table', icon: 'M7 6h10M12 6v13M8 19h8',
+    props: { blad: { label: 'Tabletop', opts: TOPS, def: 'oak' } },
     build: v => { cyl(v.blad === 'glass' ? 'glass' : v.blad, 0.36, 0.035, 0, 0, 1.07, 40); cyl('black', 0.03, 1.05, 0, 0, 0.02, 10); cyl('black', 0.26, 0.025, 0, 0, 0, 30); colliderLocal(-0.36, -0.36, 0.36, 0.36, 0, 1.1); } },
-  { id: 'bureau', cat: 'Tafels', name: 'Bureau met werkplek', icon: 'M3 12h18M5 12v7M19 12v7M9 5h6v5H9z',
-    props: { maat: { label: 'Breedte', opts: [['140', '1,4 m'], ['160', '1,6 m'], ['180', '1,8 m']], def: '160' }, blad: { label: 'Blad', opts: TOPS.filter(t => t[0] !== 'glass'), def: 'tableWhite' }, scherm: { label: 'Beeldschermen', opts: [['1', 'Eén scherm'], ['2', 'Twee schermen'], ['0', 'Geen']], def: '2' }, stoel: { label: 'Bureaustoel', opts: CHAIRS, def: 'fabricBlack' } },
+  { id: 'bureau', cat: 'Tables', name: 'Desk with workstation', icon: 'M3 12h18M5 12v7M19 12v7M9 5h6v5H9z',
+    props: { maat: { label: 'Width', opts: [['140', '1.4 m'], ['160', '1.6 m'], ['180', '1.8 m']], def: '160' }, blad: { label: 'Top', opts: TOPS.filter(t => t[0] !== 'glass'), def: 'tableWhite' }, scherm: { label: 'Monitors', opts: [['1', 'One monitor'], ['2', 'Two monitors'], ['0', 'None']], def: '2' }, stoel: { label: 'Office chair', opts: CHAIRS, def: 'fabricBlack' } },
     build: v => { const L = +v.maat / 100, D = 0.8; box(v.blad, -L / 2, -D / 2, 0.72, L / 2, D / 2, 0.75, { col: true });
       for (const x of [-L / 2 + 0.05, L / 2 - 0.08]) box('black', x, -D / 2 + 0.05, 0, x + 0.03, D / 2 - 0.05, 0.72);
       box('black', -L / 2 + 0.08, -D / 2 + 0.1, 0.5, L / 2 - 0.08, -D / 2 + 0.12, 0.7);
       const n = +v.scherm; for (let i = 0; i < n; i++) { const x = n === 1 ? 0 : (i ? 0.32 : -0.32); box('black', x - 0.3, -0.28, 0.95, x + 0.3, -0.25, 1.3); box('led', x - 0.28, -0.251, 0.97, x + 0.28, -0.249, 1.28); box('black', x - 0.03, -0.3, 0.75, x + 0.03, -0.27, 0.97); box('black', x - 0.12, -0.36, 0.75, x + 0.12, -0.22, 0.76); }
       box('black', -0.22, 0.05, 0.75, 0.22, 0.2, 0.77); chairRot(0, D / 2 + 0.25, -Math.PI / 2, v.stoel); } },
-  { id: 'stoel', cat: 'Zitten', name: 'Losse stoel', icon: 'M8 4v9h8M8 13v7M16 13v7',
-    props: { stoel: { label: 'Kleur', opts: CHAIRS, def: 'fabric' } }, build: v => { chairRot(0, 0, Math.PI / 2, v.stoel); colliderLocal(-0.24, -0.24, 0.24, 0.24, 0, 0.9); } },
-  { id: 'bank', cat: 'Zitten', name: 'Loungebank', icon: 'M3 11h18v6H3zM5 11V8h14v3M5 17v2M19 17v2',
-    props: { maat: { label: 'Formaat', opts: [['2', '2-zits'], ['3', '3-zits'], ['4', '4-zits']], def: '3' }, stof: { label: 'Stof', opts: CHAIRS, def: 'fabric2' } },
+  { id: 'stoel', cat: 'Seating', name: 'Single chair', icon: 'M8 4v9h8M8 13v7M16 13v7',
+    props: { stoel: { label: 'Colour', opts: CHAIRS, def: 'fabric' } }, build: v => { chairRot(0, 0, Math.PI / 2, v.stoel); colliderLocal(-0.24, -0.24, 0.24, 0.24, 0, 0.9); } },
+  { id: 'bank', cat: 'Seating', name: 'Lounge sofa', icon: 'M3 11h18v6H3zM5 11V8h14v3M5 17v2M19 17v2',
+    props: { maat: { label: 'Size', opts: [['2', '2-zits'], ['3', '3-zits'], ['4', '4-zits']], def: '3' }, stof: { label: 'Fabric', opts: CHAIRS, def: 'fabric2' } },
     build: v => { const L = { 2: 1.6, 3: 2.2, 4: 2.8 }[v.maat]; sofa(-L / 2, -0.45, L / 2, 0.45, 's', v.stof); box(v.stof, -L / 2, -0.45, 0.45, -L / 2 + 0.18, 0.45, 0.68); box(v.stof, L / 2 - 0.18, -0.45, 0.45, L / 2, 0.45, 0.68); } },
-  { id: 'fauteuil', cat: 'Zitten', name: 'Fauteuil', icon: 'M6 10h12v7H6zM6 10V7h12v3',
-    props: { stof: { label: 'Stof', opts: CHAIRS, def: 'fabricOker' } },
+  { id: 'fauteuil', cat: 'Seating', name: 'Armchair', icon: 'M6 10h12v7H6zM6 10V7h12v3',
+    props: { stof: { label: 'Fabric', opts: CHAIRS, def: 'fabricOker' } },
     build: v => { sofa(-0.42, -0.42, 0.42, 0.42, 's', v.stof); box(v.stof, -0.42, -0.42, 0.45, -0.3, 0.42, 0.66); box(v.stof, 0.3, -0.42, 0.45, 0.42, 0.42, 0.66); } },
-  { id: 'kast', cat: 'Opbergen', name: 'Kast', icon: 'M5 3h14v18H5zM12 3v18',
-    props: { breed: { label: 'Breedte', opts: [['80', '0,8 m'], ['120', '1,2 m'], ['160', '1,6 m'], ['200', '2,0 m'], ['300', '3,0 m']], def: '120' }, hoog: { label: 'Hoogte', opts: [['75', 'Dressoir 0,75 m'], ['120', 'Halfhoog 1,2 m'], ['200', 'Hoog 2,0 m']], def: '200' }, kleur: { label: 'Kleur', opts: CABS, def: 'white' } },
+  { id: 'kast', cat: 'Storage', name: 'Cabinet', icon: 'M5 3h14v18H5zM12 3v18',
+    props: { breed: { label: 'Width', opts: [['80', '0.8 m'], ['120', '1.2 m'], ['160', '1.6 m'], ['200', '2.0 m'], ['300', '3.0 m']], def: '120' }, hoog: { label: 'Height', opts: [['75', 'Sideboard 0.75 m'], ['120', 'Mid-height 1.2 m'], ['200', 'Tall 2.0 m']], def: '200' }, kleur: { label: 'Colour', opts: CABS, def: 'white' } },
     build: v => cabinet(+v.breed / 100, 0.45, +v.hoog / 100, v.kleur) },
-  { id: 'vakkenkast', cat: 'Opbergen', name: 'Open vakkenkast', icon: 'M5 3h14v18H5zM5 9h14M5 15h14',
-    props: { breed: { label: 'Breedte', opts: [['80', '0,8 m'], ['120', '1,2 m'], ['200', '2,0 m']], def: '120' }, kleur: { label: 'Kleur', opts: CABS, def: 'oak' }, vulling: { label: 'Inhoud', opts: [['tomaat', 'Kistjes tomaten'], ['dozen', 'Archiefdozen'], ['leeg', 'Leeg']], def: 'tomaat' } },
+  { id: 'vakkenkast', cat: 'Storage', name: 'Open shelving unit', icon: 'M5 3h14v18H5zM5 9h14M5 15h14',
+    props: { breed: { label: 'Width', opts: [['80', '0.8 m'], ['120', '1.2 m'], ['200', '2.0 m']], def: '120' }, kleur: { label: 'Colour', opts: CABS, def: 'oak' }, vulling: { label: 'Contents', opts: [['tomaat', 'Tomato crates'], ['dozen', 'Archive boxes'], ['leeg', 'Empty']], def: 'tomaat' } },
     build: v => { const L = +v.breed / 100, D = 0.4, H = 1.9, k = v.kleur; for (const x of [-L / 2, L / 2 - 0.025]) box(k, x, -D / 2, 0, x + 0.025, D / 2, H, { col: true }); box(k, -L / 2, D / 2 - 0.01, 0, L / 2, D / 2, H);
       const lv = [0.05, 0.5, 0.95, 1.4, 1.875]; lv.forEach(z => box(k, -L / 2, -D / 2, z, L / 2, D / 2, z + 0.025)); colliderLocal(-L / 2, -D / 2, L / 2, D / 2, 0, H);
       if (v.vulling === 'leeg') return; let n = 0; for (const z of lv.slice(0, 4)) for (let x = -L / 2 + 0.05; x + 0.4 <= L / 2 - 0.03; x += 0.44) { if (v.vulling === 'tomaat') itemCrate(x, -0.15, z + 0.025, n++ % TOMATO.length); else box(['white', 'carton', 'white'][n++ % 3], x, -0.16, z + 0.025, x + 0.38, 0.17, z + 0.34); } } },
-  { id: 'lockers', cat: 'Opbergen', name: 'Lockerkast', icon: 'M4 3h16v18H4zM9 3v18M14 3v18',
-    props: { breed: { label: 'Vakken', opts: [['3', '3 vakken'], ['6', '6 vakken'], ['9', '9 vakken']], def: '6' }, kleur: { label: 'Kleur', opts: [['fabric2', 'Grijs'], ['anthracite', 'Antraciet'], ['white', 'Wit'], ['oak', 'Eiken']], def: 'fabric2' } },
+  { id: 'lockers', cat: 'Storage', name: 'Locker unit', icon: 'M4 3h16v18H4zM9 3v18M14 3v18',
+    props: { breed: { label: 'Compartments', opts: [['3', '3 compartments'], ['6', '6 compartments'], ['9', '9 compartments']], def: '6' }, kleur: { label: 'Colour', opts: [['fabric2', 'Grey'], ['anthracite', 'Anthracite'], ['white', 'White'], ['oak', 'Oak']], def: 'fabric2' } },
     build: v => { const n = +v.breed, L = n * 0.3; box(v.kleur, -L / 2, -0.25, 0.1, L / 2, 0.25, 1.9, { col: true }); box('black', -L / 2, -0.24, 0, L / 2, 0.25, 0.1);
       for (let i = 1; i < n; i++) box('black', -L / 2 + i * 0.3 - 0.003, -0.252, 0.12, -L / 2 + i * 0.3 + 0.003, -0.25, 1.88); box('black', -L / 2, -0.252, 0.99, L / 2, -0.25, 1.0); } },
-  { id: 'tv', cat: 'Presentatie', name: 'Tv-scherm', icon: 'M3 5h18v11H3zM12 16v4M8 20h8',
-    props: { inch: { label: 'Formaat', opts: [['55', '55 inch'], ['65', '65 inch'], ['75', '75 inch'], ['86', '86 inch'], ['98', '98 inch']], def: '75' }, montage: { label: 'Montage', opts: [['standaard', 'Verrijdbare standaard'], ['wand', 'Aan de wand']], def: 'standaard' } },
+  { id: 'tv', cat: 'Presentation', name: 'TV screen', icon: 'M3 5h18v11H3zM12 16v4M8 20h8',
+    props: { inch: { label: 'Size', opts: [['55', '55 inch'], ['65', '65 inch'], ['75', '75 inch'], ['86', '86 inch'], ['98', '98 inch']], def: '75' }, montage: { label: 'Mounting', opts: [['standaard', 'Mobile stand'], ['wand', 'Wall-mounted']], def: 'standaard' } },
     build: v => screenTV(+v.inch, v.montage === 'wand') },
-  { id: 'whiteboard', cat: 'Presentatie', name: 'Whiteboard', icon: 'M3 4h18v12H3zM7 16l-2 5M17 16l2 5',
-    props: { maat: { label: 'Formaat', opts: [['150', '1,5 × 1,0 m'], ['200', '2,0 × 1,2 m']], def: '150' }, montage: { label: 'Montage', opts: [['standaard', 'Op standaard'], ['wand', 'Aan de wand']], def: 'standaard' } },
+  { id: 'whiteboard', cat: 'Presentation', name: 'Whiteboard', icon: 'M3 4h18v12H3zM7 16l-2 5M17 16l2 5',
+    props: { maat: { label: 'Size', opts: [['150', '1.5 × 1.0 m'], ['200', '2.0 × 1.2 m']], def: '150' }, montage: { label: 'Mounting', opts: [['standaard', 'On stand'], ['wand', 'Wall-mounted']], def: 'standaard' } },
     build: v => { const [w, h] = v.maat === '200' ? [2.0, 1.2] : [1.5, 1.0], zc = 1.45; box('alu', -w / 2 - 0.02, -0.025, zc - h / 2 - 0.02, w / 2 + 0.02, 0.0, zc + h / 2 + 0.02); box('sanitary', -w / 2, -0.03, zc - h / 2, w / 2, -0.025, zc + h / 2); box('alu', -w / 2, -0.09, zc - h / 2 - 0.05, w / 2, -0.02, zc - h / 2 - 0.02);
       if (v.montage === 'standaard') { for (const x of [-w / 2 - 0.05, w / 2 + 0.02]) { box('alu', x, -0.02, 0.05, x + 0.03, 0.02, zc + h / 2); box('alu', x - 0.2, -0.3, 0.02, x + 0.23, 0.3, 0.05); } colliderLocal(-w / 2 - 0.25, -0.3, w / 2 + 0.25, 0.3, 0, 2); } } },
-  { id: 'presentatie', cat: 'Presentatie', name: 'Tomatenpresentatie', icon: 'M3 12h18M5 12v7M19 12v7M8 9a1.5 1.5 0 1 0 0.1 0M13 9a1.5 1.5 0 1 0 0.1 0',
-    props: { maat: { label: 'Formaat', opts: [['120', 'Tafel 1,2 m'], ['180', 'Tafel 1,8 m'], ['trap', 'Getrapt schap 1,8 m']], def: '180' }, kleur: { label: 'Kleur meubel', opts: [['oak', 'Eiken'], ['white', 'Wit'], ['anthracite', 'Antraciet']], def: 'oak' } },
+  { id: 'presentatie', cat: 'Presentation', name: 'Tomato display', icon: 'M3 12h18M5 12v7M19 12v7M8 9a1.5 1.5 0 1 0 0.1 0M13 9a1.5 1.5 0 1 0 0.1 0',
+    props: { maat: { label: 'Size', opts: [['120', 'Table 1.2 m'], ['180', 'Table 1.8 m'], ['trap', 'Tiered shelf 1.8 m']], def: '180' }, kleur: { label: 'Furniture colour', opts: [['oak', 'Oak'], ['white', 'White'], ['anthracite', 'Anthracite']], def: 'oak' } },
     build: v => { const L = v.maat === '120' ? 1.2 : 1.8, k = v.kleur; let n = 0;
       if (v.maat === 'trap') { for (let s = 0; s < 3; s++) { const y0 = -0.45 + s * 0.3, z = 0.55 + s * 0.3; box(k, -L / 2, y0, 0, L / 2, y0 + 0.3, z, { col: true }); for (let x = -L / 2 + 0.03; x + 0.4 <= L / 2; x += 0.44) itemCrate(x, y0, z, n++ % TOMATO.length, 0.4, 0.28); } return; }
       box(k, -L / 2, -0.4, 0.86, L / 2, 0.4, 0.9, { col: true }); box(k, -L / 2, -0.4, 0, -L / 2 + 0.05, 0.4, 0.86); box(k, L / 2 - 0.05, -0.4, 0, L / 2, 0.4, 0.86);
       for (let x = -L / 2 + 0.04; x + 0.4 <= L / 2; x += 0.44) for (const y of [-0.36, 0.04]) itemCrate(x, y, 0.9, n++ % TOMATO.length); } },
-  { id: 'koffie', cat: 'Keuken', name: 'Koffiecorner', icon: 'M4 10h16v10H4zM8 4h5v6H8z',
-    props: { front: { label: 'Front', opts: CABS, def: 'white' }, blad: { label: 'Werkblad', opts: [['stone', 'Natuursteen grijs'], ['marble', 'Wit marmer'], ['oak', 'Eiken'], ['concreteTop', 'Beton']], def: 'stone' }, breed: { label: 'Breedte', opts: [['180', '1,8 m'], ['240', '2,4 m'], ['300', '3,0 m']], def: '240' } },
+  { id: 'koffie', cat: 'Kitchen', name: 'Coffee corner', icon: 'M4 10h16v10H4zM8 4h5v6H8z',
+    props: { front: { label: 'Front', opts: CABS, def: 'white' }, blad: { label: 'Worktop', opts: [['stone', 'Grey stone'], ['marble', 'White marble'], ['oak', 'Oak'], ['concreteTop', 'Concrete']], def: 'stone' }, breed: { label: 'Width', opts: [['180', '1.8 m'], ['240', '2.4 m'], ['300', '3.0 m']], def: '240' } },
     build: v => { const L = +v.breed / 100; box(v.front, -L / 2, -0.3, 0.1, L / 2, 0.3, 0.89, { col: true }); box('black', -L / 2 + 0.03, -0.27, 0, L / 2 - 0.03, 0.3, 0.1); box(v.blad, -L / 2 - 0.02, -0.32, 0.89, L / 2 + 0.02, 0.3, 0.92);
       box('black', -L / 2 + 0.2, -0.05, 0.92, -L / 2 + 0.55, 0.25, 1.4); box('chrome', -L / 2 + 0.3, -0.07, 1.0, -L / 2 + 0.45, -0.05, 1.12); box(v.front, -L / 2, 0.0, 1.5, L / 2, 0.3, 2.2); box('black', -L / 2, -0.001, 1.49, L / 2, 0.3, 1.5);
       const n = Math.round(L / 0.6); for (let i = 1; i < n; i++) { const x = -L / 2 + L * i / n; box('black', x - 0.003, -0.302, 0.12, x + 0.003, -0.3, 0.87); } cyl('inox', 0.012, 0.3, L / 4, 0.18, 0.92, 8); } },
-  { id: 'koelkast', cat: 'Keuken', name: 'Koelkast', icon: 'M7 3h10v18H7zM7 10h10M9 6v2M9 12v3',
-    props: { type: { label: 'Uitvoering', opts: [['inox', 'RVS'], ['white', 'Wit'], ['glas', 'Glazen deur (drankkoeling)']], def: 'inox' } },
+  { id: 'koelkast', cat: 'Kitchen', name: 'Fridge', icon: 'M7 3h10v18H7zM7 10h10M9 6v2M9 12v3',
+    props: { type: { label: 'Finish', opts: [['inox', 'Stainless steel'], ['white', 'White'], ['glas', 'Glass door (drinks fridge)']], def: 'inox' } },
     build: v => { const k = v.type === 'glas' ? 'black' : v.type; box(k, -0.3, -0.33, 0, 0.3, 0.33, 1.85, { col: true }); box('black', -0.3, -0.335, 1.2, 0.3, -0.33, 1.21);
       if (v.type === 'glas') { box('glass', -0.26, -0.34, 0.1, 0.26, -0.335, 1.8); box('led', -0.25, 0.25, 0.1, 0.25, 0.27, 1.8); for (const z of [0.5, 0.9, 1.3]) for (let x = -0.22; x < 0.24; x += 0.075) cyl(['tom0', 'tom3', 'tom1', 'tom7'][Math.round((x + 0.3) * 13) % 4], 0.03, 0.2, x, -0.05, z, 10); }
       else box('chrome', 0.22, -0.36, 0.8, 0.24, -0.335, 1.15); } },
-  { id: 'plant', cat: 'Groen', name: 'Kamerplant', icon: 'M12 21v-8M12 13c-4 0-6-3-6-7 4 0 6 3 6 7zM12 13c4 0 6-3 6-7-4 0-6 3-6 7zM8 21h8',
-    props: { maat: { label: 'Formaat', opts: [['1', 'Middel'], ['1.5', 'Groot'], ['2', 'Extra groot']], def: '1.5' }, pot: { label: 'Pot', opts: [['pot', 'Antraciet'], ['white', 'Wit'], ['carton', 'Terracotta']], def: 'pot' } },
+  { id: 'plant', cat: 'Greenery', name: 'House plant', icon: 'M12 21v-8M12 13c-4 0-6-3-6-7 4 0 6 3 6 7zM12 13c4 0 6-3 6-7-4 0-6 3-6 7zM8 21h8',
+    props: { maat: { label: 'Size', opts: [['1', 'Medium'], ['1.5', 'Large'], ['2', 'Extra large']], def: '1.5' }, pot: { label: 'Pot', opts: [['pot', 'Anthracite'], ['white', 'White'], ['carton', 'Terracotta']], def: 'pot' } },
     build: v => bigPlant(+v.maat, v.pot) },
-  { id: 'tomaatplant', cat: 'Groen', name: 'Tomatenplanten in bak', icon: 'M4 15h16v5H4zM8 15V7M12 15V5M16 15V7',
-    props: { lengte: { label: 'Lengte', opts: [['120', '1,2 m'], ['240', '2,4 m']], def: '120' } },
+  { id: 'tomaatplant', cat: 'Greenery', name: 'Tomato plants in trough', icon: 'M4 15h16v5H4zM8 15V7M12 15V5M16 15V7',
+    props: { lengte: { label: 'Length', opts: [['120', '1.2 m'], ['240', '2.4 m']], def: '120' } },
     build: v => { const L = +v.lengte / 100; box('anthracite', -L / 2, -0.25, 0, L / 2, 0.25, 0.4, { col: true }); box('foil', -L / 2 + 0.03, -0.22, 0.4, L / 2 - 0.03, 0.22, 0.41);
       for (let x = -L / 2 + 0.25, i = 0; x < L / 2 - 0.1; x += 0.4, i++) { cyl('trunk', 0.008, 1.3, x, 0, 0.4, 5); for (let k = 0; k < 7; k++) { const yaw = k * 2.4 + i, up = 0.6 + k * 0.15; const pl = new THREE.PlaneGeometry(0.16, 0.34); pl.translate(0, 0.17, 0); pl.rotateX(-0.9); pl.rotateY(yaw); pl.translate(x, up, 0); addGeo('bigLeaf', pl); }
         for (let k = 0; k < 4; k++) fruit(k % 2 ? 0 : 3, x + Math.cos(k * 1.7 + i) * 0.07, Math.sin(k * 1.7 + i) * 0.07, 0.8 + (k % 3) * 0.12, 0.035); } } },
-  { id: 'wand', cat: 'Wanden en deuren', name: 'Nieuwe wand', icon: 'M3 4h4v16H3zM7 4h14v3H7z',
-    props: { lengte: { label: 'Lengte', opts: [['100', '1 m'], ['200', '2 m'], ['300', '3 m'], ['400', '4 m'], ['500', '5 m'], ['600', '6 m'], ['800', '8 m']], def: '300' }, type: { label: 'Wand', opts: WALL_TYPES.filter(t => t[0] !== 'weg'), def: 'stuc' }, deur: { label: 'Deur', opts: ADD_DOOR, def: 'geen' }, hoogte: { label: 'Hoogte', opts: [['300', 'Tot plafond (3,0 m)'], ['210', 'Lage wand (2,1 m)'], ['120', 'Borstwering (1,2 m)']], def: '300' } },
+  { id: 'wand', cat: 'Walls & doors', name: 'New wall', icon: 'M3 4h4v16H3zM7 4h14v3H7z',
+    props: { lengte: { label: 'Length', opts: [['100', '1 m'], ['200', '2 m'], ['300', '3 m'], ['400', '4 m'], ['500', '5 m'], ['600', '6 m'], ['800', '8 m']], def: '300' }, type: { label: 'Wall', opts: WALL_TYPES.filter(t => t[0] !== 'weg'), def: 'stuc' }, deur: { label: 'Door', opts: ADD_DOOR, def: 'geen' }, hoogte: { label: 'Height', opts: [['300', 'To ceiling (3.0 m)'], ['210', 'Low wall (2.1 m)'], ['120', 'Parapet (1.2 m)']], def: '300' } },
     build: v => { const L = +v.lengte / 100, H = +v.hoogte / 100, ds = v.deur === 'geen' || H < 2.3 ? [] : [[-0.45, 0.45, 0, 2.3]];
       if (v.type === 'glas') glassWall(-L / 2, 0, L / 2, 0, 0, H, ds.map(d => [d[0], d[1]]));
       else if (v.type === 'half' && H > 1.6) wall('plaster', -L / 2, 0, L / 2, 0, 0, H, PT, [...ds.map(d => [...d, 'door']), ...bandOps(-L / 2, L / 2, ds, 1.0, H - 0.1)], { plan: false });
       else { wall('plaster', -L / 2, 0, L / 2, 0, 0, H, PT, ds.map(d => [...d, 'door']), { plan: false }); if (v.type === 'akoestisch') for (const s of [-1, 1]) { let cur = -L / 2; for (const d of ds.concat([[L / 2, L / 2]])) { if (d[0] - cur > 0.05) box('feltGreen', cur, s * PT / 2, 0, d[0], s * (PT / 2 + 0.03), H); cur = d[1]; } } }
       if (ds.length && v.deur !== 'geen') doorLeaf(true, 0, -0.45, 0.45, 0, 2.3, v.deur === 'glas' ? 'glas' : v.deur); } },
-  { id: 'stelling', cat: 'Magazijn', name: 'Palletstelling', icon: 'M4 3v18M20 3v18M4 9h16M4 15h16',
-    props: { lengte: { label: 'Lengte', opts: [['270', '1 vak (2,7 m)'], ['540', '2 vakken (5,4 m)'], ['810', '3 vakken (8,1 m)']], def: '540' }, lagen: { label: 'Hoogte', opts: [['2', '2 laden'], ['3', '3 laden']], def: '3' } },
+  { id: 'stelling', cat: 'Warehouse', name: 'Pallet racking', icon: 'M4 3v18M20 3v18M4 9h16M4 15h16',
+    props: { lengte: { label: 'Length', opts: [['270', '1 bay (2.7 m)'], ['540', '2 bays (5.4 m)'], ['810', '3 bays (8.1 m)']], def: '540' }, lagen: { label: 'Height', opts: [['2', '2 levels'], ['3', '3 levels']], def: '3' } },
     build: v => { const L = +v.lengte / 100, n = +v.lagen, D = 1.1, H = n * 1.3; let k = 0;
       for (let x = -L / 2; x <= L / 2 + 1e-3; x += 2.7) for (const y of [-D / 2, D / 2 - 0.08]) box('blue', x - 0.04, y, 0, x + 0.04, y + 0.08, H + 0.2);
       for (let i = 0; i < n; i++) { const z = 0.15 + i * 1.3; for (const y of [-D / 2, D / 2 - 0.1]) box('orange', -L / 2, y, z, L / 2, y + 0.1, z + 0.1);
         for (let x = -L / 2 + 0.1; x + 1.2 <= L / 2; x += 1.32) { if ((k++ * 7) % 5 === 3) continue; box('pallet', x, -0.4, z + 0.1, x + 1.2, 0.4, z + 0.24); box(['carton', 'crate', 'carton', 'white'][k % 4], x + 0.05, -0.35, z + 0.24, x + 1.15, 0.35, z + 0.24 + 0.6 + (k % 3) * 0.12); } }
       colliderLocal(-L / 2 - 0.05, -D / 2, L / 2 + 0.05, D / 2, 0, H); } },
-  { id: 'pallet', cat: 'Magazijn', name: 'Pallet met dozen', icon: 'M4 16h16v3H4zM6 8h12v8H6z',
-    props: { hoog: { label: 'Stapel', opts: [['1', '1 pallet'], ['2', '2 pallets']], def: '1' }, lading: { label: 'Lading', opts: [['carton', 'Dozen'], ['crate', 'Groene kratten'], ['white', 'Witte dozen']], def: 'carton' } },
+  { id: 'pallet', cat: 'Warehouse', name: 'Pallet with boxes', icon: 'M4 16h16v3H4zM6 8h12v8H6z',
+    props: { hoog: { label: 'Stack', opts: [['1', '1 pallet'], ['2', '2 pallets']], def: '1' }, lading: { label: 'Load', opts: [['carton', 'Boxes'], ['crate', 'Green crates'], ['white', 'White boxes']], def: 'carton' } },
     build: v => { for (let i = 0; i < +v.hoog; i++) { box('pallet', -0.6, -0.4, i * 0.9, 0.6, 0.4, i * 0.9 + 0.14); box(v.lading, -0.55, -0.35, i * 0.9 + 0.14, 0.55, 0.35, i * 0.9 + 0.84); } colliderLocal(-0.6, -0.4, 0.6, 0.4, 0, +v.hoog * 0.9); } },
-  { id: 'werkbank', cat: 'Magazijn', name: 'Werkbank', icon: 'M3 9h18v3H3zM5 12v8M19 12v8M5 17h14',
-    props: { blad: { label: 'Blad', opts: [['inox', 'RVS'], ['oak', 'Hout'], ['tableWhite', 'Wit']], def: 'inox' }, maat: { label: 'Breedte', opts: [['150', '1,5 m'], ['200', '2,0 m']], def: '200' } },
+  { id: 'werkbank', cat: 'Warehouse', name: 'Workbench', icon: 'M3 9h18v3H3zM5 12v8M19 12v8M5 17h14',
+    props: { blad: { label: 'Top', opts: [['inox', 'Stainless steel'], ['oak', 'Wood'], ['tableWhite', 'White']], def: 'inox' }, maat: { label: 'Width', opts: [['150', '1,5 m'], ['200', '2.0 m']], def: '200' } },
     build: v => { const L = +v.maat / 100; box(v.blad, -L / 2, -0.38, 0.86, L / 2, 0.38, 0.9, { col: true }); for (const [x, y] of [[-L / 2 + 0.05, -0.33], [L / 2 - 0.05, -0.33], [-L / 2 + 0.05, 0.33], [L / 2 - 0.05, 0.33]]) box('steel', x - 0.025, y - 0.025, 0, x + 0.025, y + 0.025, 0.86); box('steel', -L / 2 + 0.05, -0.33, 0.2, L / 2 - 0.05, 0.33, 0.23);
       box('steel', -L / 2, 0.36, 0.9, L / 2, 0.38, 1.6); for (let x = -L / 2 + 0.2; x < L / 2 - 0.1; x += 0.3) box('chrome', x, 0.33, 1.2, x + 0.02, 0.36, 1.35); } },
 ];
@@ -3215,14 +3249,14 @@ async function saveItem(it) {
   try {
     if (CFG.db) await CFG.db.collection('inrichting').doc(it.id).set(doc);
     else { const all = loadLocalItems(); all[it.id] = doc; localStorage.setItem(IKEY, JSON.stringify(all)); }
-    cfgMsg(CFG.db ? 'Opgeslagen en gedeeld met iedereen in het project' : 'Bewaard in deze browser');
-  } catch (e) { cfgMsg(e && e.code === 'quota_exceeded' ? 'Opslaan lukt niet: de opslag is vol.' : e && e.code === 'permission_denied' ? 'Je hebt alleen leesrechten; vraag de eigenaar om bewerkrechten.' : 'Opslaan lukte niet. Probeer het nog eens.'); }
+    cfgMsg(CFG.db ? 'Saved and shared with everyone in the project' : 'Saved in this browser');
+  } catch (e) { cfgMsg(e && e.code === 'quota_exceeded' ? 'Saving failed: storage is full.' : e && e.code === 'permission_denied' ? 'You have read-only access; ask the owner for edit rights.' : 'Saving failed. Please try again.'); }
   finally { it.pending = false; }
   renderOverview();
 }
 async function deleteItem(it) {
   removeItem(it); if (CFG.sel === it) selectEl(null);
-  try { if (CFG.db) await CFG.db.doc('inrichting/' + it.id).delete(); else { const all = loadLocalItems(); delete all[it.id]; localStorage.setItem(IKEY, JSON.stringify(all)); } cfgMsg('Verwijderd'); } catch (e) { cfgMsg('Verwijderen lukte niet.'); }
+  try { if (CFG.db) await CFG.db.doc('inrichting/' + it.id).delete(); else { const all = loadLocalItems(); delete all[it.id]; localStorage.setItem(IKEY, JSON.stringify(all)); } cfgMsg('Removed'); } catch (e) { cfgMsg('Removing failed.'); }
   renderOverview();
 }
 function applyItemDocs(docs) { // docs: { id: doc }
@@ -3238,8 +3272,8 @@ function applyItemDocs(docs) { // docs: { id: doc }
   renderOverview();
 }
 async function initItems() {
-  if (CFG.db) { const t = setTimeout(() => cfgMsg('De inrichting is nog niet bereikbaar; ze verschijnt zodra de verbinding er is.'), 10000);
-    CFG.db.collection('inrichting').onSnapshot(snap => { clearTimeout(t); const o = {}; for (const d of snap.docs) o[d.id] = d.data(); applyItemDocs(o); }, err => { clearTimeout(t); if (err && err.code !== 'revoked') cfgMsg('De inrichting kon niet worden geladen.'); }); }
+  if (CFG.db) { const t = setTimeout(() => cfgMsg('The furnishing is not reachable yet; it appears once the connection is established.'), 10000);
+    CFG.db.collection('inrichting').onSnapshot(snap => { clearTimeout(t); const o = {}; for (const d of snap.docs) o[d.id] = d.data(); applyItemDocs(o); }, err => { clearTimeout(t); if (err && err.code !== 'revoked') cfgMsg('The furnishing could not be loaded.'); }); }
   else applyItemDocs(loadLocalItems());
 }
 function newId() { try { if (CFG.db) return CFG.db.collection('inrichting').doc().id; } catch (e) { } return 'l' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
@@ -3357,7 +3391,7 @@ function frame(capDt, noRender) {
   bloom.enabled = preset === 'dusk' || (quality === 'mooi' && mode !== 'walk');
   if (mode === 'walk') {
     const lvl = player.feet > 2.5 ? 1 : 0, R = roomAt(player.x, player.y, lvl), key = R.n + lvl;
-    if (key !== roomKey) { roomKey = key; $('#rcName').textContent = R.n; $('#rcMeta').textContent = (R.c ? R.c : '') + (R.a ? ' · ' + R.a + ' m²' : '') + (lvl ? ' · verdieping' : ''); $('#mapLvl').textContent = lvl ? 'Verdieping +3200' : 'Begane grond'; }
+    if (key !== roomKey) { roomKey = key; $('#rcName').textContent = R.n; $('#rcMeta').textContent = (R.c ? R.c : '') + (R.a ? ' · ' + R.a + ' m²' : '') + (lvl ? ' · upper floor' : ''); $('#mapLvl').textContent = lvl ? 'Upper floor +3200' : 'Ground floor'; }
     if (frameNo % 3 === 0) drawMinimap(player.x, player.y, player.yaw, lvl);
   }
   if (labelEls.length) updateLabels();
@@ -3378,32 +3412,32 @@ async function boot() {
   try { logoImg = await Promise.race([new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = LOGO_SRC; }), new Promise(r => setTimeout(() => r(null), 3000))]); } catch (e) { logoImg = null; }
   if (logoImg) { LOGO_W = logoImg.naturalWidth; LOGO_H = logoImg.naturalHeight; }
   paintLogoCanvas('ldLogo'); paintLogoCanvas('brandLogo'); paintLogoCanvas('endLogo');
-  setLoad(0.08, 'Materialen genereren…'); await tick();
+  setLoad(0.08, 'Generating materials…'); await tick();
   buildTextures(); buildMaterials();
-  setLoad(0.3, 'Bedrijfsruimte opbouwen…'); await tick();
+  setLoad(0.3, 'Building premises…'); await tick();
   buildBuilding(); buildNeon();
   defineElements(); for (const e of ELS) buildEl(e, false);
   // binnenverlichting: warme plafondlampen die echt licht geven in de belangrijkste ruimtes
   for (const [x, y, z, I, d] of [[21.5, 12.5, 5.8, 14, 15], [22.8, 11.5, 4.4, 4, 8], [22.4, 17.6, 2.7, 4, 7], [17.6, 19.5, 6.0, 14, 13], [32, 20, 6.6, 16, 15], [33, 20, 2.8, 8, 12], [12.5, 10.5, 2.8, 6, 10]]) {
     const L = new THREE.PointLight(0xfff0dc, I, d, 2); L.position.copy(W(x, y, z)); scene.add(L); interiorLights.push(L); }
-  setLoad(0.5, 'Kas en gewassen plaatsen…'); await tick();
+  setLoad(0.5, 'Placing greenhouse and crops…'); await tick();
   buildGreenhouse(); buildCrops();
-  setLoad(0.7, 'Omgeving opbouwen…'); await tick();
+  setLoad(0.7, 'Building surroundings…'); await tick();
   buildSite(); buildTraffic(); buildSteam(); flushBatches(); drawPlans();
-  setLoad(0.88, 'Licht berekenen…'); await tick();
+  setLoad(0.88, 'Calculating light…'); await tick();
   applyPreset('morning'); try { if (localStorage.getItem('axia-q') === 'mooi' && !lowGPU) setQuality('mooi'); } catch (e) { }
   camera.position.copy(SHOTS[0].p[0]); camera.lookAt(SHOTS[0].q[0]);
   renderer.compile(scene, camera);
-  setLoad(1, 'Klaar'); await tick();
+  setLoad(1, 'Ready'); await tick();
   setMode(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'orbit' : 'tour');
   requestAnimationFrame(() => frame());
   setTimeout(() => $('#loader')?.classList.add('out'), 250);
   window.__ready = true;
   initFeedback().catch(() => { FB.local = true; FB.items = loadLocal(); renderList(); }).finally(() => initCfg());
-  { const sel = $('#cfgPick'); const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Kies een element…'; sel.appendChild(o0); const grpOf = e => e.id.startsWith('wand-') ? 'Binnenwanden en deuren' : e.id.startsWith('gevel') || e.id === 'luifel' ? 'Gevels, ramen en dak' : 'Inrichting en afwerking';
-    for (const g of ['Binnenwanden en deuren', 'Gevels, ramen en dak', 'Inrichting en afwerking']) { const og = document.createElement('optgroup'); og.label = g; for (const e of ELS.filter(x => grpOf(x) === g)) { const o = document.createElement('option'); o.value = e.id; o.textContent = e.name; og.appendChild(o); } sel.appendChild(og); } }
+  { const sel = $('#cfgPick'); const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Choose an element…'; sel.appendChild(o0); const grpOf = e => e.id.startsWith('wand-') ? 'Interior walls and doors' : e.id.startsWith('gevel') || e.id === 'luifel' ? 'Facades, windows and roof' : 'Furnishing and finish';
+    for (const g of ['Interior walls and doors', 'Facades, windows and roof', 'Furnishing and finish']) { const og = document.createElement('optgroup'); og.label = g; for (const e of ELS.filter(x => grpOf(x) === g)) { const o = document.createElement('option'); o.value = e.id; o.textContent = e.name; og.appendChild(o); } sel.appendChild(og); } }
 }
-boot().catch(err => { $('#ldtxt').textContent = 'Het 3D-model kon niet laden: ' + err.message + '. Probeer een recente versie van Chrome, Edge, Safari of Firefox.'; console.error(err); });
+boot().catch(err => { $('#ldtxt').textContent = 'The 3D model could not load: ' + err.message + '. Please try a recent version of Chrome, Edge, Safari or Firefox.'; console.error(err); });
 window.__dbg = { orbit, renderer, ELS, ITEMS, selectEl: x => selectEl(x), place(t, x, y, z, r, v) { const it = { id: newId(), t, v: itemValues(t, v), x, y, z, r }; ITEMS.set(it.id, it); buildItem(it); saveItem(it); return it.id; }, setWall(id, wand, deur) { const e = elById[id]; e.values.wand = wand; if (deur) e.values.deur = deur; buildEl(e, false); }, findPath, setWalkTarget, get walkTarget() { return walkTarget; }, M, T, scene, pickScene: (...a) => pickScene(...a), FB, pickAt(x, y, h, tx, ty, th) { const rc = new THREE.Raycaster(W(x, y, h), W(tx, ty, th).sub(W(x, y, h)).normalize()); return rc.intersectObjects(scene.children, true).slice(0, 4).map(i => (i.object.name || i.object.type) + '@' + i.point.toArray().map(v => v.toFixed(2)).join(',')); }, setMode, applyPreset, setCut, teleport, player, camera, get tourT() { return tourT; }, set tourT(v) { tourT = v; } };
 </script>
 </body>
