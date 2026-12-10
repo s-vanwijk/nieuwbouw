@@ -589,6 +589,8 @@ function buildMaterials() {
   defMat('frame', { color: 0x262a2e, roughness: 0.4, metalness: 0.6 });
   defMat('alu', { color: 0xe8ecee, roughness: 0.35, metalness: 0.7 });
   defMat('glass', { color: 0x5d7480, roughness: 0.03, metalness: 0.6, transparent: true, opacity: 0.17, depthWrite: false, envMapIntensity: 1.3 }, { cast: false, order: 2 });
+  // helder buitenraam-glas: laag reflecterend en goed doorzichtig zodat je naar buiten kijkt
+  defMat('winGlass', { color: 0xb3c4c8, roughness: 0.04, metalness: 0.04, transparent: true, opacity: 0.11, depthWrite: false, envMapIntensity: 0.55 }, { cast: false, order: 2 });
   // experience center: tapijt, mos, fluweel, cognac leer, messing, papieren lamp
   defMat('rug', { map: T.rug, color: 0xffffff, roughness: 1 }, { cast: false });
   defMat('rugGreen', { map: T.rugG, color: 0xffffff, roughness: 1 }, { cast: false });
@@ -765,7 +767,7 @@ function wall(key, x1, y1, x2, y2, z0, z1, t, ops = [], o = {}) {
   }
   for (const [a, b, oz0, oz1, type = 'door'] of ops) {
     if (type === 'win') {
-      piece(a, b, oz0, oz1, 'glass', true);
+      piece(a, b, oz0, oz1, 'winGlass', true);
       const tt = t + 0.04; const fp = (aa, bb, za, zb) => { if (hor) box('frame', aa, c - tt / 2, za, bb, c + tt / 2, zb); else box('frame', c - tt / 2, aa, za, c + tt / 2, bb, zb); };
       fp(a, b, oz0, oz0 + fr); fp(a, b, oz1 - fr, oz1); fp(a, a + fr, oz0, oz1); fp(b - fr, b, oz0, oz1);
       const nm = Math.max(0, Math.ceil((b - a) / 1.5) - 1);
