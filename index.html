@@ -2827,8 +2827,8 @@ function defineElements() {
   const defFloor = (id, name, room, x0, y0, x1, y1, z, def, view) => defineEl({ id, name, room, view, props: { vloer: { label: 'Vloer', opts: FLOORS, def } }, build: v => box(v.vloer, x0, y0, z, x1, y1, z + 0.01) });
   defFloor('vloer-ontvangst', 'Reception floor', 'Reception 0.03', 19.9, 8, 25, 16, 0, 'wood', ['', 21.2, 15.3, 0, 170]);
   defFloor('vloer-kantine', 'Canteen floor', 'Canteen 0.05', 10.2, 8, 16, 13.3, 0, 'wood', ['', 15.4, 9.0, 0, 320]);
-  defFloor('vloer-kantoor', 'Meeting room, corridor and demo room floor', 'Office wing', 25.1, 16, 40, 24, 0, 'wood', ['', 31.0, 17.2, 0, 60]);
-  defFloor('vloer-verdieping', 'Upper floor', 'Upper floor 1.01 / 1.02', 19.6, 16, 40, 24, FL1, 'wood', ['', 38.5, 22.6, FL1, 245]);
+  defFloor('vloer-kantoor', 'Meeting room, corridor and demo room floor', 'Office wing', 25.1, 16, 40, 24, 0, 'concrete', ['', 31.0, 17.2, 0, 60]); // gang + demoruimte betongrijs; spreekkamer krijgt tapijt eroverheen
+  defFloor('vloer-verdieping', 'Upper floor', 'Upper floor 1.01 / 1.02', 19.6, 16, 40, 24, FL1, 'concrete', ['', 38.5, 22.6, FL1, 245]); // presentatieruimte betongrijs
   // gevelvlakken: raam of muur
   const facadeOpts = [['dicht', 'Solid facade'], ['raam', 'Window strip'], ['plafond', 'Glass to ceiling'], ['vlies', 'Glass full height']];
   const defFacade = (id, name, room, line, a, b, wins, view, def = 'dicht', opts = facadeOpts) => defineEl({ id, name, room, view, props: { gevel: { label: 'Gevel', opts, def } },
