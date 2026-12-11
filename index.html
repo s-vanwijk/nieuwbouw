@@ -590,7 +590,7 @@ function buildMaterials() {
   defMat('alu', { color: 0xe8ecee, roughness: 0.35, metalness: 0.7 });
   defMat('glass', { color: 0x5d7480, roughness: 0.03, metalness: 0.6, transparent: true, opacity: 0.17, depthWrite: false, envMapIntensity: 1.3 }, { cast: false, order: 2 });
   // helder buitenraam-glas: laag reflecterend en goed doorzichtig zodat je naar buiten kijkt
-  defMat('winGlass', { color: 0xbcccd2, roughness: 0.02, metalness: 0.0, transparent: true, opacity: 0.07, depthWrite: false, envMapIntensity: 0.04 }, { cast: false, order: 2 });
+  defMat('winGlass', { color: 0xccd6da, roughness: 0.03, metalness: 0.0, transparent: true, opacity: 0.04, depthWrite: false, envMapIntensity: 0.0 }, { cast: false, order: 2 });
   // experience center: tapijt, mos, fluweel, cognac leer, messing, papieren lamp
   defMat('rug', { map: T.rug, color: 0xffffff, roughness: 1 }, { cast: false });
   defMat('rugGreen', { map: T.rugG, color: 0xffffff, roughness: 1 }, { cast: false });
@@ -2832,7 +2832,7 @@ function defineElements() {
   defineEl({ id: 'lattenwand', name: 'Slat wall and reception desk', room: 'Reception 0.03', view: ['', 23.8, 13.8, 0, 270],
     props: { latten: { label: 'Wall finish', opts: [['oak', 'Oak slats'], ['walnut', 'Walnut slats'], ['black', 'Black slats'], ['white', 'White slats'], ['feltGreen', 'Green felt']], def: 'oak' }, balie: { label: 'Desk', opts: [['oak', 'Oak'], ['white', 'White'], ['anthracite', 'Anthracite'], ['walnut', 'Walnut']], def: 'oak' } },
     build: v => { if (v.latten === 'feltGreen') box('feltGreen', 19.96, 12.4, 0, 20.0, 15.8, 6.6); else { const k = v.latten; for (let t = 12.4; t < 15.76; t += 0.1) box(k, 19.96, t, 0, 20.005, t + 0.045, 6.6); box('black', 19.95, 12.4, 0, 19.96, 15.8, 6.6); }
-      box(v.balie, 20.3, 13.0, 0, 20.95, 15.4, 1.05, { col: true }); box('white', 20.25, 12.95, 1.05, 21.0, 15.45, 1.1); box('led', 20.95, 13.1, 0.08, 20.96, 15.3, 0.12); } });
+      } });   // balie/kast verwijderd op verzoek — alleen de lattenwand blijft
   const defFloor = (id, name, room, x0, y0, x1, y1, z, def, view) => defineEl({ id, name, room, view, props: { vloer: { label: 'Vloer', opts: FLOORS, def } }, build: v => box(v.vloer, x0, y0, z, x1, y1, z + 0.01) });
   defFloor('vloer-ontvangst', 'Reception floor', 'Reception 0.03', 19.9, 8, 25, 16, 0, 'wood', ['', 21.2, 15.3, 0, 170]);
   defFloor('vloer-kantine', 'Canteen floor', 'Canteen 0.05', 10.2, 8, 16, 13.3, 0, 'wood', ['', 15.4, 9.0, 0, 320]);
